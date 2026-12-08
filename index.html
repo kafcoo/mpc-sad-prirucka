@@ -188,15 +188,11 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
   padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 4vw, 2rem) clamp(2rem, 6vw, 3.75rem);
   background: #fff;
 }
-.landing-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .8rem 1rem;
-  margin-bottom: 1.15rem;
+.landing > h2 { margin: 0 0 1.15rem; }
+.index-card-exam > a {
+  height: 100%;
+  border-radius: inherit;
 }
-.landing-heading h2 { margin: 0; }
 .index-grid, .terms { gap: .85rem; }
 .index-card, .term-card {
   border: 1px solid var(--line);
@@ -255,6 +251,17 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
 .term-card h2 { margin: 0; font-size: 1.35rem; }
 .term-card ol { margin: .6rem 0 1rem; }
 .term-card li a { display: inline-block; padding-block: .22rem; }
+.practice-card { margin-top: .85rem; }
+.practice-card p { margin: .4rem 0; }
+.practice-circuit { max-width: 75ch; }
+.practice-circuit caption { text-align: left; font-weight: 650; }
+.practice-circuit td, .practice-circuit th {
+  padding: .5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.question-answer li + li { margin-top: .45rem; }
 .action, .question-steps a {
   display: inline-flex;
   align-items: center;
@@ -321,15 +328,23 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
     <div class="workspace-view" id="prehled" data-view="course">
       <header class="guide-hero"><div class="hero-inner"><span class="course">MPC-SAD · MĚŘENÍ A ZPRACOVÁNÍ BIOSIGNÁLŮ</span>
       <h1>Studijní příručka</h1><p>Od akvizice biosignálu přes analogové obvody a převodníky až k přenosu a napájení.</p></div></header>
-      <section class="landing" aria-labelledby="course-title"><div class="landing-heading"><h2 id="course-title">Obsah kurzu</h2>
-      <a class="action" href="#zkousky">Zkouškové otázky <span aria-hidden="true">→</span></a></div>
-      <div class="index-grid"><div class="index-card"><a href="#kapitola-01"><span class="num" aria-hidden="true">01</span><span class="index-title">Signál a akviziční cesta</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 01</summary><ul><li><a href="#akvizice">1. Od fyzikální veličiny k číslu (snímky 2–6)</a></li><li><a href="#vzorkovani">2. Čas a amplituda jsou dvě samostatné vlastnosti signálu (snímky 7–10)</a></li><li><a href="#zatizeni">3. Proč měřit napětí a nezatěžovat zdroj (snímky 12–14)</a></li><li><a href="#prevod">4. Jak převést proud, frekvenci a odpor na napětí (snímky 15–28)</a></li><li><a href="#priority01">Co má při učení z této přednášky přednost</a></li></ul></details></div><div class="index-card"><a href="#kapitola-02"><span class="num" aria-hidden="true">02</span><span class="index-title">Úprava signálu</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 02</summary><ul><li><a href="#uprava">1. Co potřebuje signál před převodníkem</a></li><li><a href="#decibely">2. Od amplitudy k decibelům</a></li><li><a href="#rc">3. Pasivní RC filtr ze zkoušky</a></li><li><a href="#laborator">4. Posuň charakteristiku změnou R a C</a></li><li><a href="#oz">5. Operační zesilovač a reálný výstup</a></li><li><a href="#tranzistory">6. Co je uvnitř zesilovače</a></li><li><a href="#priority">Co má při učení z této přednášky přednost</a></li></ul></details></div><div class="index-card"><a href="#kapitola-03"><span class="num" aria-hidden="true">03</span><span class="index-title">Napájení a zdroje referenčního napětí</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 03</summary><ul><li><a href="#k03-referencni-napeti">1. Napěťová reference určuje měřítko</a></li><li><a href="#k03-stabilizace">2. Stabilizace napětí a symetrické napájení</a></li><li><a href="#k03-proudovy-limit">3. Výkonový stupeň a proudový limit</a></li><li><a href="#k03-proudove-zdroje">4. Zdroj konstantního proudu a LM317</a></li></ul></details></div><div class="index-card"><a href="#kapitola-04"><span class="num" aria-hidden="true">04</span><span class="index-title">Integrační a derivační zesilovače, usměrňovače a detektory</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 04</summary><ul><li><a href="#k04-integrator">1. Millerův integrátor</a></li><li><a href="#k04-derivator">2. Derivační zesilovač</a></li><li><a href="#k04-usmerneni">3. Přesné usměrnění malých signálů</a></li><li><a href="#exam06q4">4. Vrcholový detektor se superdiodou</a></li></ul></details></div><div class="index-card"><a href="#kapitola-05"><span class="num" aria-hidden="true">05</span><span class="index-title">Pasivní, aktivní a antialiasingové filtry</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 05</summary><ul><li><a href="#k05-typy-filtru">1. Čtyři druhy filtrů a jejich charakteristiky</a></li><li><a href="#k05-rad-a-strmost">2. Od impedance k přenosu a řádu</a></li><li><a href="#k05-aktivni-filtry">3. Aktivní filtry a volba topologie</a></li><li><a href="#k05-pasmove-filtry">4. Pásmová propust a zádrž</a></li><li><a href="#k05-antialiasing">5. Antialiasing a volba aproximace</a></li></ul></details></div><div class="index-card"><a href="#kapitola-06"><span class="num" aria-hidden="true">06</span><span class="index-title">Omezovače, komparátory a Flash ADC</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 06</summary><ul><li><a href="#k06-omezovace">Precizní a oboustranný omezovač</a></li><li><a href="#k06-komparator">Komparátor a falešná překlopení</a></li><li><a href="#k06-schmitt">Schmittův klopný obvod</a></li><li><a href="#k06-amplitudovy-selektor">Amplitudový selektor</a></li><li><a href="#k06-flash">Vzorkování, kvantování a Flash ADC</a></li></ul></details></div><div class="index-card"><a href="#kapitola-07"><span class="num" aria-hidden="true">07</span><span class="index-title">Digitálně-analogový převod a architektury ADC</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 07</summary><ul><li><a href="#k07-dac">DAC s binárními vahami a žebříčkem R–2R</a></li><li><a href="#k07-half-flash">Half-Flash ADC</a></li><li><a href="#k07-integracni-adc">Integrační ADC s jednoduchou a dvojitou rampou</a></li><li><a href="#k07-counter-tracking">Čítačový a sledovací převodník</a></li><li><a href="#k07-sar">Převodník s postupnou aproximací</a></li><li><a href="#k07-sigma-delta-pcm">Převzorkování u sigma–delta a reprezentace PCM</a></li></ul></details></div><div class="index-card"><a href="#kapitola-08"><span class="num" aria-hidden="true">08</span><span class="index-title">Multiplexace signálů</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 08</summary><ul><li><a href="#exam08q3">Zkouška 8. 1. 2021, otázka 3 — časový a frekvenční multiplex</a></li><li><a href="#k08-wdm">Vlnový multiplex ve vlákně</a></li><li><a href="#k08-analogovy-mux">Analogový MUX se zkratováním nezvolených vstupů</a></li><li><a href="#k08-digitalni-mux">Digitální selektor a distributor</a></li></ul></details></div><div class="index-card"><a href="#kapitola-09"><span class="num" aria-hidden="true">09</span><span class="index-title">Galvanické oddělení signálu</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 09</summary><ul><li><a href="#k09-bariera">Proč a kde oddělovat</a></li><li><a href="#k09-vazby">Transformátorová, kapacitní a optická vazba</a></li><li><a href="#k09-linearni">Optický izolační zesilovač se dvěma fotodiodami</a></li><li><a href="#k09-pwm">Analogová informace přenesená šířkou pulzu</a></li><li><a href="#k09-energie">Izolovaný přenos napájení</a></li></ul></details></div><div class="index-card"><a href="#kapitola-10"><span class="num" aria-hidden="true">10</span><span class="index-title">Modulace a přenos signálu</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 10</summary><ul><li><a href="#k10-rf">Od měřeného signálu k rádiovému spoji</a></li><li><a href="#k10-am">Amplitudová modulace a vznik dvou pásem</a></li><li><a href="#exam06q3">Zkouška 6. 1. 2021 · otázka 3 · AM, SSB a SSB-SC</a></li><li><a href="#k10-angle">Frekvenční a fázová modulace</a></li><li><a href="#k10-qam">Digitální modulace a konstelační diagram</a></li></ul></details></div><div class="index-card"><a href="#kapitola-11"><span class="num" aria-hidden="true">11</span><span class="index-title">Napájecí zdroje</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 11</summary><ul><li><a href="#k11-parametry">Napětí, příkon a kvalita napájení</a></li><li><a href="#k11-linearni">Lineární regulátory napětí</a></li><li><a href="#k11-spinane">Spínané DC/DC měniče</a></li><li><a href="#k11-acdc">Síťové AC/DC zdroje</a></li><li><a href="#k11-proud">Zdroj konstantního proudu</a></li><li><a href="#k11-rizeni">Řízení napájení a speciální aplikace</a></li></ul></details></div></div></section>
+      <section class="landing" aria-labelledby="course-title"><h2 id="course-title">Obsah kurzu</h2>
+      <div class="index-grid"><div class="index-card"><a href="#kapitola-01"><span class="num" aria-hidden="true">01</span><span class="index-title">Signál a akviziční cesta</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 01</summary><ul><li><a href="#akvizice">1. Od fyzikální veličiny k číslu (snímky 2–6)</a></li><li><a href="#vzorkovani">2. Čas a amplituda jsou dvě samostatné vlastnosti signálu (snímky 7–10)</a></li><li><a href="#zatizeni">3. Proč měřit napětí a nezatěžovat zdroj (snímky 12–14)</a></li><li><a href="#prevod">4. Jak převést proud, frekvenci a odpor na napětí (snímky 15–28)</a></li><li><a href="#priority01">Co má při učení z této přednášky přednost</a></li></ul></details></div><div class="index-card"><a href="#kapitola-02"><span class="num" aria-hidden="true">02</span><span class="index-title">Úprava signálu</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 02</summary><ul><li><a href="#uprava">1. Co potřebuje signál před převodníkem</a></li><li><a href="#decibely">2. Od amplitudy k decibelům</a></li><li><a href="#rc">3. Pasivní RC filtr ze zkoušky</a></li><li><a href="#laborator">4. Posuň charakteristiku změnou R a C</a></li><li><a href="#oz">5. Operační zesilovač a reálný výstup</a></li><li><a href="#tranzistory">6. Co je uvnitř zesilovače</a></li><li><a href="#priority">Co má při učení z této přednášky přednost</a></li></ul></details></div><div class="index-card"><a href="#kapitola-03"><span class="num" aria-hidden="true">03</span><span class="index-title">Napájení a zdroje referenčního napětí</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 03</summary><ul><li><a href="#k03-referencni-napeti">1. Napěťová reference určuje měřítko</a></li><li><a href="#k03-stabilizace">2. Stabilizace napětí a symetrické napájení</a></li><li><a href="#k03-proudovy-limit">3. Výkonový stupeň a proudový limit</a></li><li><a href="#k03-proudove-zdroje">4. Zdroj konstantního proudu a LM317</a></li></ul></details></div><div class="index-card"><a href="#kapitola-04"><span class="num" aria-hidden="true">04</span><span class="index-title">Integrační a derivační zesilovače, usměrňovače a detektory</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 04</summary><ul><li><a href="#k04-integrator">1. Millerův integrátor</a></li><li><a href="#k04-derivator">2. Derivační zesilovač</a></li><li><a href="#k04-usmerneni">3. Přesné usměrnění malých signálů</a></li><li><a href="#exam06q4">4. Vrcholový detektor se superdiodou</a></li></ul></details></div><div class="index-card"><a href="#kapitola-05"><span class="num" aria-hidden="true">05</span><span class="index-title">Pasivní, aktivní a antialiasingové filtry</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 05</summary><ul><li><a href="#k05-typy-filtru">1. Čtyři druhy filtrů a jejich charakteristiky</a></li><li><a href="#k05-rad-a-strmost">2. Od impedance k přenosu a řádu</a></li><li><a href="#k05-aktivni-filtry">3. Aktivní filtry a volba topologie</a></li><li><a href="#k05-pasmove-filtry">4. Pásmová propust a zádrž</a></li><li><a href="#k05-antialiasing">5. Antialiasing a volba aproximace</a></li></ul></details></div><div class="index-card"><a href="#kapitola-06"><span class="num" aria-hidden="true">06</span><span class="index-title">Omezovače, komparátory a Flash ADC</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 06</summary><ul><li><a href="#k06-omezovace">Precizní a oboustranný omezovač</a></li><li><a href="#k06-komparator">Komparátor a falešná překlopení</a></li><li><a href="#k06-schmitt">Schmittův klopný obvod</a></li><li><a href="#k06-amplitudovy-selektor">Amplitudový selektor</a></li><li><a href="#k06-flash">Vzorkování, kvantování a Flash ADC</a></li></ul></details></div><div class="index-card"><a href="#kapitola-07"><span class="num" aria-hidden="true">07</span><span class="index-title">Digitálně-analogový převod a architektury ADC</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 07</summary><ul><li><a href="#k07-dac">DAC s binárními vahami a žebříčkem R–2R</a></li><li><a href="#k07-half-flash">Half-Flash ADC</a></li><li><a href="#k07-integracni-adc">Integrační ADC s jednoduchou a dvojitou rampou</a></li><li><a href="#k07-counter-tracking">Čítačový a sledovací převodník</a></li><li><a href="#k07-sar">Převodník s postupnou aproximací</a></li><li><a href="#k07-sigma-delta-pcm">Převzorkování u sigma–delta a reprezentace PCM</a></li></ul></details></div><div class="index-card"><a href="#kapitola-08"><span class="num" aria-hidden="true">08</span><span class="index-title">Multiplexace signálů</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 08</summary><ul><li><a href="#exam08q3">Zkouška 8. 1. 2021, otázka 3 — časový a frekvenční multiplex</a></li><li><a href="#k08-wdm">Vlnový multiplex ve vlákně</a></li><li><a href="#k08-analogovy-mux">Analogový MUX se zkratováním nezvolených vstupů</a></li><li><a href="#k08-digitalni-mux">Digitální selektor a distributor</a></li></ul></details></div><div class="index-card"><a href="#kapitola-09"><span class="num" aria-hidden="true">09</span><span class="index-title">Galvanické oddělení signálu</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 09</summary><ul><li><a href="#k09-bariera">Proč a kde oddělovat</a></li><li><a href="#k09-vazby">Transformátorová, kapacitní a optická vazba</a></li><li><a href="#k09-linearni">Optický izolační zesilovač se dvěma fotodiodami</a></li><li><a href="#k09-pwm">Analogová informace přenesená šířkou pulzu</a></li><li><a href="#k09-energie">Izolovaný přenos napájení</a></li></ul></details></div><div class="index-card"><a href="#kapitola-10"><span class="num" aria-hidden="true">10</span><span class="index-title">Modulace a přenos signálu</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 10</summary><ul><li><a href="#k10-rf">Od měřeného signálu k rádiovému spoji</a></li><li><a href="#k10-am">Amplitudová modulace a vznik dvou pásem</a></li><li><a href="#exam06q3">Zkouška 6. 1. 2021 · otázka 3 · AM, SSB a SSB-SC</a></li><li><a href="#k10-angle">Frekvenční a fázová modulace</a></li><li><a href="#k10-qam">Digitální modulace a konstelační diagram</a></li></ul></details></div><div class="index-card"><a href="#kapitola-11"><span class="num" aria-hidden="true">11</span><span class="index-title">Napájecí zdroje</span><span class="index-arrow" aria-hidden="true">→</span></a><details><summary>Části kapitoly 11</summary><ul><li><a href="#k11-parametry">Napětí, příkon a kvalita napájení</a></li><li><a href="#k11-linearni">Lineární regulátory napětí</a></li><li><a href="#k11-spinane">Spínané DC/DC měniče</a></li><li><a href="#k11-acdc">Síťové AC/DC zdroje</a></li><li><a href="#k11-proud">Zdroj konstantního proudu</a></li><li><a href="#k11-rizeni">Řízení napájení a speciální aplikace</a></li></ul></details></div>
+        <div class="index-card index-card-exam"><a href="#zkousky">
+          <span class="num" aria-hidden="true">12</span><span class="index-title">Zkouškové otázky</span><span class="index-arrow" aria-hidden="true">→</span>
+        </a></div>
+      </div></section>
     </div>
     <section class="workspace-view" id="zkousky" data-view="exam">
       <h1>Zkouškové otázky</h1><p>Vyber termín nebo konkrétní otázku.</p>
       <div class="terms"><section class="term-card"><h2>6. ledna 2021</h2><ol><li><a href="#termin-06-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-06-otazka-2">Neinvertující zesilovač a omezení výstupu</a></li><li><a href="#termin-06-otazka-3">Spektrum AM SSB a SSB-SC</a></li><li><a href="#termin-06-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-06-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section><section class="term-card"><h2>8. ledna 2021</h2><ol><li><a href="#termin-08-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-08-otazka-2">Invertující zesilovač a omezení výstupu</a></li><li><a href="#termin-08-otazka-3">Časový a frekvenční multiplex</a></li><li><a href="#termin-08-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-08-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section></div>
+      <section class="term-card practice-card" id="cvicne-vypocty">
+        <h2>Cvičné výpočty navíc</h2>
+        <p>Procvičování nad rámec otázek z lednových termínů.</p>
+        <ol><li><a href="#cvik-smycky">Proudy ve dvou smyčkách</a></li><li><a href="#cvik-invertujici">Zesílení invertujícího OZ</a></li><li><a href="#cvik-neinvertujici">Zesílení neinvertujícího OZ a kaskáda</a></li></ol>
+      </section>
     </section>
 
     <section class="workspace-view question-view" id="termin-06-otazka-1" data-view="exam">
@@ -356,6 +371,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
         <h2>Řešený příklad</h2><p>Pro R₁ = 40 kΩ a R₂ = 120 kΩ je A = 4 V/V. Při ideálním rozkmitu ±12 V začíná ořez na |Uᵥₛₜ| = 3 V. Vstup +5 V tedy dává výstup +12 V.</p></div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-06-otazka-2" href="#exam06q2">Podrobný výklad v kapitole 02 →</a></p>
+      <p><a href="#cvik-neinvertujici">Procvičit zisk na dalším příkladu →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-06-otazka-1">← Předchozí otázka</a><a class="action action-primary" href="#termin-06-otazka-3">Další otázka →</a></nav>
     </section>
     <section class="workspace-view question-view" id="termin-06-otazka-3" data-view="exam">
@@ -408,6 +424,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
         <h2>Řešený příklad</h2><p>Pro R₁ = 30 kΩ a R₂ = 90 kΩ vyjde A = −3 V/V. Vstup +5 V by dal −15 V, takže při ideálním rozkmitu ±12 V se výstup ořízne na −12 V.</p></div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-2" href="#exam08q2">Podrobný výklad v kapitole 02 →</a></p>
+      <p><a href="#cvik-invertujici">Procvičit zisk na dalším příkladu →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-08-otazka-1">← Předchozí otázka</a><a class="action action-primary" href="#termin-08-otazka-3">Další otázka →</a></nav>
     </section>
     <section class="workspace-view question-view" id="termin-08-otazka-3" data-view="exam">
@@ -435,7 +452,71 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-4" href="#exam08q4">Podrobný výklad v kapitole 04 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-08-otazka-3">← Předchozí otázka</a><a class="action action-primary" href="#zkousky">Přehled termínů →</a></nav>
-    </section><article class="lesson workspace-view" data-view="chapter" id="kapitola-01"><header><div><div class="course">MPC-SAD · PŘEDNÁŠKA 01</div><h1>Signál a akviziční cesta</h1><p>Od fyzikální veličiny k číslu v počítači.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-02">Kapitola 02 →</a> <a href="#zkousky">Zkouškové otázky</a></nav>
+    </section>
+    <section class="workspace-view question-view" id="cvik-smycky" data-view="exam">
+      <p class="question-meta">Cvičné výpočty navíc · příklad 1 ze 3</p>
+      <h1>Proudy ve dvou smyčkách</h1>
+      <nav class="question-steps" aria-label="Cvičné příklady"><a href="#cvik-smycky" aria-current="step" aria-label="Příklad 1">1</a><a href="#cvik-invertujici" aria-label="Příklad 2">2</a><a href="#cvik-neinvertujici" aria-label="Příklad 3">3</a></nav>
+      <p class="question-prompt">Tři svislé větve spojují společný horní a dolní uzel. Zvol obě smyčky po směru hodinových ručiček, levou I₁ a pravou I₂. Urči oba smyčkové proudy a proud středním odporem směrem dolů.</p>
+      <table class="practice-circuit">
+        <caption>Zapojení · pořadí prvků shora dolů</caption>
+        <thead><tr><th scope="col">Levá větev</th><th scope="col">Střední větev</th><th scope="col">Pravá větev</th></tr></thead>
+        <tbody><tr><td>2 Ω, zdroj 10 V (+ nahoře)</td><td>4 Ω</td><td>6 Ω, zdroj 4 V (+ nahoře)</td></tr></tbody>
+      </table>
+      <details class="question-answer">
+        <summary>Zobrazit postup a výsledek</summary>
+        <div><ol>
+            <li>Střední větví prochází I₁ dolů a I₂ nahoru. Proud ve zvoleném směru dolů je I₁ − I₂.</li>
+            <li>V levé smyčce procházíš zdrojem od − k +, takže 10 = 2I₁ + 4(I₁ − I₂) = 6I₁ − 4I₂.</li>
+            <li>V pravé smyčce procházíš zdrojem od + k −. Společný odpor procházíš vzhůru, takže −4 = 6I₂ + 4(I₂ − I₁) = 10I₂ − 4I₁.</li>
+            <li>Po vynásobení první rovnice dvěma a druhé třemi je součet 8 = 22I₂. Dosazením dostaneš I₂ = 4/11 A ≈ 0,36 A a I₁ = 21/11 A ≈ 1,91 A.</li>
+          </ol>
+          <p><strong>Výsledek.</strong> Středním odporem teče 17/11 A ≈ 1,55 A dolů. Kdyby proud vyšel záporný, znamenalo by to opačný směr vůči zvolené šipce.</p>
+          <p><strong>Kontrola.</strong> Napětí mezi uzly je z prostřední větve 4 Ω · 17/11 A ≈ 6,18 V. Z levé větve vyjde 10 V − 2 Ω · 21/11 A ≈ 6,18 V.</p></div>
+      </details>
+      <nav class="question-controls" aria-label="Pohyb mezi příklady">
+        <a class="action" href="#cvicne-vypocty">Přehled příkladů</a><a class="action action-primary" href="#cvik-invertujici">Další příklad →</a>
+      </nav>
+    </section>
+
+    <section class="workspace-view question-view" id="cvik-invertujici" data-view="exam">
+      <p class="question-meta">Cvičné výpočty navíc · příklad 2 ze 3</p>
+      <h1>Zesílení invertujícího OZ</h1>
+      <nav class="question-steps" aria-label="Cvičné příklady"><a href="#cvik-smycky" aria-label="Příklad 1">1</a><a href="#cvik-invertujici" aria-current="step" aria-label="Příklad 2">2</a><a href="#cvik-neinvertujici" aria-label="Příklad 3">3</a></nav>
+      <p class="question-prompt">Neinvertující vstup zesilovače uzemni. Vstupní rezistor je 1 kΩ a zpětnovazební rezistor má 500 Ω. Urči napěťový zisk i výstupní napětí pro vstup +1 V. Předpokládej ideální OZ v lineárním režimu.</p>
+      <details class="question-answer">
+        <summary>Zobrazit postup a výsledek</summary>
+        <div><ol>
+            <li>Záporná zpětná vazba drží invertující vstup přibližně na 0 V. Vstupem ideálního OZ neteče proud.</li>
+            <li>Proud vstupním rezistorem pokračuje přes zpětnou vazbu. Platí Uᵢₙ/R₁ = (0 − Uₒᵤₜ)/R₂.</li>
+          </ol>
+          <p><strong>Výsledek.</strong> Aᵥ = −R₂/R₁ = −0,5 V/V. Při vstupu +1 V je výstup −0,5 V. Záporné znaménko označuje změnu polarity.</p></div>
+      </details>
+      <p><a class="lesson-link" data-explanation="cvik-invertujici" href="#exam08q2">Podrobný výklad v kapitole 02 →</a></p>
+      <nav class="question-controls" aria-label="Pohyb mezi příklady">
+        <a class="action" href="#cvicne-vypocty">Přehled příkladů</a><a class="action" href="#cvik-smycky">← Předchozí příklad</a><a class="action action-primary" href="#cvik-neinvertujici">Další příklad →</a>
+      </nav>
+    </section>
+
+    <section class="workspace-view question-view" id="cvik-neinvertujici" data-view="exam">
+      <p class="question-meta">Cvičné výpočty navíc · příklad 3 ze 3</p>
+      <h1>Zesílení neinvertujícího OZ a kaskáda</h1>
+      <nav class="question-steps" aria-label="Cvičné příklady"><a href="#cvik-smycky" aria-label="Příklad 1">1</a><a href="#cvik-invertujici" aria-label="Příklad 2">2</a><a href="#cvik-neinvertujici" aria-current="step" aria-label="Příklad 3">3</a></nav>
+      <p class="question-prompt">Výstup invertujícího stupně −0,5 V připoj na neinvertující vstup druhého OZ. Z výstupu druhého stupně vede na invertující vstup rezistor 4 kΩ a odtud na zem rezistor 1 kΩ. Urči zisk druhého stupně i celé kaskády, jejíž původní vstup byl +1 V.</p>
+      <details class="question-answer">
+        <summary>Zobrazit postup a výsledek</summary>
+        <div><ol>
+            <li>Zpětnovazební dělič přivádí na invertující vstup pětinu výstupu. Záporná zpětná vazba při lineárním provozu udržuje oba vstupy na přibližně stejném napětí.</li>
+            <li>Zisk druhého stupně je 1 + 4 kΩ / 1 kΩ = +5 V/V a jeho výstup je 5 · (−0,5 V) = −2,5 V.</li>
+          </ol>
+          <p><strong>Výsledek.</strong> Zisky stupňů se násobí. Celkový zisk je (−0,5) · 5 = −2,5 V/V. Pokud by záporná mez výstupního rozkmitu druhého OZ byla například −2 V, výstup by se v modelu tvrdého ořezu zastavil na −2 V.</p></div>
+      </details>
+      <p><a class="lesson-link" data-explanation="cvik-neinvertujici" href="#exam06q2">Podrobný výklad v kapitole 02 →</a></p>
+      <nav class="question-controls" aria-label="Pohyb mezi příklady">
+        <a class="action" href="#cvicne-vypocty">Přehled příkladů</a><a class="action" href="#cvik-invertujici">← Předchozí příklad</a>
+      </nav>
+    </section>
+<article class="lesson workspace-view" data-view="chapter" id="kapitola-01"><header><div><div class="course">MPC-SAD · PŘEDNÁŠKA 01</div><h1>Signál a akviziční cesta</h1><p>Od fyzikální veličiny k číslu v počítači.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-02">Kapitola 02 →</a> <a href="#zkousky">Zkouškové otázky</a></nav>
 
 <div class="legacy-main">
 <nav aria-label="Obsah"><a href="#akvizice">Akviziční cesta</a><a href="#vzorkovani">Vzorkování</a><a href="#zatizeni">Zatížení zdroje</a><a href="#proud">Proud</a><a href="#frekvence">Frekvence</a><a href="#odpor">Odpor</a><a href="#priority01">Priority ke zkoušce</a></nav>
@@ -1631,7 +1712,6 @@ resize.observe(liveGraph);
   for (const nav of guide.querySelectorAll('.chapter-nav')) {
     const back = document.createElement('a');
     back.className = 'exam-return';
-    back.textContent = '← Zpět k otázce';
     back.hidden = true;
     nav.prepend(back);
   }
@@ -1649,7 +1729,10 @@ resize.observe(liveGraph);
     }
     for (const link of returnLinks) {
       link.hidden = !returningToQuestion;
-      if (returningToQuestion) link.href = `#${questionId}`;
+      if (returningToQuestion) {
+        link.href = `#${questionId}`;
+        link.textContent = questionId.startsWith('cvik-') ? '← Zpět k příkladu' : '← Zpět k otázce';
+      }
     }
 
     const activeNav = activeView.dataset.view === 'exam' ? examNav : courseNav;
