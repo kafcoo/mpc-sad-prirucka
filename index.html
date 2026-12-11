@@ -337,7 +337,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
     </div>
     <section class="workspace-view" id="zkousky" data-view="exam">
       <h1>Zkouškové otázky</h1><p>Vyber termín nebo konkrétní otázku.</p>
-      <div class="terms"><section class="term-card"><h2>6. ledna 2021</h2><ol><li><a href="#termin-06-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-06-otazka-2">Neinvertující zesilovač a omezení výstupu</a></li><li><a href="#termin-06-otazka-3">Spektrum AM SSB a SSB-SC</a></li><li><a href="#termin-06-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
+      <div class="terms"><section class="term-card"><h2>6. ledna 2021</h2><p>Čtyři otázky s vypracovanými postupy a náčrty.</p><ol><li><a href="#termin-06-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-06-otazka-2">Neinvertující zesilovač a omezení výstupu</a></li><li><a href="#termin-06-otazka-3">Spektrum AM SSB a SSB-SC</a></li><li><a href="#termin-06-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-06-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section><section class="term-card"><h2>8. ledna 2021</h2><ol><li><a href="#termin-08-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-08-otazka-2">Invertující zesilovač a omezení výstupu</a></li><li><a href="#termin-08-otazka-3">Časový a frekvenční multiplex</a></li><li><a href="#termin-08-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-08-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section></div>
       <section class="term-card practice-card" id="cvicne-vypocty">
@@ -351,26 +351,45 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">6. ledna 2021 · otázka 1 ze 4</p>
       <h1>Pasivní RC filtr a mezní frekvence</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-current="step" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Podle chování kondenzátorů na obou koncích spektra urči typ filtru a vysvětli, od jaké úrovně se počítá pokles 3 dB.</p>
+      <p class="question-prompt">Od vstupu vede sériově R₁, z mezilehlého uzlu C₁ na zem a sériově C₂ na výstup. Z výstupu vede R₂ na zem. Pro R₁ = R₂ = 10 kΩ, C₁ = 1 nF a C₂ = 10 nF urči typ filtru a obě mezní frekvence. Načrtni charakteristiku a vysvětli mezní frekvenci a řád filtru.</p>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Při nízkých frekvencích přeruší cestu k výstupu sériový kondenzátor. Při vysokých frekvencích stáhne první kondenzátor mezilehlý uzel k zemi. Jde o pásmovou propust druhého řádu. Mezní frekvence najdeš tam, kde amplituda klesne na maximum dělené √2.</p>
-        <h2>Řešený příklad</h2><p>Vrchol je kolem 5,03 kHz při −6,44 dB. Na hladině −9,45 dB odečteš dolní mez 741 Hz a horní mez 34,16 kHz.</p></div>
+        <summary>Zobrazit postup a výsledek</summary>
+        <div>
+          <ol>
+            <li><strong>Typ.</strong> Při nízké frekvenci sériový C₂ blokuje cestu k výstupu. Při vysoké frekvenci C₁ stahuje mezilehlý uzel k zemi. Jde o pásmovou propust.</li>
+            <li><strong>Přenos.</strong> Druhý článek zatěžuje první. Pro s = jω, ideální zdroj a vysokoimpedanční měření výstupu vyjde H(s) = ks/(1 + as + bs²), kde k = R₂C₂ = 100 µs, a = R₁C₁ + R₁C₂ + R₂C₂ = 210 µs a b = R₁R₂C₁C₂ = 10⁻⁹ s².</li>
+            <li><strong>Vrchol a meze.</strong> Z |H| = k/√[a² + (1/ω − bω)²] vyjde maximum k/a ≈ 0,476 V/V při f₀ = 1/(2π√b) ≈ <strong>5,03 kHz</strong>. Pro obě meze polož |H| = |H|<sub>max</sub>/√2. Řešením |1/ω − bω| = a vyjdou <strong>741 Hz</strong> a <strong>34,16 kHz</strong>.</li>
+            <li><strong>Náčrt a řád.</strong> Na logaritmické ose frekvence označ vrchol při −6,44 dB a obě meze při −9,45 dB. Levý konec stoupá o 20 dB/dekádu, pravý klesá o 20 dB/dekádu. Druhou mocninou s ve jmenovateli poznáš filtr druhého řádu.</li>
+          </ol>
+          <p><strong>Oprava ručního řešení.</strong> Hodnoty 1,59 a 15,92 kHz ze vztahu 1/(2πRC) patří samostatným RC článkům. U celého filtru odečítej pokles 3,01 dB od jeho maxima.</p>
+        </div>
       </details>
-      <p><a class="lesson-link" data-explanation="termin-06-otazka-1" href="#termin6">Podrobný výklad v kapitole 02 →</a></p>
+      <p><a class="lesson-link" data-explanation="termin-06-otazka-1" href="#termin6">Schéma, odvození a graf v kapitole 02 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action action-primary" href="#termin-06-otazka-2">Další otázka →</a></nav>
     </section>
     <section class="workspace-view question-view" id="termin-06-otazka-2" data-view="exam">
       <p class="question-meta">6. ledna 2021 · otázka 2 ze 4</p>
       <h1>Neinvertující zesilovač a omezení výstupu</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-current="step" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Odvoď zesílení ze zpětnovazebního děliče a urči, od jakého vstupního napětí nastane ořez.</p>
+      <p class="question-prompt">Neinvertující OZ má R₁ = 40 kΩ, R₂ = 120 kΩ a napájení ±12 V. V první sekundě je vstup Uᵢₙ(t) = 5 cos(4πt) V, kde t je v sekundách. Pak následují přibližně 0,05 s dlouhé impulzy. Kladné (+3,3 V) začínají v 1,05 a 1,15 s, záporné (−3,3 V) v 1,10 a 1,20 s. Poslední kladný impulz (+5 V) je od 1,80 do 1,85 s. Mimo impulzy je po první sekundě vstup nulový. Urči zesílení, načrtni výstup a vyznač vliv offsetu, rychlosti přeběhu a výstupního rozkmitu.</p>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Pro zápornou zpětnou vazbu v lineárním režimu platí U₋ ≈ U₊. Z děliče vyjde A = 1 + R₂/R₁. Pro náčrt nejdřív spočítej lineární výstup a potom ho omez podle dostupného výstupního rozkmitu.</p>
-        <h2>Řešený příklad</h2><p>Pro R₁ = 40 kΩ a R₂ = 120 kΩ je A = 4 V/V. Při ideálním rozkmitu ±12 V začíná ořez na |Uᵥₛₜ| = 3 V. Vstup +5 V tedy dává výstup +12 V.</p></div>
+        <summary>Zobrazit postup a výsledek</summary>
+        <div>
+          <ol>
+            <li><strong>Zesílení.</strong> Záporná zpětná vazba v lineárním režimu drží U₋ ≈ U₊. Dělič dává U₋ = UₒᵤₜR₁/(R₁ + R₂), takže A = 1 + R₂/R₁ = <strong>4 V/V</strong> (12,04 dB).</li>
+            <li><strong>Ideální průběh.</strong> Vynásob vstup čtyřmi a výsledek omez na ±12 V. Ořez začíná při |Uᵢₙ| = 3 V. Kosinus má zploštělé vrcholy i dna, průchody nulou zůstávají ve stejných časech.</li>
+            <li><strong>Impulzy od 1 s.</strong> Kladné impulzy začínají přibližně v 1,05 s, 1,15 s a 1,80 s a dávají +12 V, záporné začínají v 1,10 s a 1,20 s a dávají −12 V. Každý trvá asi 0,05 s. Mezi sérií impulzů a posledním impulzem je výstup od cca 1,25 do 1,80 s nulový.</li>
+          </ol>
+          <h2>Jak do náčrtu zakreslit reálný OZ</h2>
+          <ul>
+            <li><strong>Vstupní offset.</strong> V lineární části posuň úroveň přibližně o 4·V<sub>OS</sub> podle znaménka offsetu. Posun se projeví i na úsecích s nulovým vstupem.</li>
+            <li><strong>Rychlost přeběhu (slew rate, SR).</strong> Nakresli šikmé hrany se sklonem omezeným na SR. Skok z +12 V na −12 V potřebuje alespoň 24 V/SR. Na sekundové ose může být šikmá hrana vidět až ve zvětšeném detailu.</li>
+            <li><strong>Výstupní rozkmit (rail-to-rail).</strong> Výstup rail-to-rail se přiblíží k napájecím mezím. Skutečné úrovně ořezu závisejí na typu OZ a zátěži. Případná hodnota ±10,5 V slouží jako ilustrace.</li>
+          </ul>
+          <p><strong>Oprava ručního náčrtu.</strong> Časy hran převezmi ze vstupního grafu. V ručním náčrtu je zejména návrat na nulu po sérii impulzů posunutý přibližně k 1,5 s.</p>
+        </div>
       </details>
-      <p><a class="lesson-link" data-explanation="termin-06-otazka-2" href="#exam06q2">Podrobný výklad v kapitole 02 →</a></p>
+      <p><a class="lesson-link" data-explanation="termin-06-otazka-2" href="#exam06q2">Schéma, časový průběh a detail hrany v kapitole 02 →</a></p>
       <p><a href="#cvik-neinvertujici">Procvičit zisk na dalším příkladu →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-06-otazka-1">← Předchozí otázka</a><a class="action action-primary" href="#termin-06-otazka-3">Další otázka →</a></nav>
     </section>
@@ -378,26 +397,36 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">6. ledna 2021 · otázka 3 ze 4</p>
       <h1>Spektrum AM SSB a SSB-SC</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-current="step" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Načrtni horní postranní pásmo a vysvětli, co se stane s nosnou a obsazenou šířkou pásma po jejím potlačení.</p>
+      <p class="question-prompt">Vysvětli jednopásmovou amplitudovou modulaci. Načrtni kladnou část spektra pro SSB s nosnou a pro SSB-SC a vysvětli výhodu potlačení nosné.</p>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Horní varianta SSB přenáší pásmo nad frekvencí nosné. Ve variantě s ponechanou nosnou přidej na její frekvenci spektrální čáru. SSB-SC tuto čáru potlačí a zachová šířku postranního pásma.</p>
-        <h2>Řešený příklad</h2><p>Pro nosnou 100 kHz a modulační tón 2 kHz má horní varianta s nosnou čáry na 100 a 102 kHz. SSB-SC ponechá pouze 102 kHz.</p></div>
+        <summary>Zobrazit postup a výsledek</summary>
+        <div>
+          <ol>
+            <li><strong>Princip.</strong> U běžné AM leží kolem nosné f<sub>c</sub> dvě postranní pásma a každé nese tutéž informaci. SSB (single sideband) ponechá jedno z nich. Zvol třeba horní pásmo USB.</li>
+            <li><strong>Náčrt.</strong> U SSB s nosnou vyznač čáru na f<sub>c</sub> a horní pásmo až do f<sub>c</sub> + B, kde B je nejvyšší modulační frekvence. V SSB-SC (suppressed carrier) zůstane stejné pásmo bez čáry na f<sub>c</sub>. Pro tón 2 kHz a nosnou 100 kHz to jsou čáry na 100 a 102 kHz, respektive samotná čára na 102 kHz.</li>
+            <li><strong>Úspora.</strong> Odstranění jednoho pásma zmenší šířku z 2B na B. Potlačení nosné šetří vysílací výkon a šířka pásma zůstává B. Přijímač si při demodulaci vytvoří místní nosnou.</li>
+          </ol>
+        </div>
       </details>
-      <p><a class="lesson-link" data-explanation="termin-06-otazka-3" href="#exam06q3">Podrobný výklad v kapitole 10 →</a></p>
+      <p><a class="lesson-link" data-explanation="termin-06-otazka-3" href="#exam06q3">Nákresy spekter a podrobný výklad v kapitole 10 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-06-otazka-2">← Předchozí otázka</a><a class="action action-primary" href="#termin-06-otazka-4">Další otázka →</a></nav>
     </section>
     <section class="workspace-view question-view" id="termin-06-otazka-4" data-view="exam">
       <p class="question-meta">6. ledna 2021 · otázka 4 ze 4</p>
       <h1>Vrcholový detektor se superdiodou</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-current="step" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Popiš, kdy dioda vede, kdy kondenzátor drží hodnotu a jak se detektor vynuluje.</p>
+      <p class="question-prompt">Kondenzátor vrcholového detektoru je před měřením vybitý. Vysvětli funkci obvodu i superdiody a načrtni závislost výstupu na vstupu při plynulém růstu od −5 V do +5 V.</p>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Nový vyšší vstup otevře diodu a nabije kondenzátor. Když vstup klesne, dioda se uzavře a kondenzátor drží špičku. Operační zesilovač ve vodivém stavu kompenzuje úbytek na diodě. K vybití slouží spínač s rezistorem.</p>
-        <h2>Řešený příklad</h2><p>Po resetu na 0 V a při vstupu rostoucím od −5 V do +5 V výstup drží 0 V až do průchodu nulou. Od nuly potom sleduje vstup.</p></div>
+        <summary>Zobrazit postup a výsledek</summary>
+        <div>
+          <ol>
+            <li><strong>Nabití a držení.</strong> Jakmile vstup překročí napětí uložené na C, výstupní pin OZ stoupne a otevře diodu. C se nabíjí a výstup za diodou sleduje vstup. Při poklesu vstupu pod uloženou špičku se dioda zavře a C drží napětí. Sepnutí SW umožní vybití přes R, pokud vstup současně C nedobíjí.</li>
+            <li><strong>Superdioda.</strong> Tvoří ji OZ a dioda ve zpětné vazbě. Zpětná vazba snímá napětí až za diodou. Při vedení zvýší OZ napětí na svém pinu o propustný úbytek diody, takže napětí na C může sledovat i vstup hluboko pod běžným úbytkem samotné diody.</li>
+            <li><strong>Náčrt.</strong> Po resetu a s rozpojeným SW spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). V tomto směru a za ideálních podmínek platí Uₒᵤₜ = max(0, Uᵢₙ). Při následném poklesu vstupu detektor drží dosažených +5 V.</li>
+          </ol>
+        </div>
       </details>
-      <p><a class="lesson-link" data-explanation="termin-06-otazka-4" href="#exam06q4">Podrobný výklad v kapitole 04 →</a></p>
+      <p><a class="lesson-link" data-explanation="termin-06-otazka-4" href="#exam06q4">Schéma a graf vrcholového detektoru v kapitole 04 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-06-otazka-3">← Předchozí otázka</a><a class="action action-primary" href="#zkousky">Přehled termínů →</a></nav>
     </section>
     <section class="workspace-view question-view" id="termin-08-otazka-1" data-view="exam">
