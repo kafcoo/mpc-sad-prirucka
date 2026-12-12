@@ -2056,9 +2056,9 @@ resize.observe(liveGraph);
 <h3>Teoretická úloha · časový a frekvenční multiplex</h3>
 
 <h4>Co dělá multiplexor a demultiplexor</h4>
-<p>Multiplexor (MUX, multiplexor) sdílí jedno fyzické médium mezi několika nezávislými vstupními signály. Demultiplexor (DEMUX, demultiplexer) na přijímací straně každý díl přenosu podle dohodnutého pravidla přiřadí správnému výstupu a podle potřeby obnoví původní signál.</p>
+<p>Multiplexor (MUX, multiplexor) umožňuje přenášet několik nezávislých vstupních signálů po jednom fyzickém médiu. Na přijímací straně demultiplexor (DEMUX, demultiplexer) přiřadí každý díl přenosu podle dohodnutého pravidla správnému výstupu. Podle potřeby obnoví původní signál.</p>
 <h4>Časový multiplex (Time Division Multiplexing, TDM)</h4>
-<p>Synchronní MUX postupně připojuje vstupy A, B a C do časových slotů (time slots) společné linky. Každý slot může využít celé její dostupné frekvenční pásmo. Čítač na přijímači se synchronizuje podle taktu a hranice rámce, aby DEMUX rozesílal údaje v pořadí A, B, C. U analogových vzorků navazuje držení hodnoty a podle potřeby rekonstrukční dolní propust.</p>
+<p>Synchronní MUX postupně připojuje vstupy A, B a C do časových slotů (time slots) společné linky. Každý slot může využít celé její dostupné frekvenční pásmo. Čítač v přijímači se synchronizuje podle taktu a hranice rámce. Díky tomu DEMUX rozděluje údaje v pořadí A, B, C. U analogových vzorků navazuje držení hodnoty a podle potřeby rekonstrukční dolní propust.</p>
 <figure>
 <svg viewBox="0 0 450 227" role="img" aria-label="Časový multiplex. Tři vstupy vstupují do multiplexoru, rámce A B C běží linkou a demultiplexor je podle společného taktu a fáze rozděluje ke třem výstupům." style="width:100%;max-width:660px;height:auto">
 <g fill="none" stroke="currentColor" stroke-width="2"><path d="M37 33H107 M37 55H107 M37 77H107 M170 55H279 M353 33H408 M353 55H408 M353 77H408 M138 89V111H316V89"></path><path d="m101 29 6 4-6 4m0 14 6 4-6 4m0 14 6 4-6 4m169-30 6 4-6 4m129-30 6 4-6 4m0 14 6 4-6 4m0 14 6 4-6 4"></path><rect x="107" y="21" width="63" height="68" rx="6"></rect><rect x="279" y="21" width="74" height="68" rx="6"></rect></g>
@@ -2094,7 +2094,7 @@ resize.observe(liveGraph);
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad dimenzování TDM</summary>
 <div>
-<p>Čtyři kanály vzorkujeme po 2&nbsp;kSa/s. V rámci je po jednom 12bitovém vzorku každého kanálu a 8 bitů pro synchronizaci. Jeden rámec nese 4 · 12 + 8 = 56 bitů a za sekundu jich projde 2&nbsp;000. Minimální hrubá bitová rychlost je 56 bit/rámec · 2&nbsp;000 rámců/s = <strong>112 kbit/s</strong>. Analogový MUX před společným ADC musí odevzdat 4 · 2&nbsp;000 = <strong>8&nbsp;000 vzorků/s</strong>. Jeden kanál je vybrán každých 500 µs, konverze a ustálení se však při rovných slotech musejí vejít do 125 µs. Výpočet hrubé rychlosti předpokládá přenos bez dalšího linkového kódování.</p>
+<p>Čtyři kanály vzorkujeme po 2&nbsp;kSa/s. V rámci je po jednom 12bitovém vzorku každého kanálu a 8 bitů pro synchronizaci. Jeden rámec nese 4 · 12 + 8 = 56 bitů a za sekundu jich projde 2&nbsp;000. Minimální hrubá bitová rychlost je 56 bit/rámec · 2&nbsp;000 rámců/s = <strong>112 kbit/s</strong>. Analogový MUX před společným ADC musí odevzdat 4 · 2&nbsp;000 = <strong>8&nbsp;000 vzorků/s</strong>. Tentýž kanál se vybírá každých 500 µs. Mají-li všechny sloty stejnou délku, musí se konverze a ustálení dohromady vejít do 125 µs. Výpočet hrubé rychlosti předpokládá přenos bez dalšího linkového kódování.</p>
 </div>
 </details>
 </section>
@@ -2102,7 +2102,7 @@ resize.observe(liveGraph);
 <section id="k08-wdm">
 <h3>Vlnový multiplex ve vlákně</h3>
 
-<p>Vlnový multiplex (Wavelength Division Multiplexing, WDM) přiřazuje kanálům různé optické nosné s vlnovou délkou λ, například 1&nbsp;310 nm a 1&nbsp;550 nm. Optický slučovač je zavádí do jednoho vlákna a přijímací optické filtry je oddělují ještě před fotodetektory jednotlivých větví. Současný přenos na různých optických frekvencích je příbuzný FDM. Dielektrické vlákno poskytuje galvanické oddělení signálové cesty, kterému se věnuje <a href="#kapitola-09">kapitola 09</a>.</p>
+<p>Vlnový multiplex (Wavelength Division Multiplexing, WDM) přiřazuje kanálům různé optické nosné s vlnovou délkou λ, například 1&nbsp;310 nm a 1&nbsp;550 nm. Optický slučovač zavádí nosné do jednoho vlákna. Na straně přijímače je optické filtry oddělují ještě před fotodetektory jednotlivých větví. Současný přenos na různých optických frekvencích je příbuzný FDM. Dielektrické vlákno poskytuje galvanické oddělení signálové cesty, kterému se věnuje <a href="#kapitola-09">kapitola 09</a>.</p>
 </section>
 
 <section id="k08-analogovy-mux">
