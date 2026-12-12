@@ -31,6 +31,7 @@ Parser HTML našel 124 jedinečných ID, žádnou duplicitu a žádný statický
 | [03 · sn. 24, LM317](index.html#k03-proudove-zdroje) | **Souhlasí.** Z referenčního úbytku OUT–ADJ vychází vztah v příručce včetně I_ADJ·R₂ a přibližný proud 1,25 V/125 Ω = 10 mA. |
 | [05 · sn. 7–8, Kontrola strmosti ze snímků](index.html#k05-rad-a-strmost) | **Souhlasí.** Dvě nuly v počátku znamenají v dolní asymptotě typické HP druhého řádu +40 dB/dekádu, tedy +12,04 dB/oktávu. Hodnota na mezi je samostatný bod, sklon v jeho okolí závisí na přenosu. |
 | [05 · sn. 10, převod strmosti](index.html#k05-rad-a-strmost) | **Souhlasí.** 6 log₂(10) = 19,9316 dB/dekádu. Snímek má 19,31. Pro 6,0206 dB/oktávu vychází 20 dB/dekádu. |
+| [06 · sn. 9, Čtení sn.](index.html#k06-komparator) | **Souhlasí.** Kolem jediného prahu mohou šumové průchody opakovaně měnit znaménko rozdílu vstupů. Dva odlišné prahy zavádějí pásmo, ve kterém malá změna vstupu současný stav nepřeklopí. |
 | [06 · sn. 15, Oprava sn.](index.html#k06-amplitudovy-selektor) | **Souhlasí při dostupném rozkmitu OZ a vodivé D₂.** Zpětná vazba drží společný uzel na přibližně 5 V, anodu D₂ přibližně na 5 V + U_D2. V poloze 5 V − U_D2 by byl diferenciální vstup kladný. Při záporných vstupech blokují diody a zátěž stáhne uzel přibližně na 0 V. |
 | [07 · sn. 14, Čtení sn.](index.html#k07-integracni-adc) | **Souhlasí.** Pro kladný vstup a invertující integrátor U_INIT = −uᵢ T₁/(RC). Integrace −U_REF pak dává kladný sklon a T₂ = uᵢ T₁/U_REF. Kladné uᵢ v roli počátečního napětí by dalo zápornou dobu návratu. |
 | [07 · sn. 23–24, Oprava sn.](index.html#k07-sar) | **Souhlasí pro model s jedním taktem na bit.** Při 10 MHz má takt 0,1 µs. SAR vyjde 1,2 µs (12 taktů) a 1,6 µs (16 taktů). Čítačový model vyjde 409,5 µs a 6553,5 µs. |
@@ -44,3 +45,12 @@ Parser HTML našel 124 jedinečných ID, žádnou duplicitu a žádný statický
 - Posuvník a předvolby zatížení potřebovaly skript. Bez něj se zobrazil výchozí pruh s 5,00 mV naměřenými a 5,00 mV ztracenými i výpočet v textu. Ovládací prvky zůstaly viditelné.
 - RC laboratoř potřebovala skript pro změnu součástek, předvolby a přizpůsobení grafu. Bez něj se zobrazily předpočítané SVG a výstupy pro sadu A. Ovládací prvky zůstaly viditelné.
 - U vrcholového detektoru bez skriptu zůstal statický graf a skryl se posuvník. U SAR zůstal řešený příklad a skryl se interaktivní panel.
+
+## Závěrečné ověření po úpravách
+
+- 127 jedinečných ID a 339 interních odkazů s existujícím cílem. Všechna původní ID a fragmenty odkazů jsou zachované. Porovnání našlo všech 3451 původních textových uzlů výkladu, zadání a řešení ve stejném pořadí a stejnou geometrii SVG.
+- WebKit s JavaScriptem při šířkách 320 a 1100 px. Ověřeno hledání, skok na shodu ve sbaleném bloku, otevření kotvy, označení aktuální kapitoly, hromadné rozbalování, předvolby obou simulací a návrat z výkladu k otázce. Hledání zahrnuje HTML text mimo navigaci a proměnlivé ovládací prvky. Samotné popisy uvnitř obrázků a SVG se neprohledávají.
+- WebKit s vypnutým JavaScriptem při šířkách 320 a 390 px. Viditelné kapitoly a zadání, funkční nativní rozbalování a skoky na kotvy. Statický RC graf zobrazuje sadu A s hodnotami 741 Hz, 5,03 kHz, 34,16 kHz, −6,44 dB a −9,45 dB. Model zátěže ukazuje výchozích 100 kΩ a pruh s 5,00 mV naměřenými a 5,00 mV úbytku.
+- Tisková pravidla ověřena layoutovým testem v režimu bez skriptů. Se skripty se po události tisku obnoví původní stav rozbalení.
+- Ověřená hierarchie nadpisů bez přeskočených úrovní, popisky obrázků a SVG, cíl odkazu pro přeskočení navigace, návrat fokusu po Escape a vodorovný posuv tabulek a vzorců v jejich kontejnerech. Kontrolované kombinace normálního textu, navigace, odkazů, poznámek a zvýraznění mají poměr kontrastu 5,98 : 1 až 13,17 : 1.
+- Krátké výpočty a zmínky o snímcích, které jsou přímo součástí výkladových odstavců, zůstaly v těchto odstavcích. Rozbalovací bloky pokrývají samostatné příklady, odvození a poznámky.

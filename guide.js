@@ -27,7 +27,7 @@ function updateChapter() {
 function queueChapterUpdate() {
   if (updateQueued) return;
   updateQueued = true;
-  requestAnimationFrame(updateChapter);
+  setTimeout(updateChapter, 30);
 }
 
 window.addEventListener('scroll', queueChapterUpdate, {passive: true});
@@ -81,7 +81,7 @@ function visitFragment() {
     returnLink.remove();
   }
 
-  const heading = target.matches('.workspace-view, section, article') ? target.querySelector('h1, h2, h3') : null;
+  const heading = target.matches('.workspace-view, section, article') ? target.querySelector('h1, h2, h3, h4') : null;
   const focusTarget = heading || (target.matches('details') ? target.querySelector('summary') : target);
   if (!focusTarget.matches('a, button, input, summary')) focusTarget.setAttribute('tabindex', '-1');
   focusTarget.focus({preventScroll: true});
@@ -119,6 +119,7 @@ let currentMatch = -1;
 function clearSearch() {
   const parents = new Set();
   for (const hit of matches.flat()) {
+    if (!hit.isConnected) continue;
     parents.add(hit.parentNode);
     hit.replaceWith(...hit.childNodes);
   }
@@ -142,7 +143,7 @@ function showMatch(index) {
 function textRuns() {
   const walker = document.createTreeWalker(guide, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden], button, .detail-controls')
+      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden], button, output, .controls, .presets, .result, .detail-controls, #peak-graph-caption, #resistance, #peak-reading')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -227,3 +228,15 @@ for (const chapter of chapters) {
   chapter.addEventListener('toggle', updateLabel, true);
   toolbar.hidden = false;
 }
+
+let closedForPrint = [];
+window.addEventListener('beforeprint', () => {
+  for (const detail of guide.querySelectorAll('details:not([open])')) {
+    closedForPrint.push(detail);
+    detail.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const detail of closedForPrint) detail.open = false;
+  closedForPrint = [];
+});

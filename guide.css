@@ -69,3 +69,81 @@ html { scroll-padding-top: 4.5rem; }
   color: var(--muted);
 }
 .workspace-view details.source > summary { color: inherit; }
+
+.skip-link {
+  position: fixed;
+  inset: .4rem auto auto .6rem;
+  z-index: 4;
+  padding: .55rem .85rem;
+  background: #fff;
+  border-radius: .4rem;
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+:where(a, summary, input, button, [tabindex]):focus-visible {
+  outline: 3px solid #944504;
+  outline-offset: 3px;
+}
+.site-nav-inner > a:focus-visible,
+.site-nav-inner > details > summary:focus-visible {
+  background: #244b5a;
+  color: #fff;
+  outline: 3px solid #fae7ad;
+}
+.nav-popover a:focus-visible {
+  background: #e5f3f0;
+  color: #08665f;
+  outline-offset: -3px;
+}
+
+.lesson > header h2,
+.workspace-view > h2 {
+  border: 0;
+  padding-top: 0;
+}
+.lesson .legacy-main h3 {
+  font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+  line-height: 1.25;
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+  margin: 2.5rem 0 1rem;
+}
+.lesson h4 { font-size: 1.2rem; }
+.table-scroll {
+  max-width: 100%;
+  margin-block: .85rem;
+  overflow-x: auto;
+}
+.table-scroll table { min-width: 30rem; }
+.table-scroll th, .table-scroll td { overflow-wrap: normal; }
+.formula, .eq {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+@media (max-width: 650px) {
+  body { font-size: 1rem; line-height: 1.65; }
+  .table-scroll td, .table-scroll th { font-size: .94rem; padding: .45rem .55rem; }
+  .chapter-nav a, .local-toc a, .detail-controls button,
+  .search-input button, .search-actions button { min-height: 44px; }
+  .chapter-detail > summary { padding-inline: .85rem; }
+  .chapter-detail > div { padding-inline: .85rem; }
+}
+@media (max-width: 355px) {
+  .site-nav-inner { padding-inline: .5rem; gap: .1rem; }
+  .site-nav .to-top, .nav-panel > summary { padding-inline: .4rem; }
+}
+@media print {
+  nav, .skip-link, .detail-controls, .presets, .controls, .app input, .ends { display: none !important; }
+  details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+  details > summary { break-after: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .table-scroll, .formula, .eq { overflow: visible; white-space: normal; }
+  .table-scroll table { min-width: 0; }
+  .search-hit, .search-hit.is-current { background: transparent; outline: 0; }
+  .workspace-view, .lesson { background: #fff; }
+}
