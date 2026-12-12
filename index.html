@@ -327,11 +327,44 @@ details.source p { margin: .4rem 0 0; }
 @media print {
   .site-nav, .question-steps, .question-controls { display: none; }
 }
-</style></head><body>
+</style><link rel="stylesheet" href="guide.css"></head><body>
 <nav class="site-nav" aria-label="Hlavní navigace">
   <div class="site-nav-inner">
-    <a href="#prehled">Obsah kurzu</a>
-    <a href="#zkousky">Teoretické úlohy</a>
+    <details class="nav-panel chapter-picker">
+      <summary>Obsah<span class="active-chapter" aria-hidden="true"></span></summary>
+      <ul class="nav-popover">
+        <li><a href="#prehled">Obsah kurzu</a></li>
+        <li><a href="#kapitola-01">Signál a akviziční cesta</a></li>
+        <li><a href="#kapitola-02">Úprava signálu</a></li>
+        <li><a href="#kapitola-03">Napájení a zdroje referenčního napětí</a></li>
+        <li><a href="#kapitola-04">Integrační a derivační zesilovače, usměrňovače a detektory</a></li>
+        <li><a href="#kapitola-05">Pasivní, aktivní a antialiasingové filtry</a></li>
+        <li><a href="#kapitola-06">Omezovače, komparátory a Flash ADC</a></li>
+        <li><a href="#kapitola-07">Digitálně-analogový převod a architektury ADC</a></li>
+        <li><a href="#kapitola-08">Multiplexace signálů</a></li>
+        <li><a href="#kapitola-09">Galvanické oddělení signálu</a></li>
+        <li><a href="#kapitola-10">Modulace a přenos signálu</a></li>
+        <li><a href="#kapitola-11">Napájecí zdroje</a></li>
+        <li><a href="#zkousky">Teoretické úlohy</a></li>
+      </ul>
+    </details>
+    <details class="nav-panel" id="search-panel" hidden>
+      <summary>Hledat</summary>
+      <form class="nav-popover" role="search">
+        <label for="guide-search">Hledat v příručce</label>
+        <div class="search-input">
+          <input type="search" id="guide-search" required>
+          <button type="submit">Hledat</button>
+        </div>
+        <div class="search-actions">
+          <button type="button" data-search-step="-1" disabled>Předchozí</button>
+          <button type="button" data-search-step="1" disabled>Další</button>
+          <button type="reset">Vymazat</button>
+        </div>
+        <output role="status" for="guide-search"></output>
+      </form>
+    </details>
+    <a class="to-top" href="#studijni-prirucka">↑ Nahoru</a>
   </div>
 </nav>
 <main id="studijni-prirucka">
@@ -2119,73 +2152,6 @@ resize.observe(liveGraph);
 </ul>
 
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 11 · Napájecí zdroje, snímky 3–50.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-10">← Kapitola 10</a> <a href="#zkousky">Teoretické úlohy</a></nav></article></main><script>
-(() => {
-  const guide = document.getElementById('studijni-prirucka');
-  const views = [...guide.children].filter(element => element.matches('.workspace-view'));
-  const overview = document.getElementById('prehled');
-  const examNav = document.querySelector('.site-nav a[href="#zkousky"]');
-  const courseNav = document.querySelector('.site-nav a[href="#prehled"]');
-  const explanations = new Map();
-
-  for (const link of guide.querySelectorAll('[data-explanation]')) {
-    const questionId = link.dataset.explanation;
-    const topicId = link.hash.slice(1);
-    explanations.set(questionId, topicId);
-    link.hash = `${topicId}/${questionId}`;
-  }
-
-  for (const nav of guide.querySelectorAll('.chapter-nav')) {
-    const back = document.createElement('a');
-    back.className = 'exam-return';
-    back.hidden = true;
-    nav.prepend(back);
-  }
-  const returnLinks = guide.querySelectorAll('.exam-return');
-
-  function render(moveFocus) {
-    const [targetId, questionId] = location.hash.slice(1).split('/');
-    const destination = document.getElementById(targetId);
-    const target = destination && guide.contains(destination) ? destination : overview;
-    const activeView = target.closest('.workspace-view') || overview;
-    if (target.matches('details')) target.open = true;
-    const returningToQuestion = explanations.get(questionId) === targetId;
-
-    for (const view of views) {
-      view.hidden = view !== activeView;
-    }
-    for (const link of returnLinks) {
-      link.hidden = !returningToQuestion;
-      if (returningToQuestion) {
-        link.href = `#${questionId}`;
-        link.textContent = questionId.startsWith('cvik-') ? '← Zpět k příkladu' : '← Zpět k otázce';
-      }
-    }
-
-    const activeNav = activeView.dataset.view === 'exam' ? examNav : courseNav;
-    courseNav.removeAttribute('aria-current');
-    examNav.removeAttribute('aria-current');
-    activeNav.setAttribute('aria-current', 'location');
-
-    const heading = activeView.querySelector('h1');
-    document.title = activeView === overview ? 'MPC-SAD · Studijní příručka' :
-      `${heading.textContent} · MPC-SAD`;
-    const viewStart = target === activeView;
-    const scrollTarget = viewStart ? activeView : target;
-    const focusTarget = viewStart ? heading :
-      target.matches('section') ? target.querySelector('h2, h3') || target : target;
-
-    if (!moveFocus) return;
-    focusTarget.setAttribute('tabindex', '-1');
-    focusTarget.focus({preventScroll: true});
-    if (viewStart) {
-      window.scrollTo(0, 0);
-    } else {
-      scrollTarget.scrollIntoView();
-    }
-  }
-
-  render(Boolean(location.hash));
-  window.addEventListener('hashchange', () => render(true));
-})();
-</script></body></html>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 11 · Napájecí zdroje, snímky 3–50.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-10">← Kapitola 10</a> <a href="#zkousky">Teoretické úlohy</a></nav></article></main>
+<script src="guide.js" defer></script>
+</body></html>
