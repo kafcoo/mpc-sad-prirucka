@@ -441,3 +441,8 @@ html { scroll-padding-top: 4.5rem; }
   .reading-layout .lesson > .chapter-nav--top { padding-inline: .75rem; }
   .reading-layout :is(.landing, #zkousky, .question-view) { max-width: none; }
 }
+
+@media screen and (min-width: 1200px) {
+  .lesson > header p { max-width: 94ch; }
+  .lesson :is(.lesson-body, .legacy-main) :is(p, .chapter-detail) { max-width: 105ch; }
+}
