@@ -28,6 +28,99 @@ for (const view of views) {
   toc.hidden = true;
 }
 
+const modeControls = new Map(views.flatMap(view => {
+  const control = view.querySelector('.chapter-mode');
+  return control ? [[view, control]] : [];
+}));
+const modePreferenceKey = 'sad-reading-mode';
+let preferredMode = 'detailed';
+try {
+  if (localStorage.getItem(modePreferenceKey) === 'intuitive') preferredMode = 'intuitive';
+} catch { /* The guide also works with storage disabled. */ }
+
+function showMode(view, mode) {
+  const control = modeControls.get(view);
+  if (!control || view.dataset.mode === mode) return;
+  view.dataset.mode = mode;
+  for (const variant of view.querySelectorAll('[data-reading]')) {
+    variant.hidden = variant.dataset.reading !== mode;
+  }
+  for (const button of control.querySelectorAll('button[data-mode]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+}
+
+// A temporary detail keeps its own reading position without changing the saved mode.
+let detailOrigin;
+
+for (const [view, control] of modeControls) {
+  control.hidden = false;
+  const sections = [...view.querySelectorAll(':is(.lesson-body, .legacy-main) > section:has(> [data-reading])')];
+  control.addEventListener('click', event => {
+    const mode = event.target.closest('button[data-mode]')?.dataset.mode;
+    if (!mode) return;
+    preferredMode = mode;
+    try { localStorage.setItem(modePreferenceKey, mode); } catch { /* In-memory preference is enough. */ }
+
+    if (view.dataset.mode === mode) return;
+    const line = control.getBoundingClientRect().bottom + 28;
+    const origin = detailOrigin;
+    detailOrigin = undefined;
+    // scrollIntoView reserves space for both sticky bars and a small gap.
+    const section = sections.findLast(item => item.getBoundingClientRect().top <= line);
+    const restore = mode === 'intuitive' && origin?.section.closest('.workspace-view') === view &&
+      origin.section.getBoundingClientRect().bottom > line &&
+      origin.section.getBoundingClientRect().top < innerHeight;
+    showMode(view, mode);
+    if (restore) {
+      origin.button.focus({preventScroll: true});
+      window.scrollBy(0, origin.button.getBoundingClientRect().top - origin.top);
+    } else if (section) {
+      section.scrollIntoView({block: 'start'});
+    }
+    queueSectionUpdate();
+  });
+  for (const button of view.querySelectorAll('.section-detail')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      detailOrigin = {button, section: button.closest('section'), top: button.getBoundingClientRect().top};
+      showMode(view, 'detailed');
+      focusAndScroll(button.closest('section'));
+    });
+  }
+}
+
+const multiplexFigure = guide.querySelector('.multiplex-figure');
+if (multiplexFigure) {
+  const channels = multiplexFigure.querySelector('.multiplex-channels');
+  const diagram = multiplexFigure.querySelector('svg');
+  const slots = [...diagram.querySelectorAll('[data-tdm-slot]')];
+  const bands = [...diagram.querySelectorAll('[data-fdm-band]')];
+  const rate = multiplexFigure.querySelector('[data-tdm-rate]');
+  const bandwidth = multiplexFigure.querySelector('[data-fdm-width]');
+  const number = new Intl.NumberFormat('cs-CZ');
+  function drawMultiplex(count) {
+    if (![2, 3, 4].includes(count)) return;
+    const width = 270 / count;
+    slots.forEach((slot, index) => {
+      const x = 22 + width * index;
+      const rect = slot.querySelector('rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('width', width);
+      slot.querySelector('text').setAttribute('x', x + width / 2);
+      slot.toggleAttribute('hidden', index >= count);
+      bands[index].toggleAttribute('hidden', index >= count);
+    });
+    const labels = ['A a B', 'A, B a C', 'A, B, C a D'][count - 2];
+    diagram.setAttribute('aria-label', `Kanály ${labels} po sobě v časových slotech a vedle sebe ve frekvenčních pásmech`);
+    rate.textContent = number.format(count * 1000);
+    bandwidth.textContent = 4 * count + 2 * (count - 1);
+  }
+  channels.addEventListener('change', event => drawMultiplex(Number(event.target.value)));
+  drawMultiplex(Number(channels.querySelector('input:checked').value));
+  channels.hidden = false;
+}
+
 let currentView;
 let lastSection;
 let sectionUpdatePending = false;
@@ -36,7 +129,10 @@ function updateSection() {
   sectionUpdatePending = false;
   const menus = sectionMenus.get(currentView);
   if (!menus) return;
-  const readingLine = navigation.getBoundingClientRect().bottom + 28;
+  const navBottom = navigation.getBoundingClientRect().bottom;
+  const control = modeControls.get(currentView);
+  const controlHeight = control && control.getBoundingClientRect().top <= navBottom + 1 ? control.offsetHeight : 0;
+  const readingLine = navBottom + controlHeight + 28;
   const links = [...menus[0].querySelectorAll('a')];
   const atBottom = window.scrollY > 0 &&
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -74,6 +170,7 @@ function showView(view) {
     menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
   }
   currentView = view;
+  showMode(view, preferredMode);
   lastSection = undefined;
   for (const menu of sectionMenus.get(view) || []) menu.hidden = false;
   const activeId = view.dataset.view === 'exam' ? 'zkousky' : view.id;
@@ -111,6 +208,46 @@ for (const panel of panels) {
   });
 }
 
+const appearanceControls = navigation.querySelector('.appearance-controls');
+if (appearanceControls) {
+  const themeToggle = appearanceControls.querySelector('[data-theme-toggle]');
+  const focusToggle = appearanceControls.querySelector('[data-focus-toggle]');
+  const appearanceKey = 'sad-appearance';
+  let dark = false;
+  let focused = false;
+  try {
+    const stored = JSON.parse(localStorage.getItem(appearanceKey));
+    dark = stored?.theme === 'dark';
+    focused = stored?.focus === true;
+  } catch { /* The guide also works with storage disabled. */ }
+
+  function applyAppearance() {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.toggleAttribute('data-focus', focused);
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    focusToggle.setAttribute('aria-pressed', String(focused));
+  }
+
+  function saveAppearance() {
+    applyAppearance();
+    const preferences = {theme: dark ? 'dark' : 'light', focus: focused};
+    try { localStorage.setItem(appearanceKey, JSON.stringify(preferences)); }
+    catch { /* In-memory preferences are enough. */ }
+  }
+
+  themeToggle.addEventListener('click', () => {
+    dark = !dark;
+    saveAppearance();
+  });
+  focusToggle.addEventListener('click', () => {
+    focused = !focused;
+    saveAppearance();
+    queueSectionUpdate();
+  });
+  applyAppearance();
+  appearanceControls.hidden = false;
+}
+
 function reveal(target) {
   for (let ancestor = target; ancestor && ancestor !== guide; ancestor = ancestor.parentElement) {
     if (ancestor.matches('details')) ancestor.open = true;
@@ -118,17 +255,23 @@ function reveal(target) {
 }
 
 function visitFragment(moveFocus = true) {
-  const [targetId] = location.hash.slice(1).split('/');
+  detailOrigin = undefined;
+  const [targetId, modeHint] = location.hash.slice(1).split('/');
   const destination = document.getElementById(targetId);
   const target = destination && guide.contains(destination) ? destination : overview;
   showView(target.closest('.workspace-view') || currentView || overview);
+  const requiredMode = target.closest('[data-reading]')?.dataset.reading ||
+    (modeHint === 'podrobne' ? 'detailed' : undefined);
+  if (requiredMode) showMode(currentView, requiredMode);
   reveal(target);
 
   if (moveFocus) focusAndScroll(target);
 }
 
 function focusAndScroll(target) {
-  const heading = target.matches('.workspace-view, section, article') ? target.querySelector('h1, h2, h3, h4') : null;
+  const visibleContent = [...target.children].find(child => child.matches('[data-reading]:not([hidden])'));
+  const heading = target.matches('.workspace-view, section, article')
+    ? (visibleContent || target).querySelector('h1, h2, h3, h4') : null;
   const focusTarget = heading || (target.matches('details') ? target.querySelector('summary') : target);
   if (!focusTarget.matches('a, button, input, summary')) focusTarget.setAttribute('tabindex', '-1');
   focusTarget.focus({preventScroll: true});
@@ -139,7 +282,7 @@ function focusAndScroll(target) {
 
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
-  if (!navigation.contains(event.target) || link) {
+  if (!navigation.contains(event.target) || link || appearanceControls?.contains(event.target)) {
     for (const panel of panels) panel.open = false;
   }
   if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -147,6 +290,14 @@ document.addEventListener('click', event => {
   if (link.hash === '#studijni-prirucka') {
     event.preventDefault();
     focusAndScroll(link.matches('.skip-link') ? guide : currentView);
+    return;
+  }
+  if (link.hasAttribute('data-explanation') &&
+      modeControls.has(document.getElementById(link.hash.slice(1))?.closest('.workspace-view'))) {
+    event.preventDefault();
+    const detailHash = `${link.hash}/podrobne`;
+    if (detailHash !== location.hash) history.pushState(null, '', detailHash);
+    visitFragment();
     return;
   }
   if (link.hash === location.hash) {
@@ -163,6 +314,31 @@ const searchForm = searchPanel.querySelector('form');
 const searchInput = searchForm.querySelector('input');
 const searchStatus = searchForm.querySelector('output');
 const stepButtons = [...searchForm.querySelectorAll('[data-search-step]')];
+let searchOrigin;
+const returnToReading = document.createElement('button');
+returnToReading.type = 'button';
+returnToReading.textContent = '← Zpět k původnímu výkladu';
+returnToReading.hidden = true;
+searchForm.append(returnToReading);
+returnToReading.addEventListener('click', () => {
+  const origin = searchOrigin;
+  if (!origin) return;
+  searchOrigin = undefined;
+  returnToReading.hidden = true;
+  searchForm.reset();
+  searchPanel.open = false;
+  searchPanel.querySelector('summary').focus({preventScroll: true});
+  if (location.hash !== origin.hash) history.pushState(null, '', origin.hash || location.pathname + location.search);
+  showView(origin.view);
+  showMode(origin.view, origin.mode);
+  detailOrigin = origin.detail;
+  for (const detail of origin.view.querySelectorAll('details[open]')) {
+    if (!origin.expanded.has(detail)) detail.open = false;
+  }
+  window.scrollTo(0, origin.y);
+  queueSectionUpdate();
+});
+
 let matches = [];
 let currentMatch = -1;
 
@@ -181,6 +357,13 @@ function clearSearch() {
 
 function showMatch(index) {
   if (!matches.length) return;
+  if (!searchOrigin) {
+    searchOrigin = {view: currentView, mode: currentView.dataset.mode, hash: location.hash,
+      y: window.scrollY, detail: detailOrigin,
+      expanded: new Set(currentView.querySelectorAll('details[open]'))};
+    returnToReading.hidden = false;
+  }
+  detailOrigin = undefined;
   matches[currentMatch]?.forEach(hit => hit.classList.remove('is-current'));
   currentMatch = (index + matches.length) % matches.length;
   const group = matches[currentMatch];
@@ -190,6 +373,8 @@ function showMatch(index) {
     history.pushState(null, '', `#${view.id}`);
     showView(view);
   }
+  const mode = group[0].closest('[data-reading]')?.dataset.reading;
+  if (mode) showMode(view, mode);
   reveal(group[0]);
   group[0].scrollIntoView({block: 'center', inline: 'nearest'});
   searchStatus.textContent = `${currentMatch + 1} / ${matches.length}`;
@@ -199,7 +384,7 @@ function showMatch(index) {
 function textRuns() {
   const walker = document.createTreeWalker(guide, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden]:not(.workspace-view), button, output, .controls, .presets, .result, #peak-graph-caption, #resistance, #peak-reading')
+      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden]:not(.workspace-view, [data-reading]), button, output, .multiplex-channels, [data-multiplex-values], .controls, .presets, .result, #peak-graph-caption, #resistance, #peak-reading')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -268,11 +453,19 @@ for (const button of stepButtons) {
 searchPanel.hidden = false;
 searchPanel.addEventListener('toggle', () => {
   if (searchPanel.open) searchInput.focus({preventScroll: true});
+  else if (!matches.length) {
+    searchOrigin = undefined;
+    returnToReading.hidden = true;
+  }
 });
 
 let closedForPrint = [];
 window.addEventListener('beforeprint', () => {
+  for (const view of modeControls.keys()) {
+    if (view !== currentView) showMode(view, preferredMode);
+  }
   for (const detail of guide.querySelectorAll('details:not([open])')) {
+    if (detail.closest('[data-reading][hidden]')) continue;
     closedForPrint.push(detail);
     detail.open = true;
   }

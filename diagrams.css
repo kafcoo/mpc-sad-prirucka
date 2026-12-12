@@ -1,0 +1,7 @@
+.lesson-body .demo-panel { max-width: 39rem; margin-inline: auto; }
+.lesson-body .demo-panel svg { display: block; width: 100%; max-width: 32rem; margin: .6rem auto; color: #17364b; background: #f1f5f6; border-radius: .4rem; }
+.demo-options { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+.lesson-body .demo-options button { font: inherit; font-size: .9rem; padding: .5rem .65rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper); border-radius: .45rem; cursor: pointer; }
+.lesson-body .demo-options button[aria-pressed=true] { color: white; background: #076660; border-color: #076660; font-weight: 650; }
+.lesson-body .demo-panel output { display: block; font: inherit; font-size: .95rem; line-height: 1.5; color: var(--text); text-align: left; }
+@media print { .demo-panel { display: none; } }
