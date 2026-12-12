@@ -209,3 +209,21 @@ for (const button of stepButtons) {
   button.addEventListener('click', () => showMatch(currentMatch + Number(button.dataset.searchStep)));
 }
 searchPanel.hidden = false;
+
+for (const chapter of chapters) {
+  const toolbar = chapter.querySelector('.detail-controls');
+  const button = toolbar.querySelector('button');
+  const details = [...chapter.querySelectorAll('details')];
+  const allOpen = () => details.every(detail => detail.open);
+  const updateLabel = () => {
+    button.textContent = allOpen() ? 'Sbalit vše' : 'Rozbalit vše';
+  };
+
+  button.addEventListener('click', () => {
+    const open = !allOpen();
+    for (const detail of details) detail.open = open;
+    updateLabel();
+  });
+  chapter.addEventListener('toggle', updateLabel, true);
+  toolbar.hidden = false;
+}

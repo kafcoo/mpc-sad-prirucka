@@ -53,3 +53,19 @@ html { scroll-padding-top: 4.5rem; }
   html { scroll-padding-top: 0; }
   .site-nav { display: none; }
 }
+
+.detail-controls {
+  width: min(100%, 980px);
+  margin: .75rem auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.chapter-detail > summary { line-height: 1.45; }
+.chapter-detail > div > :last-child { margin-block-end: 0; }
+.chapter-detail.slide-check { border-inline-start: .25rem solid #94600b; }
+.chapter-detail.slide-check > summary { color: #694300; }
+.workspace-view details.source {
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.workspace-view details.source > summary { color: inherit; }
