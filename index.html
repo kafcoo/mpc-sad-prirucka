@@ -253,14 +253,22 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
 .term-card li a { display: inline-block; padding-block: .22rem; }
 .practice-card { margin-top: .85rem; }
 .practice-card p { margin: .4rem 0; }
-.practice-circuit { max-width: 75ch; }
-.practice-circuit caption { text-align: left; font-weight: 650; }
-.practice-circuit td, .practice-circuit th {
-  padding: .5rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
+.question-figure { margin: 0 0 1.1rem; max-width: 34rem; }
+.question-figure svg { display: block; width: 100%; height: auto; margin: auto; }
+.question-figure figcaption { margin-top: .35rem; color: var(--muted); font-size: .92rem; }
+.question-figure svg { fill: currentColor; font: 16px system-ui, sans-serif; }
+.question-figure .wire, .exam-wires, .exam-axis, .exam-grid, .exam-reference, .exam-curve {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
+.question-figure .wire, .exam-wires { stroke-width: 2; }
+.exam-axis { stroke: #71839a; stroke-width: 1.25; }
+.exam-grid { stroke: #cedae1; }
+.exam-reference { stroke: #71839a; stroke-dasharray: 4 4; }
+.exam-curve { stroke: #08665f; stroke-width: 2.5; }
+.exam-point { fill: #08665f; }
 .question-answer li + li { margin-top: .45rem; }
 .action, .question-steps a {
   display: inline-flex;
@@ -336,7 +344,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       </div></section>
     </div>
     <section class="workspace-view" id="zkousky" data-view="exam">
-      <h1>Zkouškové otázky</h1><p>Vyber termín nebo konkrétní otázku.</p>
+      <h1>Zkouškové otázky</h1><p>Vyber termín nebo otázku. Pod zadáním si můžeš rozbalit správnou odpověď a postup.</p>
       <div class="terms"><section class="term-card"><h2>6. ledna 2021</h2><p>Čtyři otázky s vypracovanými postupy a náčrty.</p><ol><li><a href="#termin-06-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-06-otazka-2">Neinvertující zesilovač a omezení výstupu</a></li><li><a href="#termin-06-otazka-3">Spektrum AM SSB a SSB-SC</a></li><li><a href="#termin-06-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-06-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section><section class="term-card"><h2>8. ledna 2021</h2><ol><li><a href="#termin-08-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-08-otazka-2">Invertující zesilovač a omezení výstupu</a></li><li><a href="#termin-08-otazka-3">Časový a frekvenční multiplex</a></li><li><a href="#termin-08-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-08-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section></div>
@@ -351,9 +359,23 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">6. ledna 2021 · otázka 1 ze 4</p>
       <h1>Pasivní RC filtr a mezní frekvence</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-current="step" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Od vstupu vede sériově R₁, z mezilehlého uzlu C₁ na zem a sériově C₂ na výstup. Z výstupu vede R₂ na zem. Pro R₁ = R₂ = 10 kΩ, C₁ = 1 nF a C₂ = 10 nF urči typ filtru a obě mezní frekvence. Načrtni charakteristiku a vysvětli mezní frekvenci a řád filtru.</p>
+      <p class="question-prompt">Ze schématu urči typ filtru a vypočítej obě mezní frekvence. Načrtni amplitudovou charakteristiku v decibelech na logaritmické ose frekvence a vysvětli na ní mezní frekvenci a řád filtru.</p>
+      <figure class="question-figure">
+      <svg class="circuit" viewBox="0 0 430 170" role="img" aria-label="Schéma ze zadání 6. 1. 2021. Od vstupu sériově R1, z uzlu Ux C1 do země, dále sériově C2 do výstupu, R2 z výstupu do země.">
+          <g class="wire">
+          <path d="M37 67H83 M134 67H252 M264 67H393 M200 67V104 M200 112V149 M324 67V101 M324 130V149 M190 149H210 M317 149H331"></path>
+          <rect x="83" y="61" width="51" height="12"></rect><rect x="318" y="101" width="12" height="29"></rect>
+          <path class="plates" d="M252 54V80 M264 54V80 M186 104H214 M186 112H214"></path>
+          <circle cx="33" cy="67" r="4"></circle><circle cx="397" cy="67" r="4"></circle>
+          </g><circle cx="200" cy="67" r="3.5"></circle><circle cx="324" cy="67" r="3.5"></circle>
+          <g font-size="16"><text x="12" y="53">Uᵢₙ</text><text x="376" y="53">Uₒᵤₜ</text>
+          <text x="108" y="48" text-anchor="middle">R₁ · 10 kΩ</text><text x="200" y="49" text-anchor="middle">Uₓ</text>
+          <text x="257" y="28" text-anchor="middle">C₂ · 10 nF</text>
+          <text x="177" y="113" text-anchor="end">C₁ · 1 nF</text><text x="340" y="116">R₂</text><text x="340" y="137">10 kΩ</text></g></svg>
+      <figcaption>Zapojení pasivního filtru ze zadání, str. 1. Dolní svorky patří na společnou zem.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
             <li><strong>Typ.</strong> Při nízké frekvenci sériový C₂ blokuje cestu k výstupu. Při vysoké frekvenci C₁ stahuje mezilehlý uzel k zemi. Jde o pásmovou propust.</li>
@@ -362,6 +384,31 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
             <li><strong>Náčrt a řád.</strong> Na logaritmické ose frekvence označ vrchol při −6,44 dB a obě meze při −9,45 dB. Levý konec stoupá o 20 dB/dekádu, pravý klesá o 20 dB/dekádu. Druhou mocninou s ve jmenovateli poznáš filtr druhého řádu.</li>
           </ol>
           <p><strong>Oprava ručního řešení.</strong> Hodnoty 1,59 a 15,92 kHz ze vztahu 1/(2πRC) patří samostatným RC článkům. U celého filtru odečítej pokles 3,01 dB od jeho maxima.</p>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 530 222" role="img" aria-label="Amplitudová charakteristika pásmové propusti. Tečky vyznačují obě meze a vrchol.">
+          <path class="exam-grid" d="M50.00 27V177 M126.00 27V177 M202.00 27V177 M278.00 27V177 M354.00 27V177 M430.00 27V177 M506.00 27V177 M50 177.00H506 M50 152.00H506 M50 127.00H506 M50 102.00H506 M50 77.00H506 M50 52.00H506 M50 27.00H506"/>
+          <path class="exam-axis" d="M50 27V177H506"/>
+          <path class="exam-reference" d="M50 50.62H506"/><circle class="exam-point" cx="268.11" cy="50.62" r="3"/><circle class="exam-point" cx="331.34" cy="43.10" r="3"/><circle class="exam-point" cx="394.55" cy="50.62" r="3"/>
+          <polyline class="exam-curve" points="69.00,174.59 72.80,172.09 76.60,169.59 80.40,167.09 84.20,164.59 88.00,162.09 91.80,159.59 95.60,157.09 99.40,154.59 103.20,152.09 107.00,149.59 110.80,147.09 114.60,144.59 118.40,142.09 122.20,139.59 126.00,137.09 129.80,134.59 133.60,132.09 137.40,129.59 141.20,127.10 145.00,124.60 148.80,122.10 152.60,119.60 156.40,117.10 160.20,114.61 164.00,112.11 167.80,109.61 171.60,107.12 175.40,104.63 179.20,102.14 183.00,99.65 186.80,97.16 190.60,94.68 194.40,92.20 198.20,89.73 202.00,87.27 205.80,84.82 209.60,82.37 213.40,79.95 217.20,77.54 221.00,75.15 224.80,72.79 228.60,70.46 232.40,68.17 236.20,65.94 240.00,63.76 243.80,61.65 247.60,59.63 251.40,57.70 255.20,55.88 259.00,54.18 262.80,52.61 266.60,51.17 270.40,49.88 274.20,48.73 278.00,47.73 281.80,46.86 285.60,46.11 289.40,45.48 293.20,44.96 297.00,44.53 300.80,44.17 304.60,43.88 308.40,43.65 312.20,43.47 316.00,43.34 319.80,43.24 323.60,43.17 327.40,43.13 331.20,43.11 335.00,43.12 338.80,43.16 342.60,43.23 346.40,43.33 350.20,43.46 354.00,43.64 357.80,43.86 361.60,44.15 365.40,44.50 369.20,44.92 373.00,45.44 376.80,46.06 380.60,46.80 384.40,47.66 388.20,48.66 392.00,49.79 395.80,51.07 399.60,52.50 403.40,54.06 407.20,55.75 411.00,57.56 414.80,59.49 418.60,61.50 422.40,63.60 426.20,65.78 430.00,68.01 433.80,70.29 437.60,72.62 441.40,74.97 445.20,77.36 449.00,79.77 452.80,82.20 456.60,84.64 460.40,87.09 464.20,89.55 468.00,92.02 471.80,94.50 475.60,96.98 479.40,99.47 483.20,101.95 487.00,104.45 490.80,106.94 494.60,109.43 498.40,111.93 502.20,114.42 506.00,116.92"/>
+          <text x="50.00" y="197" text-anchor="middle">1</text>
+          <text x="126.00" y="197" text-anchor="middle">10</text>
+          <text x="202.00" y="197" text-anchor="middle">100</text>
+          <text x="278.00" y="197" text-anchor="middle">1k</text>
+          <text x="354.00" y="197" text-anchor="middle">10k</text>
+          <text x="430.00" y="197" text-anchor="middle">100k</text>
+          <text x="506.00" y="197" text-anchor="middle">1M</text>
+          <text x="43" y="181.00" text-anchor="end">−60</text>
+          <text x="43" y="156.00" text-anchor="end">−50</text>
+          <text x="43" y="131.00" text-anchor="end">−40</text>
+          <text x="43" y="106.00" text-anchor="end">−30</text>
+          <text x="43" y="81.00" text-anchor="end">−20</text>
+          <text x="43" y="56.00" text-anchor="end">−10</text>
+          <text x="43" y="31.00" text-anchor="end">0</text>
+          <text x="50" y="17">|H| [dB]</text><text x="506" y="217" text-anchor="end">f [Hz]</text>
+          </svg>
+          <figcaption>Mezní frekvence 741 Hz a 34,16 kHz leží 3,01 dB pod maximem při 5,03 kHz.</figcaption>
+          </figure>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-06-otazka-1" href="#termin6">Schéma, odvození a graf v kapitole 02 →</a></p>
@@ -371,9 +418,42 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">6. ledna 2021 · otázka 2 ze 4</p>
       <h1>Neinvertující zesilovač a omezení výstupu</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-current="step" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Neinvertující OZ má R₁ = 40 kΩ, R₂ = 120 kΩ a napájení ±12 V. V první sekundě je vstup Uᵢₙ(t) = 5 cos(4πt) V, kde t je v sekundách. Pak následují přibližně 0,05 s dlouhé impulzy. Kladné (+3,3 V) začínají v 1,05 a 1,15 s, záporné (−3,3 V) v 1,10 a 1,20 s. Poslední kladný impulz (+5 V) je od 1,80 do 1,85 s. Mimo impulzy je po první sekundě vstup nulový. Urči zesílení, načrtni výstup a vyznač vliv offsetu, rychlosti přeběhu a výstupního rozkmitu.</p>
+      <p class="question-prompt">Ze zapojení vypočítej zesílení a podle vstupního grafu načrtni časový průběh výstupu. Zesilovač je napájený ±12 V. V náčrtu vyznač vliv vstupního offsetu, rychlosti přeběhu a výstupního rozkmitu (rail-to-rail).</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 490 186" role="img" aria-label="Neinvertující OZ. R1 má 40 kΩ, R2 má 120 kΩ.">
+      <g class="exam-wires">
+      <path d="M57 81H238M238 121H211V152H260M314 152H389V101M211 152H169M115 152H89V164M238 64V138L315 101Z M315 101H436"/>
+      <rect x="115" y="145" width="54" height="14"/><rect x="260" y="145" width="54" height="14"/>
+      <path d="M76 164H102M81 169H97M86 174H92"/>
+      <circle cx="53" cy="81" r="4"/><circle cx="440" cy="101" r="4"/></g>
+      <circle cx="211" cy="152" r="3.5"/><circle cx="389" cy="101" r="3.5"/><text x="142" y="137" text-anchor="middle">R₁ · 40 kΩ</text><text x="287" y="137" text-anchor="middle">R₂ · 120 kΩ</text><text x="247" y="86">+</text><text x="247" y="126">−</text><text x="12" y="86">Uᵢₙ</text><text x="448" y="106">Uₒᵤₜ</text>
+      </svg>
+      <figcaption>Zapojení zesilovače ze zadání, str. 2.</figcaption>
+      </figure>
+      <figure class="question-figure">
+      <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uᵢₙ [V] od 0 do 2 sekund, termín 6. ledna.">
+      <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
+      <path class="exam-axis" d="M50 27V177H506"/>
+
+      <polyline class="exam-curve" points="50.00,27.00 51.42,27.23 52.85,27.92 54.27,29.07 55.70,30.67 57.12,32.71 58.55,35.17 59.98,38.05 61.40,41.32 62.83,44.97 64.25,48.97 65.67,53.29 67.10,57.92 68.53,62.81 69.95,67.95 71.38,73.30 72.80,78.82 74.22,84.49 75.65,90.27 77.08,96.12 78.50,102.00 79.92,107.88 81.35,113.73 82.78,119.51 84.20,125.18 85.62,130.70 87.05,136.05 88.47,141.19 89.90,146.08 91.32,150.71 92.75,155.03 94.18,159.03 95.60,162.68 97.03,165.95 98.45,168.83 99.88,171.29 101.30,173.33 102.72,174.93 104.15,176.08 105.57,176.77 107.00,177.00 108.42,176.77 109.85,176.08 111.28,174.93 112.70,173.33 114.12,171.29 115.55,168.83 116.98,165.95 118.40,162.68 119.83,159.03 121.25,155.03 122.67,150.71 124.10,146.08 125.52,141.19 126.95,136.05 128.38,130.70 129.80,125.18 131.23,119.51 132.65,113.73 134.07,107.88 135.50,102.00 136.93,96.12 138.35,90.27 139.77,84.49 141.20,78.82 142.62,73.30 144.05,67.95 145.48,62.81 146.90,57.92 148.32,53.29 149.75,48.97 151.18,44.97 152.60,41.32 154.02,38.05 155.45,35.17 156.88,32.71 158.30,30.67 159.73,29.07 161.15,27.92 162.57,27.23 164.00,27.00 165.43,27.23 166.85,27.92 168.28,29.07 169.70,30.67 171.12,32.71 172.55,35.17 173.97,38.05 175.40,41.32 176.82,44.97 178.25,48.97 179.67,53.29 181.10,57.92 182.53,62.81 183.95,67.95 185.38,73.30 186.80,78.82 188.22,84.49 189.65,90.27 191.08,96.12 192.50,102.00 193.92,107.88 195.35,113.73 196.78,119.51 198.20,125.18 199.62,130.70 201.05,136.05 202.47,141.19 203.90,146.08 205.33,150.71 206.75,155.03 208.17,159.03 209.60,162.68 211.03,165.95 212.45,168.83 213.88,171.29 215.30,173.33 216.72,174.93 218.15,176.08 219.58,176.77 221.00,177.00 222.42,176.77 223.85,176.08 225.28,174.93 226.70,173.33 228.12,171.29 229.55,168.83 230.97,165.95 232.40,162.68 233.83,159.03 235.25,155.03 236.67,150.71 238.10,146.08 239.53,141.19 240.95,136.05 242.38,130.70 243.80,125.18 245.22,119.51 246.65,113.73 248.08,107.88 249.50,102.00 250.92,96.12 252.35,90.27 253.78,84.49 255.20,78.82 256.62,73.30 258.05,67.95 259.48,62.81 260.90,57.92 262.33,53.29 263.75,48.97 265.17,44.97 266.60,41.32 268.02,38.05 269.45,35.17 270.88,32.71 272.30,30.67 273.73,29.07 275.15,27.92 276.58,27.23 278.00,27.00"/>
+      <polyline class="exam-curve" points="278.00,27.00 278.00,27.00 278.00,102.00 289.40,102.00 289.40,52.50 300.80,52.50 300.80,151.50 312.20,151.50 312.20,52.50 323.60,52.50 323.60,151.50 335.00,151.50 335.00,102.00 460.40,102.00 460.40,27.00 471.80,27.00 471.80,102.00 506.00,102.00 506.00,102.00"/>
+      <text x="50.00" y="197" text-anchor="middle">0</text>
+      <text x="164.00" y="197" text-anchor="middle">0,5</text>
+      <text x="278.00" y="197" text-anchor="middle">1</text>
+      <text x="323.60" y="197" text-anchor="middle">1,2</text>
+      <text x="369.20" y="197" text-anchor="middle">1,4</text>
+      <text x="414.80" y="197" text-anchor="middle">1,6</text>
+      <text x="460.40" y="197" text-anchor="middle">1,8</text>
+      <text x="506.00" y="197" text-anchor="middle">2</text>
+      <text x="43" y="181.00" text-anchor="end">−5</text>
+      <text x="43" y="106.00" text-anchor="end">0</text>
+      <text x="43" y="31.00" text-anchor="end">+5</text>
+      <text x="50" y="17">Uᵢₙ [V]</text><text x="506" y="217" text-anchor="end">t [s]</text>
+      </svg>
+      <figcaption>Vstupní napětí podle zadání, str. 2. Po kosinu o amplitudě 5 V následují přibližně po 0,05 s dlouhé impulzy. Kladné +3,3 V začínají v 1,05 a 1,15 s, záporné −3,3 V v 1,10 a 1,20 s. Poslední kladný impulz +5 V je přibližně od 1,80 do 1,85 s.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
             <li><strong>Zesílení.</strong> Záporná zpětná vazba v lineárním režimu drží U₋ ≈ U₊. Dělič dává U₋ = UₒᵤₜR₁/(R₁ + R₂), takže A = 1 + R₂/R₁ = <strong>4 V/V</strong> (12,04 dB).</li>
@@ -387,6 +467,41 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
             <li><strong>Výstupní rozkmit (rail-to-rail).</strong> Výstup rail-to-rail se přiblíží k napájecím mezím. Skutečné úrovně ořezu závisejí na typu OZ a zátěži. Případná hodnota ±10,5 V slouží jako ilustrace.</li>
           </ul>
           <p><strong>Oprava ručního náčrtu.</strong> Časy hran převezmi ze vstupního grafu. V ručním náčrtu je zejména návrat na nulu po sérii impulzů posunutý přibližně k 1,5 s.</p>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uₒᵤₜ [V] od 0 do 2 sekund, termín 6. ledna.">
+          <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
+          <path class="exam-axis" d="M50 27V177H506"/>
+
+          <polyline class="exam-curve" points="50.00,27.00 51.42,27.00 52.85,27.00 54.27,27.00 55.70,27.00 57.12,27.00 58.55,27.00 59.98,27.00 61.40,27.00 62.83,27.00 64.25,27.00 65.67,27.00 67.10,28.53 68.53,36.69 69.95,45.25 71.38,54.16 72.80,63.37 74.22,72.82 75.65,82.45 77.08,92.19 78.50,102.00 79.92,111.81 81.35,121.55 82.78,131.18 84.20,140.63 85.62,149.84 87.05,158.75 88.47,167.31 89.90,175.47 91.32,177.00 92.75,177.00 94.18,177.00 95.60,177.00 97.03,177.00 98.45,177.00 99.88,177.00 101.30,177.00 102.72,177.00 104.15,177.00 105.57,177.00 107.00,177.00 108.42,177.00 109.85,177.00 111.28,177.00 112.70,177.00 114.12,177.00 115.55,177.00 116.98,177.00 118.40,177.00 119.83,177.00 121.25,177.00 122.67,177.00 124.10,175.47 125.52,167.31 126.95,158.75 128.38,149.84 129.80,140.63 131.23,131.18 132.65,121.55 134.07,111.81 135.50,102.00 136.93,92.19 138.35,82.45 139.77,72.82 141.20,63.37 142.62,54.16 144.05,45.25 145.48,36.69 146.90,28.53 148.32,27.00 149.75,27.00 151.18,27.00 152.60,27.00 154.02,27.00 155.45,27.00 156.88,27.00 158.30,27.00 159.73,27.00 161.15,27.00 162.57,27.00 164.00,27.00 165.43,27.00 166.85,27.00 168.28,27.00 169.70,27.00 171.12,27.00 172.55,27.00 173.97,27.00 175.40,27.00 176.82,27.00 178.25,27.00 179.67,27.00 181.10,28.53 182.53,36.69 183.95,45.25 185.38,54.16 186.80,63.37 188.22,72.82 189.65,82.45 191.08,92.19 192.50,102.00 193.92,111.81 195.35,121.55 196.78,131.18 198.20,140.63 199.62,149.84 201.05,158.75 202.47,167.31 203.90,175.47 205.33,177.00 206.75,177.00 208.17,177.00 209.60,177.00 211.03,177.00 212.45,177.00 213.88,177.00 215.30,177.00 216.72,177.00 218.15,177.00 219.58,177.00 221.00,177.00 222.42,177.00 223.85,177.00 225.28,177.00 226.70,177.00 228.12,177.00 229.55,177.00 230.97,177.00 232.40,177.00 233.83,177.00 235.25,177.00 236.67,177.00 238.10,175.47 239.53,167.31 240.95,158.75 242.38,149.84 243.80,140.63 245.22,131.18 246.65,121.55 248.08,111.81 249.50,102.00 250.92,92.19 252.35,82.45 253.78,72.82 255.20,63.37 256.62,54.16 258.05,45.25 259.48,36.69 260.90,28.53 262.33,27.00 263.75,27.00 265.17,27.00 266.60,27.00 268.02,27.00 269.45,27.00 270.88,27.00 272.30,27.00 273.73,27.00 275.15,27.00 276.58,27.00 278.00,27.00"/>
+          <polyline class="exam-curve" points="278.00,27.00 278.00,27.00 278.00,102.00 289.40,102.00 289.40,27.00 300.80,27.00 300.80,177.00 312.20,177.00 312.20,27.00 323.60,27.00 323.60,177.00 335.00,177.00 335.00,102.00 460.40,102.00 460.40,27.00 471.80,27.00 471.80,102.00 506.00,102.00 506.00,102.00"/>
+          <text x="50.00" y="197" text-anchor="middle">0</text>
+          <text x="164.00" y="197" text-anchor="middle">0,5</text>
+          <text x="278.00" y="197" text-anchor="middle">1</text>
+          <text x="323.60" y="197" text-anchor="middle">1,2</text>
+          <text x="369.20" y="197" text-anchor="middle">1,4</text>
+          <text x="414.80" y="197" text-anchor="middle">1,6</text>
+          <text x="460.40" y="197" text-anchor="middle">1,8</text>
+          <text x="506.00" y="197" text-anchor="middle">2</text>
+          <text x="43" y="181.00" text-anchor="end">−12</text>
+          <text x="43" y="106.00" text-anchor="end">0</text>
+          <text x="43" y="31.00" text-anchor="end">+12</text>
+          <text x="50" y="17">Uₒᵤₜ [V]</text><text x="506" y="217" text-anchor="end">t [s]</text>
+          </svg>
+          <figcaption>Výstup v modelu s ideálním rozkmitem ±12 V. Vliv offsetu a rychlosti přeběhu je v detailu hrany níže.</figcaption>
+          </figure>
+          <figure class="question-figure">
+          <svg class="diagram" viewBox="0 0 530 228" role="img" aria-label="Detail hrany. Výchozí úroveň výstupu je posunutá offsetem. Místo svislého skoku je šikmá hrana. Reálný strop je pod kladnou napájecí mezí.">
+          <path d="M56 178H505 M56 178V24" fill="none" stroke="#4c6578"></path>
+          <path d="M57 55H500" stroke="#a74b1d" stroke-dasharray="6 4"></path>
+          <path d="M57 154H158V55H500" fill="none" stroke="#738798" stroke-width="2" stroke-dasharray="5 6"></path>
+          <path d="M57 143H158L251 83H500" fill="none" stroke="#08776e" stroke-width="3"></path>
+          <path d="M343 54V83 M113 144V153" stroke="#575181" stroke-width="2"></path>
+          <text x="54" y="21">Uₒᵤₜ [V]</text><text x="502" y="212" text-anchor="end">t [s]</text><text x="501" y="48" text-anchor="end">+12 V</text>
+          <text x="75" y="129">offset</text><text x="183" y="150">slew rate</text><text x="500" y="111" text-anchor="end">skutečný strop</text>
+          </svg>
+          <figcaption>Detail kladné hrany. Přerušovaná čára značí ideální skok k +12 V. Plná ukazuje offset, omezený sklon a nižší skutečný strop.</figcaption>
+          </figure>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-06-otazka-2" href="#exam06q2">Schéma, časový průběh a detail hrany v kapitole 02 →</a></p>
@@ -398,14 +513,36 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <h1>Spektrum AM SSB a SSB-SC</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-current="step" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
       <p class="question-prompt">Vysvětli jednopásmovou amplitudovou modulaci. Načrtni kladnou část spektra pro SSB s nosnou a pro SSB-SC a vysvětli výhodu potlačení nosné.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 420 125" role="img" aria-label="Výchozí DSB pro jeden tón. Levá složka na 98 kHz, nosná na 100 kHz, pravá složka na 102 kHz.">
+      <path class="exam-axis" d="M40 12V87H382L375 83M382 87L375 91"/>
+      <path class="exam-curve" d="M115 87V54 M210 87V22 M305 87V54"/>
+      <text x="48" y="24">|S| [rel.]</text><text x="115" y="107" text-anchor="middle">98</text>
+      <text x="210" y="107" text-anchor="middle">100</text><text x="305" y="107" text-anchor="middle">102</text>
+      <text x="386" y="107">f [kHz]</text>
+      </svg>
+      <figcaption>Výchozí dvoupásmová AM pro tón 2 kHz a nosnou 100 kHz. Zkus z ní odvodit horní variantu SSB a SSB-SC.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
             <li><strong>Princip.</strong> U běžné AM leží kolem nosné f<sub>c</sub> dvě postranní pásma a každé nese tutéž informaci. SSB (single sideband) ponechá jedno z nich. Zvol třeba horní pásmo USB.</li>
             <li><strong>Náčrt.</strong> U SSB s nosnou vyznač čáru na f<sub>c</sub> a horní pásmo až do f<sub>c</sub> + B, kde B je nejvyšší modulační frekvence. V SSB-SC (suppressed carrier) zůstane stejné pásmo bez čáry na f<sub>c</sub>. Pro tón 2 kHz a nosnou 100 kHz to jsou čáry na 100 a 102 kHz, respektive samotná čára na 102 kHz.</li>
             <li><strong>Úspora.</strong> Odstranění jednoho pásma zmenší šířku z 2B na B. Potlačení nosné šetří vysílací výkon a šířka pásma zůstává B. Přijímač si při demodulaci vytvoří místní nosnou.</li>
           </ol>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 480 340" role="img" aria-label="Jednostranná kladná spektra. DSB s nosnou obsahuje dolní pásmo, nosnou a horní pásmo. SSB s nosnou obsahuje nosnou a horní pásmo. SSB s potlačenou nosnou obsahuje pouze horní pásmo." style="width:100%;max-width:680px;height:auto">
+          <g stroke="#8292a8" stroke-width="1.5" fill="none"><path d="M66 79H455M66 79V23M66 177H455M66 177V121M66 275H455M66 275V219"></path><path stroke-dasharray="4 5" d="M145 58V291M250 19V291M355 58V291"></path></g>
+          <g fill="#78abda" fill-opacity=".26" stroke="#3378ae" stroke-width="2">
+          <path transform="translate(500 0) scale(-1 1)" d="M250 79Q272 50 301 46Q332 45 355 79Z"></path><path d="M250 79Q272 50 301 46Q332 45 355 79Z"></path><path d="M250 177Q272 148 301 144Q332 143 355 177Z"></path><path d="M250 275Q272 246 301 242Q332 241 355 275Z"></path>
+          </g>
+          <g stroke="#c14d27" stroke-width="3"><path d="M250 79V25M250 177V123"></path></g>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="15"><text x="75" y="21">|S| [rel.]</text><text x="75" y="48">DSB</text><text x="75" y="146">SSB</text><text x="75" y="242">SSB-SC</text><text x="177" y="72">LSB</text><text x="290" y="72">USB</text><text x="290" y="170">USB</text><text x="290" y="268">USB</text><text x="145" y="310" text-anchor="middle">f<tspan baseline-shift="sub">c</tspan> − B</text><text x="250" y="310" text-anchor="middle">f<tspan baseline-shift="sub">c</tspan></text><text x="355" y="310" text-anchor="middle">f<tspan baseline-shift="sub">c</tspan> + B</text><text x="407" y="307">f [Hz]</text></g>
+          </svg>
+          <figcaption>Pásmový náčrt. V obou variantách je ponechané horní pásmo. Svislá čára na f<sub>c</sub> označuje nosnou.</figcaption>
+          </figure>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-06-otazka-3" href="#exam06q3">Nákresy spekter a podrobný výklad v kapitole 10 →</a></p>
@@ -415,15 +552,34 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">6. ledna 2021 · otázka 4 ze 4</p>
       <h1>Vrcholový detektor se superdiodou</h1>
       <nav class="question-steps" aria-label="Otázky termínu 6. ledna 2021"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-current="step" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Kondenzátor vrcholového detektoru je před měřením vybitý. Vysvětli funkci obvodu i superdiody a načrtni závislost výstupu na vstupu při plynulém růstu od −5 V do +5 V.</p>
+      <p class="question-prompt">Vysvětli princip zapojení, označ součástky tvořící superdiodu a popiš, jak se projeví její funkce. Kondenzátor je vybitý a SW rozpojený. Načrtni závislost výstupu na vstupu při plynulém růstu od −5 V do +5 V.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 440 250" role="img" aria-label="Překreslené zkouškové schéma, dioda směřuje od výstupního pinu OZ k uzlu výstupu. Z uzlu vede zpětná vazba na minus, kondenzátor na zem a rezistor přes otevřený spínač na zem.">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="34" cy="126" r="5"></circle><path d="M39 126H103 M103 74V145L182 109Z M182 109H207 M207 99V119L226 109Z M226 99V119 M226 109H394 M103 91H83V38H244V109 M271 109V150 M256 150H286 M256 158H286 M271 158V223 M354 109V130 M345 130H363V163H345Z M354 163V177 M354 177L366 195 M354 201V223 M257 223H285 M262 229H280 M268 235H274 M340 223H368 M345 229H363 M351 235H357"></path><circle cx="399" cy="109" r="5"></circle>
+      </g>
+      <g fill="currentColor"><circle cx="244" cy="109" r="4"></circle><circle cx="271" cy="109" r="4"></circle><circle cx="354" cy="109" r="4"></circle><circle cx="354" cy="177" r="3"></circle><circle cx="354" cy="201" r="3"></circle></g>
+      <g fill="currentColor" font-family="system-ui,sans-serif" font-size="17"><text x="8" y="110">U<tspan baseline-shift="sub" font-size="12">IN</tspan></text><text x="109" y="96">−</text><text x="109" y="132">+</text><text x="131" y="114">OZ</text><text x="209" y="88">D</text><text x="234" y="153">C</text><text x="370" y="151">R</text><text x="374" y="192">SW</text><text x="377" y="91">U<tspan baseline-shift="sub" font-size="12">OUT</tspan></text></g>
+      </svg>
+      <figcaption>Zapojení vrcholového detektoru ze zadání, str. 4.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
             <li><strong>Nabití a držení.</strong> Jakmile vstup překročí napětí uložené na C, výstupní pin OZ stoupne a otevře diodu. C se nabíjí a výstup za diodou sleduje vstup. Při poklesu vstupu pod uloženou špičku se dioda zavře a C drží napětí. Sepnutí SW umožní vybití přes R, pokud vstup současně C nedobíjí.</li>
             <li><strong>Superdioda.</strong> Tvoří ji OZ a dioda ve zpětné vazbě. Zpětná vazba snímá napětí až za diodou. Při vedení zvýší OZ napětí na svém pinu o propustný úbytek diody, takže napětí na C může sledovat i vstup hluboko pod běžným úbytkem samotné diody.</li>
             <li><strong>Náčrt.</strong> Po resetu a s rozpojeným SW spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). V tomto směru a za ideálních podmínek platí Uₒᵤₜ = max(0, Uᵢₙ). Při následném poklesu vstupu detektor drží dosažených +5 V.</li>
           </ol>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 430 222" role="img" aria-label="Výstup je nejprve nulový, od 0 do +5 V sleduje vstup.">
+          <g fill="none" stroke="#71839a" stroke-width="1"><path d="M58 31H369V171H58Z M58 101H369 M214 31V171"></path><path stroke-dasharray="4 4" d="M58 66H369 M58 136H369 M136 31V171 M292 31V171"></path></g>
+          <path d="M58 101H214L369 31" fill="none" stroke="#176ba6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="15"><text x="19" y="35">+5</text><text x="26" y="106">0</text><text x="19" y="176">−5</text><text x="48" y="193">−5</text><text x="209" y="193">0</text><text x="356" y="193">+5</text><text x="65" y="21">U<tspan baseline-shift="sub" font-size="11">OUT</tspan> [V]</text><text x="364" y="214">U<tspan baseline-shift="sub" font-size="11">IN</tspan> [V]</text></g>
+          </svg>
+          <figcaption>Od −5 V do 0 V je výstup nulový. Od 0 V do +5 V sleduje rostoucí vstup.</figcaption>
+          </figure>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-06-otazka-4" href="#exam06q4">Schéma a graf vrcholového detektoru v kapitole 04 →</a></p>
@@ -433,11 +589,56 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">8. ledna 2021 · otázka 1 ze 4</p>
       <h1>Pasivní RC filtr a mezní frekvence</h1>
       <nav class="question-steps" aria-label="Otázky termínu 8. ledna 2021"><a href="#termin-08-otazka-1" aria-current="step" aria-label="Otázka 1">1</a><a href="#termin-08-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-08-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-08-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Vysvětli, jak se posune charakteristika stejného filtru, když jsou odpory desetkrát menší a kapacity stokrát větší.</p>
+      <p class="question-prompt">Ze schématu urči typ filtru a vypočítej obě mezní frekvence. Načrtni amplitudovou charakteristiku v decibelech na logaritmické ose frekvence a vysvětli na ní mezní frekvenci a řád filtru.</p>
+      <figure class="question-figure">
+      <svg class="circuit" viewBox="0 0 430 170" role="img" aria-label="Schéma ze zadání 8. 1. 2021. Od vstupu sériově R1, z uzlu Ux C1 do země, dále sériově C2 do výstupu, R2 z výstupu do země.">
+          <g class="wire">
+          <path d="M37 67H83 M134 67H252 M264 67H393 M200 67V104 M200 112V149 M324 67V101 M324 130V149 M190 149H210 M317 149H331"></path>
+          <rect x="83" y="61" width="51" height="12"></rect><rect x="318" y="101" width="12" height="29"></rect>
+          <path class="plates" d="M252 54V80 M264 54V80 M186 104H214 M186 112H214"></path>
+          <circle cx="33" cy="67" r="4"></circle><circle cx="397" cy="67" r="4"></circle>
+          </g><circle cx="200" cy="67" r="3.5"></circle><circle cx="324" cy="67" r="3.5"></circle>
+          <g font-size="16"><text x="12" y="53">Uᵢₙ</text><text x="376" y="53">Uₒᵤₜ</text>
+          <text x="108" y="48" text-anchor="middle">R₁ · 1 kΩ</text><text x="200" y="49" text-anchor="middle">Uₓ</text>
+          <text x="257" y="28" text-anchor="middle">C₂ · 1 µF</text>
+          <text x="177" y="113" text-anchor="end">C₁ · 100 nF</text><text x="340" y="116">R₂</text><text x="340" y="137">1 kΩ</text></g></svg>
+      <figcaption>Zapojení pasivního filtru ze zadání, str. 1. Dolní svorky patří na společnou zem.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Každý součin RC je desetkrát větší, takže charakteristika se posune o jednu dekádu k nižším frekvencím. Poměr koeficientů určující vrcholový přenos se nemění.</p>
-        <h2>Řešený příklad</h2><p>Vrchol je kolem 503 Hz při −6,44 dB. Meze při poklesu o 3,01 dB jsou přibližně 74,1 Hz a 3,416 kHz.</p></div>
+        <summary>Zobrazit správnou odpověď a postup</summary>
+        <div>
+          <ol>
+            <li>Při velmi nízké frekvenci odpojuje C₂ výstup od vstupu, při vysoké C₁ stahuje mezilehlý uzel k zemi. Jde o <strong>pásmovou propust druhého řádu</strong>.</li>
+            <li>Se započtením zatížení prvního článku druhým vyjde H(s) = ks/(1 + as + bs²), kde k = R₂C₂ = 1 ms, a = R₁C₁ + R₁C₂ + R₂C₂ = 2,10 ms a b = R₁R₂C₁C₂ = 10⁻⁷ s².</li>
+            <li>Maximum k/a ≈ 0,476 V/V (−6,44 dB) nastane při f₀ = 1/(2π√b) ≈ <strong>503 Hz</strong>. Meze určí podmínka |H| = |H|<sub>max</sub>/√2, tedy |1/ω − bω| = a. Vyjde <strong>74,1 Hz a 3,416 kHz</strong> při −9,45 dB.</li>
+            <li>Levý konec charakteristiky stoupá a pravý klesá o 20 dB/dekádu. Člen s² ve jmenovateli určuje druhý řád. Obě meze jsou desetkrát níž než u termínu 6. ledna, protože časové konstanty RC jsou desetkrát větší.</li>
+          </ol>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 530 222" role="img" aria-label="Amplitudová charakteristika pásmové propusti. Tečky vyznačují obě meze a vrchol.">
+          <path class="exam-grid" d="M50.00 27V177 M126.00 27V177 M202.00 27V177 M278.00 27V177 M354.00 27V177 M430.00 27V177 M506.00 27V177 M50 177.00H506 M50 152.00H506 M50 127.00H506 M50 102.00H506 M50 77.00H506 M50 52.00H506 M50 27.00H506"/>
+          <path class="exam-axis" d="M50 27V177H506"/>
+          <path class="exam-reference" d="M50 50.62H506"/><circle class="exam-point" cx="192.11" cy="50.62" r="3"/><circle class="exam-point" cx="255.34" cy="43.10" r="3"/><circle class="exam-point" cx="318.55" cy="50.62" r="3"/>
+          <polyline class="exam-curve" points="50.00,137.09 53.80,134.59 57.60,132.09 61.40,129.59 65.20,127.10 69.00,124.60 72.80,122.10 76.60,119.60 80.40,117.10 84.20,114.61 88.00,112.11 91.80,109.61 95.60,107.12 99.40,104.63 103.20,102.14 107.00,99.65 110.80,97.16 114.60,94.68 118.40,92.20 122.20,89.73 126.00,87.27 129.80,84.82 133.60,82.37 137.40,79.95 141.20,77.54 145.00,75.15 148.80,72.79 152.60,70.46 156.40,68.17 160.20,65.94 164.00,63.76 167.80,61.65 171.60,59.63 175.40,57.70 179.20,55.88 183.00,54.18 186.80,52.61 190.60,51.17 194.40,49.88 198.20,48.73 202.00,47.73 205.80,46.86 209.60,46.11 213.40,45.48 217.20,44.96 221.00,44.53 224.80,44.17 228.60,43.88 232.40,43.65 236.20,43.47 240.00,43.34 243.80,43.24 247.60,43.17 251.40,43.13 255.20,43.11 259.00,43.12 262.80,43.16 266.60,43.23 270.40,43.33 274.20,43.46 278.00,43.64 281.80,43.86 285.60,44.15 289.40,44.50 293.20,44.92 297.00,45.44 300.80,46.06 304.60,46.80 308.40,47.66 312.20,48.66 316.00,49.79 319.80,51.07 323.60,52.50 327.40,54.06 331.20,55.75 335.00,57.56 338.80,59.49 342.60,61.50 346.40,63.60 350.20,65.78 354.00,68.01 357.80,70.29 361.60,72.62 365.40,74.97 369.20,77.36 373.00,79.77 376.80,82.20 380.60,84.64 384.40,87.09 388.20,89.55 392.00,92.02 395.80,94.50 399.60,96.98 403.40,99.47 407.20,101.95 411.00,104.45 414.80,106.94 418.60,109.43 422.40,111.93 426.20,114.42 430.00,116.92 433.80,119.42 437.60,121.92 441.40,124.41 445.20,126.91 449.00,129.41 452.80,131.91 456.60,134.41 460.40,136.91 464.20,139.41 468.00,141.91 471.80,144.41 475.60,146.91 479.40,149.41 483.20,151.91 487.00,154.41 490.80,156.91 494.60,159.41 498.40,161.91 502.20,164.41 506.00,166.91"/>
+          <text x="50.00" y="197" text-anchor="middle">1</text>
+          <text x="126.00" y="197" text-anchor="middle">10</text>
+          <text x="202.00" y="197" text-anchor="middle">100</text>
+          <text x="278.00" y="197" text-anchor="middle">1k</text>
+          <text x="354.00" y="197" text-anchor="middle">10k</text>
+          <text x="430.00" y="197" text-anchor="middle">100k</text>
+          <text x="506.00" y="197" text-anchor="middle">1M</text>
+          <text x="43" y="181.00" text-anchor="end">−60</text>
+          <text x="43" y="156.00" text-anchor="end">−50</text>
+          <text x="43" y="131.00" text-anchor="end">−40</text>
+          <text x="43" y="106.00" text-anchor="end">−30</text>
+          <text x="43" y="81.00" text-anchor="end">−20</text>
+          <text x="43" y="56.00" text-anchor="end">−10</text>
+          <text x="43" y="31.00" text-anchor="end">0</text>
+          <text x="50" y="17">|H| [dB]</text><text x="506" y="217" text-anchor="end">f [Hz]</text>
+          </svg>
+          <figcaption>Na okrajích propustného pásma klesne přenos o 3,01 dB vůči vrcholu.</figcaption>
+          </figure>
+        </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-1" href="#termin8">Podrobný výklad v kapitole 02 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action action-primary" href="#termin-08-otazka-2">Další otázka →</a></nav>
@@ -446,11 +647,90 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">8. ledna 2021 · otázka 2 ze 4</p>
       <h1>Invertující zesilovač a omezení výstupu</h1>
       <nav class="question-steps" aria-label="Otázky termínu 8. ledna 2021"><a href="#termin-08-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-08-otazka-2" aria-current="step" aria-label="Otázka 2">2</a><a href="#termin-08-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-08-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Odvoď zisk z proudu ve vstupním rezistoru a urči polaritu ořezaného výstupu pro kladný vstup.</p>
+      <p class="question-prompt">Ze zapojení vypočítej zesílení a podle vstupního grafu načrtni časový průběh výstupu. Zesilovač je napájený ±12 V. V náčrtu vyznač vliv vstupního offsetu, rychlosti přeběhu a výstupního rozkmitu (rail-to-rail).</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 490 186" role="img" aria-label="Invertující OZ. R1 má 30 kΩ, R2 má 90 kΩ.">
+      <g class="exam-wires">
+      <path d="M57 81H95M149 81H201V37H261M315 37H389V101M201 81H238M238 121H215V154M238 64V138L315 101Z M315 101H436"/>
+      <rect x="95" y="74" width="54" height="14"/><rect x="261" y="30" width="54" height="14"/>
+      <path d="M202 154H228M207 159H223M212 164H218"/>
+      <circle cx="53" cy="81" r="4"/><circle cx="440" cy="101" r="4"/></g>
+      <circle cx="201" cy="81" r="3.5"/><circle cx="389" cy="101" r="3.5"/><text x="122" y="66" text-anchor="middle">R₁ · 30 kΩ</text><text x="288" y="21" text-anchor="middle">R₂ · 90 kΩ</text><text x="247" y="85">−</text><text x="247" y="126">+</text><text x="12" y="86">Uᵢₙ</text><text x="448" y="106">Uₒᵤₜ</text>
+      </svg>
+      <figcaption>Zapojení zesilovače ze zadání, str. 2.</figcaption>
+      </figure>
+      <figure class="question-figure">
+      <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uᵢₙ [V] od 0 do 2 sekund, termín 8. ledna.">
+      <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
+      <path class="exam-axis" d="M50 27V177H506"/>
+
+      <polyline class="exam-curve" points="50.00,102.00 51.42,97.29 52.85,92.61 54.27,87.99 55.70,83.46 57.12,79.04 58.55,74.76 59.98,70.65 61.40,66.73 62.83,63.03 64.25,59.57 65.67,56.38 67.10,53.46 68.53,50.84 69.95,48.54 71.38,46.57 72.80,44.94 74.22,43.66 75.65,42.74 77.08,42.18 78.50,42.00 79.92,42.18 81.35,42.74 82.78,43.66 84.20,44.94 85.62,46.57 87.05,48.54 88.47,50.84 89.90,53.46 91.32,56.38 92.75,59.57 94.18,63.03 95.60,66.73 97.03,70.65 98.45,74.76 99.88,79.04 101.30,83.46 102.72,87.99 104.15,92.61 105.57,97.29 107.00,102.00 108.42,106.71 109.85,111.39 111.28,116.01 112.70,120.54 114.12,124.96 115.55,129.24 116.98,133.35 118.40,137.27 119.83,140.97 121.25,144.43 122.67,147.62 124.10,150.54 125.52,153.16 126.95,155.46 128.38,157.43 129.80,159.06 131.23,160.34 132.65,161.26 134.07,161.82 135.50,162.00 136.93,161.82 138.35,161.26 139.77,160.34 141.20,159.06 142.62,157.43 144.05,155.46 145.48,153.16 146.90,150.54 148.32,147.62 149.75,144.43 151.18,140.97 152.60,137.27 154.02,133.35 155.45,129.24 156.88,124.96 158.30,120.54 159.73,116.01 161.15,111.39 162.57,106.71 164.00,102.00 165.43,97.29 166.85,92.61 168.28,87.99 169.70,83.46 171.12,79.04 172.55,74.76 173.97,70.65 175.40,66.73 176.82,63.03 178.25,59.57 179.67,56.38 181.10,53.46 182.53,50.84 183.95,48.54 185.38,46.57 186.80,44.94 188.22,43.66 189.65,42.74 191.08,42.18 192.50,42.00 193.92,42.18 195.35,42.74 196.78,43.66 198.20,44.94 199.62,46.57 201.05,48.54 202.47,50.84 203.90,53.46 205.33,56.38 206.75,59.57 208.17,63.03 209.60,66.73 211.03,70.65 212.45,74.76 213.88,79.04 215.30,83.46 216.72,87.99 218.15,92.61 219.58,97.29 221.00,102.00 222.42,106.71 223.85,111.39 225.28,116.01 226.70,120.54 228.12,124.96 229.55,129.24 230.97,133.35 232.40,137.27 233.83,140.97 235.25,144.43 236.67,147.62 238.10,150.54 239.53,153.16 240.95,155.46 242.38,157.43 243.80,159.06 245.22,160.34 246.65,161.26 248.08,161.82 249.50,162.00 250.92,161.82 252.35,161.26 253.78,160.34 255.20,159.06 256.62,157.43 258.05,155.46 259.48,153.16 260.90,150.54 262.33,147.62 263.75,144.43 265.17,140.97 266.60,137.27 268.02,133.35 269.45,129.24 270.88,124.96 272.30,120.54 273.73,116.01 275.15,111.39 276.58,106.71 278.00,102.00"/>
+      <polyline class="exam-curve" points="278.00,102.00 278.00,102.00 278.00,102.00 323.60,102.00 323.60,27.00 335.00,27.00 335.00,177.00 346.40,177.00 346.40,102.00 414.80,102.00 414.80,27.00 426.20,27.00 426.20,177.00 437.60,177.00 437.60,102.00 506.00,102.00 506.00,102.00"/>
+      <text x="50.00" y="197" text-anchor="middle">0</text>
+      <text x="164.00" y="197" text-anchor="middle">0,5</text>
+      <text x="278.00" y="197" text-anchor="middle">1</text>
+      <text x="323.60" y="197" text-anchor="middle">1,2</text>
+      <text x="369.20" y="197" text-anchor="middle">1,4</text>
+      <text x="414.80" y="197" text-anchor="middle">1,6</text>
+      <text x="460.40" y="197" text-anchor="middle">1,8</text>
+      <text x="506.00" y="197" text-anchor="middle">2</text>
+      <text x="43" y="181.00" text-anchor="end">−5</text>
+      <text x="43" y="106.00" text-anchor="end">0</text>
+      <text x="43" y="31.00" text-anchor="end">+5</text>
+      <text x="50" y="17">Uᵢₙ [V]</text><text x="506" y="217" text-anchor="end">t [s]</text>
+      </svg>
+      <figcaption>Vstupní napětí podle zadání, str. 2. V první sekundě proběhnou dvě periody sinu o amplitudě 4 V. Přibližně v 1,20 a 1,60 s začíná dvojice impulzů +5 V a −5 V, každý je dlouhý asi 0,05 s.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Invertující vstup je v lineárním režimu přibližně na nule. Vstupní proud prochází zpětnovazebním rezistorem a výstup musí mít opačné znaménko. Z toho vyjde A = −R₂/R₁.</p>
-        <h2>Řešený příklad</h2><p>Pro R₁ = 30 kΩ a R₂ = 90 kΩ vyjde A = −3 V/V. Vstup +5 V by dal −15 V, takže při ideálním rozkmitu ±12 V se výstup ořízne na −12 V.</p></div>
+        <summary>Zobrazit správnou odpověď a postup</summary>
+        <div>
+          <ol>
+            <li>V lineárním režimu je U₋ ≈ 0 V a vstup OZ neodebírá proud. Platí Uᵢₙ/R₁ = −Uₒᵤₜ/R₂, tedy <strong>A = −R₂/R₁ = −3 V/V</strong>.</li>
+            <li>V první sekundě je výstup přibližně −12 sin(4πt) V. Vstupní sinus dosahuje ±4 V, takže se výstup při ideálním rozkmitu ±12 V mezí právě dotýká.</li>
+            <li>Impulzy +5 V se oříznou na −12 V přibližně v intervalech 1,20–1,25 s a 1,60–1,65 s. Impulzy −5 V dají +12 V v intervalech 1,25–1,30 s a 1,65–1,70 s. Mezi nimi je výstup nulový tam, kde je nulový vstup.</li>
+          </ol>
+          <h2>Jak do náčrtu zakreslit reálný OZ</h2>
+          <ul>
+            <li>Vstupní offset se v lineárním režimu projeví posunem výstupu přibližně o (1 + R₂/R₁)·V<sub>OS</sub> = 4·V<sub>OS</sub> podle znaménka offsetu.</li>
+            <li>Rychlost přeběhu omezí sklon hran. Přechod mezi −12 V a +12 V trvá alespoň 24 V/SR.</li>
+            <li>Rail-to-rail výstup se přiblíží k napájecím mezím. U běžného OZ může menší rozkmit oříznout i sinusové vrcholy. Přesné meze závisí na typu OZ a zátěži.</li>
+          </ul>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uₒᵤₜ [V] od 0 do 2 sekund, termín 8. ledna.">
+          <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
+          <path class="exam-axis" d="M50 27V177H506"/>
+
+          <polyline class="exam-curve" points="50.00,102.00 51.42,107.88 52.85,113.73 54.27,119.51 55.70,125.18 57.12,130.70 58.55,136.05 59.98,141.19 61.40,146.08 62.83,150.71 64.25,155.03 65.67,159.03 67.10,162.68 68.53,165.95 69.95,168.83 71.38,171.29 72.80,173.33 74.22,174.93 75.65,176.08 77.08,176.77 78.50,177.00 79.92,176.77 81.35,176.08 82.78,174.93 84.20,173.33 85.62,171.29 87.05,168.83 88.47,165.95 89.90,162.68 91.32,159.03 92.75,155.03 94.18,150.71 95.60,146.08 97.03,141.19 98.45,136.05 99.88,130.70 101.30,125.18 102.72,119.51 104.15,113.73 105.57,107.88 107.00,102.00 108.42,96.12 109.85,90.27 111.28,84.49 112.70,78.82 114.12,73.30 115.55,67.95 116.98,62.81 118.40,57.92 119.83,53.29 121.25,48.97 122.67,44.97 124.10,41.32 125.52,38.05 126.95,35.17 128.38,32.71 129.80,30.67 131.23,29.07 132.65,27.92 134.07,27.23 135.50,27.00 136.93,27.23 138.35,27.92 139.77,29.07 141.20,30.67 142.62,32.71 144.05,35.17 145.48,38.05 146.90,41.32 148.32,44.97 149.75,48.97 151.18,53.29 152.60,57.92 154.02,62.81 155.45,67.95 156.88,73.30 158.30,78.82 159.73,84.49 161.15,90.27 162.57,96.12 164.00,102.00 165.43,107.88 166.85,113.73 168.28,119.51 169.70,125.18 171.12,130.70 172.55,136.05 173.97,141.19 175.40,146.08 176.82,150.71 178.25,155.03 179.67,159.03 181.10,162.68 182.53,165.95 183.95,168.83 185.38,171.29 186.80,173.33 188.22,174.93 189.65,176.08 191.08,176.77 192.50,177.00 193.92,176.77 195.35,176.08 196.78,174.93 198.20,173.33 199.62,171.29 201.05,168.83 202.47,165.95 203.90,162.68 205.33,159.03 206.75,155.03 208.17,150.71 209.60,146.08 211.03,141.19 212.45,136.05 213.88,130.70 215.30,125.18 216.72,119.51 218.15,113.73 219.58,107.88 221.00,102.00 222.42,96.12 223.85,90.27 225.28,84.49 226.70,78.82 228.12,73.30 229.55,67.95 230.97,62.81 232.40,57.92 233.83,53.29 235.25,48.97 236.67,44.97 238.10,41.32 239.53,38.05 240.95,35.17 242.38,32.71 243.80,30.67 245.22,29.07 246.65,27.92 248.08,27.23 249.50,27.00 250.92,27.23 252.35,27.92 253.78,29.07 255.20,30.67 256.62,32.71 258.05,35.17 259.48,38.05 260.90,41.32 262.33,44.97 263.75,48.97 265.17,53.29 266.60,57.92 268.02,62.81 269.45,67.95 270.88,73.30 272.30,78.82 273.73,84.49 275.15,90.27 276.58,96.12 278.00,102.00"/>
+          <polyline class="exam-curve" points="278.00,102.00 278.00,102.00 278.00,102.00 323.60,102.00 323.60,177.00 335.00,177.00 335.00,27.00 346.40,27.00 346.40,102.00 414.80,102.00 414.80,177.00 426.20,177.00 426.20,27.00 437.60,27.00 437.60,102.00 506.00,102.00 506.00,102.00"/>
+          <text x="50.00" y="197" text-anchor="middle">0</text>
+          <text x="164.00" y="197" text-anchor="middle">0,5</text>
+          <text x="278.00" y="197" text-anchor="middle">1</text>
+          <text x="323.60" y="197" text-anchor="middle">1,2</text>
+          <text x="369.20" y="197" text-anchor="middle">1,4</text>
+          <text x="414.80" y="197" text-anchor="middle">1,6</text>
+          <text x="460.40" y="197" text-anchor="middle">1,8</text>
+          <text x="506.00" y="197" text-anchor="middle">2</text>
+          <text x="43" y="181.00" text-anchor="end">−12</text>
+          <text x="43" y="106.00" text-anchor="end">0</text>
+          <text x="43" y="31.00" text-anchor="end">+12</text>
+          <text x="50" y="17">Uₒᵤₜ [V]</text><text x="506" y="217" text-anchor="end">t [s]</text>
+          </svg>
+          <figcaption>Výstup v modelu s ideálním rozkmitem ±12 V. Vliv offsetu a rychlosti přeběhu je v detailu hrany níže.</figcaption>
+          </figure>
+          <figure class="question-figure">
+          <svg class="diagram" viewBox="0 0 530 228" role="img" aria-label="Detail hrany. Výchozí úroveň výstupu je posunutá offsetem. Místo svislého skoku je šikmá hrana. Reálný strop je pod kladnou napájecí mezí.">
+          <path d="M56 178H505 M56 178V24" fill="none" stroke="#4c6578"></path>
+          <path d="M57 55H500" stroke="#a74b1d" stroke-dasharray="6 4"></path>
+          <path d="M57 154H158V55H500" fill="none" stroke="#738798" stroke-width="2" stroke-dasharray="5 6"></path>
+          <path d="M57 143H158L251 83H500" fill="none" stroke="#08776e" stroke-width="3"></path>
+          <path d="M343 54V83 M113 144V153" stroke="#575181" stroke-width="2"></path>
+          <text x="54" y="21">Uₒᵤₜ [V]</text><text x="502" y="212" text-anchor="end">t [s]</text><text x="501" y="48" text-anchor="end">+12 V</text>
+          <text x="75" y="129">offset</text><text x="183" y="150">slew rate</text><text x="500" y="111" text-anchor="end">skutečný strop</text>
+          </svg>
+          <figcaption>Detail kladné hrany. Přerušovaná čára značí ideální skok k +12 V. Plná ukazuje offset, omezený sklon a nižší skutečný strop.</figcaption>
+          </figure>
+        </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-2" href="#exam08q2">Podrobný výklad v kapitole 02 →</a></p>
       <p><a href="#cvik-invertujici">Procvičit zisk na dalším příkladu →</a></p>
@@ -460,11 +740,50 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">8. ledna 2021 · otázka 3 ze 4</p>
       <h1>Časový a frekvenční multiplex</h1>
       <nav class="question-steps" aria-label="Otázky termínu 8. ledna 2021"><a href="#termin-08-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-08-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-08-otazka-3" aria-current="step" aria-label="Otázka 3">3</a><a href="#termin-08-otazka-4" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Vysvětli, jak se u TDM a FDM dělí společné médium a jak přijímač znovu oddělí kanály.</p>
+      <p class="question-prompt">Vysvětli multiplexaci signálu. Načrtni, jak vysílač sdruží tři kanály do jedné linky a jak přijímač oddělí kanály u TDM a u FDM. Vysvětli rozdíl i výhodu každého způsobu.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 450 130" role="img" aria-label="Tři kanály vstupují do vysílače. Společná linka pokračuje k přijímači, z něhož vycházejí tři kanály.">
+      <g class="exam-wires">
+      <path d="M36 29H83M36 61H83M36 93H83M181 61H269M263 57L269 61L263 65M367 29H414M367 61H414M367 93H414"/>
+      <rect x="83" y="14" width="98" height="94" rx="6"/><rect x="269" y="14" width="98" height="94" rx="6"/>
+      </g>
+      <g text-anchor="middle"><text x="23" y="34">A</text><text x="23" y="66">B</text><text x="23" y="98">C</text>
+      <text x="427" y="34">A</text><text x="427" y="66">B</text><text x="427" y="98">C</text>
+      <text x="132" y="66">Vysílač</text><text x="318" y="66">Přijímač</text><text x="225" y="53">linka</text></g>
+      </svg>
+      <figcaption>Společné zadání pro TDM a FDM. Doplň, co se děje ve vysílači, na lince a v přijímači.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>TDM přiděluje kanálům časové sloty. Přijímač potřebuje znát takt a hranici rámce. FDM přiděluje kanálům různá frekvenční pásma. V přijímači je vyberou pásmové propusti, po kterých následuje demodulace.</p>
-        <h2>Řešený příklad</h2><p>Čtyři kanály po 2 kSa/s, každý s 12bitovým vzorkem, a 8 bitů synchronizace dají 56 bitů na rámec. Při 2 000 rámcích za sekundu je potřeba 112 kbit/s.</p></div>
+        <summary>Zobrazit správnou odpověď a postup</summary>
+        <div>
+          <p>Multiplexace umožňuje několika signálům sdílet jednu přenosovou cestu a na druhém konci je zase oddělit.</p>
+          <ul>
+            <li><strong>TDM.</strong> Vysílač přepíná kanály po časových slotech, například A₁, B₁, C₁, A₂, B₂, C₂. Přijímač s taktem a synchronizací rámce rozděluje sloty mezi výstupy. Ve svém slotu může kanál využít celé pásmo linky.</li>
+            <li><strong>FDM.</strong> Vysílač přeloží každý signál na jinou nosnou a všechny sečte. Přijímač vybere každé pásmo propustí a demoduluje ho. Kanály se přenášejí souběžně. Ochranné mezery mezi pásmy dávají prostor pro přechod reálných filtrů.</li>
+          </ul>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 450 227" role="img" aria-label="Časový multiplex. Tři vstupy vstupují do multiplexoru, rámce A B C běží linkou a demultiplexor je podle společného taktu a fáze rozděluje ke třem výstupům." style="width:100%;max-width:660px;height:auto">
+          <g fill="none" stroke="currentColor" stroke-width="2"><path d="M37 33H107 M37 55H107 M37 77H107 M170 55H279 M353 33H408 M353 55H408 M353 77H408 M138 89V111H316V89"></path><path d="m101 29 6 4-6 4m0 14 6 4-6 4m0 14 6 4-6 4m169-30 6 4-6 4m129-30 6 4-6 4m0 14 6 4-6 4m0 14 6 4-6 4"></path><rect x="107" y="21" width="63" height="68" rx="6"></rect><rect x="279" y="21" width="74" height="68" rx="6"></rect></g>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle"><text x="25" y="38">A</text><text x="25" y="60">B</text><text x="25" y="82">C</text><text x="138" y="60">MUX</text><text x="315" y="60">DEMUX</text><text x="419" y="38">A</text><text x="419" y="60">B</text><text x="419" y="82">C</text><text x="224" y="45">linka</text><text x="225" y="131">synchronizace taktu a rámce</text></g>
+          <g stroke="#18324a" stroke-width="1"><path fill="#bcebe2" d="M54 148h54v32H54zM216 148h54v32h-54z"></path><path fill="#dfecfe" d="M108 148h54v32h-54zM270 148h54v32h-54z"></path><path fill="#faeacf" d="M162 148h54v32h-54zM324 148h54v32h-54z"></path></g>
+          <g fill="#18324a" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle"><text x="81" y="169">A₁</text><text x="135" y="169">B₁</text><text x="189" y="169">C₁</text><text x="243" y="169">A₂</text><text x="297" y="169">B₂</text><text x="351" y="169">C₂</text></g>
+          <path d="M54 180v13h343m-6-4 6 4-6 4M108 188v10m108-10v10m162-10v10" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle"><text x="54" y="215">0</text><text x="108" y="215">1</text><text x="216" y="215">3</text><text x="378" y="215">6</text><text x="421" y="199">t [µs]</text></g>
+          </svg>
+          <figcaption>TDM. Sdílená linka střídá vzorky jednotlivých kanálů.</figcaption>
+          </figure>
+          <figure class="question-figure">
+          <svg viewBox="0 0 450 282" role="img" aria-label="Frekvenční multiplex. Každá větev je modulována na vlastní nosnou a všechny se sečtou. Přijímač oddělí kanály pásmovými propustmi a demoduluje je. Obsazené intervaly jsou 8 až 12, 14 až 18 a 20 až 24 kilohertzů." style="width:100%;max-width:660px;height:auto">
+          <g stroke="currentColor" stroke-width="1.7" fill="none"><path d="M26 26H47m-21 45h21m-21 45h21m85-90h14l23 32m-37 13h29m-29 45h14l23-32m19-13h56m-6-4 6 4-6 4 M257 63l22-37h14m-31 45h31m-36 8 22 37h14m111-90h18m-18 45h18m-18 45h18"></path><circle cx="175" cy="71" r="13"></circle><circle cx="253" cy="71" r="9"></circle><rect x="47" y="12" width="85" height="28" rx="5"></rect><rect x="47" y="57" width="85" height="28" rx="5"></rect><rect x="47" y="102" width="85" height="28" rx="5"></rect><rect x="293" y="12" width="111" height="28" rx="5"></rect><rect x="293" y="57" width="111" height="28" rx="5"></rect><rect x="293" y="102" width="111" height="28" rx="5"></rect></g>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle"><text x="17" y="31">A</text><text x="17" y="76">B</text><text x="17" y="121">C</text><text x="90" y="31">Mod. 10 kHz</text><text x="90" y="76">Mod. 16 kHz</text><text x="90" y="121">Mod. 22 kHz</text><text x="175" y="76">Σ</text><text x="216" y="60">linka</text><text x="350" y="31">BPF₁ → demod.</text><text x="350" y="76">BPF₂ → demod.</text><text x="350" y="121">BPF₃ → demod.</text><text x="432" y="31">A</text><text x="432" y="76">B</text><text x="432" y="121">C</text></g>
+          <g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M42 166v75h371m-5-4 5 4-5 4m-370-73 4-6 4 6 M148 238v8m53-8v8m26-8v8m53-8v8m26-8v8m53-8v8"></path><path d="M174 193v45m79-45v45m79-45v45" stroke-dasharray="4 3"></path></g>
+          <g stroke="#18324a" stroke-width="1"><path fill="#bcebe2" d="M148 239v-24q26-30 53 0v24z"></path><path fill="#dfecfe" d="M227 239v-24q26-30 53 0v24z"></path><path fill="#faeacf" d="M306 239v-24q26-30 53 0v24z"></path></g>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle"><text x="84" y="167">|S(f)| [rel.]</text><text x="174" y="189">A</text><text x="253" y="189">B</text><text x="332" y="189">C</text><text x="42" y="264">0</text><text x="148" y="264">8</text><text x="201" y="264">12</text><text x="227" y="264">14</text><text x="280" y="264">18</text><text x="306" y="264">20</text><text x="359" y="264">24</text><text x="405" y="264">f [kHz]</text></g>
+          </svg>
+          <figcaption>FDM. Kanály běží současně v oddělených frekvenčních pásmech.</figcaption>
+          </figure>
+        </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-3" href="#exam08q3">Podrobný výklad v kapitole 08 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-08-otazka-2">← Předchozí otázka</a><a class="action action-primary" href="#termin-08-otazka-4">Další otázka →</a></nav>
@@ -473,11 +792,35 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">8. ledna 2021 · otázka 4 ze 4</p>
       <h1>Vrcholový detektor se superdiodou</h1>
       <nav class="question-steps" aria-label="Otázky termínu 8. ledna 2021"><a href="#termin-08-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-08-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-08-otazka-3" aria-label="Otázka 3">3</a><a href="#termin-08-otazka-4" aria-current="step" aria-label="Otázka 4">4</a></nav>
-      <p class="question-prompt">Předpověz, jak se ideální detektor chová po zachycení maxima, když vstup nejprve klesne a pak původní maximum překročí.</p>
+      <p class="question-prompt">Vysvětli princip zapojení, označ součástky tvořící superdiodu a popiš, jak se projeví její funkce. Kondenzátor je vybitý a SW rozpojený. Načrtni závislost výstupu na vstupu při plynulém růstu od −5 V do +5 V.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 440 250" role="img" aria-label="Překreslené zkouškové schéma, dioda směřuje od výstupního pinu OZ k uzlu výstupu. Z uzlu vede zpětná vazba na minus, kondenzátor na zem a rezistor přes otevřený spínač na zem.">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="34" cy="126" r="5"></circle><path d="M39 126H103 M103 74V145L182 109Z M182 109H207 M207 99V119L226 109Z M226 99V119 M226 109H394 M103 91H83V38H244V109 M271 109V150 M256 150H286 M256 158H286 M271 158V223 M354 109V130 M345 130H363V163H345Z M354 163V177 M354 177L366 195 M354 201V223 M257 223H285 M262 229H280 M268 235H274 M340 223H368 M345 229H363 M351 235H357"></path><circle cx="399" cy="109" r="5"></circle>
+      </g>
+      <g fill="currentColor"><circle cx="244" cy="109" r="4"></circle><circle cx="271" cy="109" r="4"></circle><circle cx="354" cy="109" r="4"></circle><circle cx="354" cy="177" r="3"></circle><circle cx="354" cy="201" r="3"></circle></g>
+      <g fill="currentColor" font-family="system-ui,sans-serif" font-size="17"><text x="8" y="110">U<tspan baseline-shift="sub" font-size="12">IN</tspan></text><text x="109" y="96">−</text><text x="109" y="132">+</text><text x="131" y="114">OZ</text><text x="209" y="88">D</text><text x="234" y="153">C</text><text x="370" y="151">R</text><text x="374" y="192">SW</text><text x="377" y="91">U<tspan baseline-shift="sub" font-size="12">OUT</tspan></text></g>
+      </svg>
+      <figcaption>Zapojení vrcholového detektoru ze zadání, str. 4.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit vysvětlení a příklad</summary>
-        <div><h2>Vysvětlení</h2><p>Jakmile vstup klesne pod maximum, dioda oddělí kondenzátor od výstupního pinu zesilovače. Po překročení maxima se dioda opět otevře a vyšší napětí se uloží. Reset umožní začít z nové počáteční hodnoty.</p>
-        <h2>Řešený příklad</h2><p>Po zachycení +2 V zůstane výstup na +2 V při vstupu +1 V i −3 V. Nový vrchol +4 V zvedne uloženou hodnotu na +4 V.</p></div>
+        <summary>Zobrazit správnou odpověď a postup</summary>
+        <div>
+          <ol>
+            <li>Jakmile vstup překročí napětí uložené na C, výstupní pin OZ otevře diodu a C se dobíjí. Při poklesu vstupu dioda zavře a kondenzátor drží maximum. Po sepnutí SW může R kondenzátor vybít, pokud ho vstup současně nedobíjí.</li>
+            <li>Superdiodu tvoří OZ s diodou D v záporné zpětné vazbě. Zpětná vazba snímá napětí za diodou. OZ na svém pinu vyrovná její propustný úbytek, takže napětí na C může sledovat i malé kladné vstupy.</li>
+            <li>Se zadanými počátečními podmínkami platí v ideálním modelu <strong>Uₒᵤₜ = max(0, Uᵢₙ)</strong>. Spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). Po dosažení +5 V a následném poklesu vstupu výstup drží +5 V.</li>
+          </ol>
+
+          <figure class="question-figure">
+          <svg viewBox="0 0 430 222" role="img" aria-label="Výstup je nejprve nulový, od 0 do +5 V sleduje vstup.">
+          <g fill="none" stroke="#71839a" stroke-width="1"><path d="M58 31H369V171H58Z M58 101H369 M214 31V171"></path><path stroke-dasharray="4 4" d="M58 66H369 M58 136H369 M136 31V171 M292 31V171"></path></g>
+          <path d="M58 101H214L369 31" fill="none" stroke="#176ba6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <g fill="currentColor" font-family="system-ui,sans-serif" font-size="15"><text x="19" y="35">+5</text><text x="26" y="106">0</text><text x="19" y="176">−5</text><text x="48" y="193">−5</text><text x="209" y="193">0</text><text x="356" y="193">+5</text><text x="65" y="21">U<tspan baseline-shift="sub" font-size="11">OUT</tspan> [V]</text><text x="364" y="214">U<tspan baseline-shift="sub" font-size="11">IN</tspan> [V]</text></g>
+          </svg>
+          <figcaption>Od −5 V do 0 V je výstup nulový. Od 0 V do +5 V sleduje rostoucí vstup.</figcaption>
+          </figure>
+        </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-4" href="#exam08q4">Podrobný výklad v kapitole 04 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi otázkami"><a class="action" href="#termin-08-otazka-3">← Předchozí otázka</a><a class="action action-primary" href="#zkousky">Přehled termínů →</a></nav>
@@ -486,14 +829,28 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">Cvičné výpočty navíc · příklad 1 ze 3</p>
       <h1>Proudy ve dvou smyčkách</h1>
       <nav class="question-steps" aria-label="Cvičné příklady"><a href="#cvik-smycky" aria-current="step" aria-label="Příklad 1">1</a><a href="#cvik-invertujici" aria-label="Příklad 2">2</a><a href="#cvik-neinvertujici" aria-label="Příklad 3">3</a></nav>
-      <p class="question-prompt">Tři svislé větve spojují společný horní a dolní uzel. Zvol obě smyčky po směru hodinových ručiček, levou I₁ a pravou I₂. Urči oba smyčkové proudy a proud středním odporem směrem dolů.</p>
-      <table class="practice-circuit">
-        <caption>Zapojení · pořadí prvků shora dolů</caption>
-        <thead><tr><th scope="col">Levá větev</th><th scope="col">Střední větev</th><th scope="col">Pravá větev</th></tr></thead>
-        <tbody><tr><td>2 Ω, zdroj 10 V (+ nahoře)</td><td>4 Ω</td><td>6 Ω, zdroj 4 V (+ nahoře)</td></tr></tbody>
-      </table>
+      <p class="question-prompt">Urči oba smyčkové proudy I₁ a I₂ a proud prostředním rezistorem ve směru vyznačené šipky.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 420 238" role="img" aria-label="Tři paralelní větve. Vlevo 2 ohmy a zdroj 10 V, uprostřed 4 ohmy, vpravo 6 ohmů a zdroj 4 V. Oba zdroje mají plus nahoře. Obě smyčky jsou po směru hodinových ručiček.">
+      <g class="exam-wires">
+      <path d="M55 29H365M55 214H365 M55 29V54M55 91V138M55 182V214 M210 29V54M210 91V214 M365 29V54M365 91V138M365 182V214"/>
+      <rect x="48" y="54" width="14" height="37"/><rect x="203" y="54" width="14" height="37"/><rect x="358" y="54" width="14" height="37"/>
+      <circle cx="55" cy="160" r="22"/><circle cx="365" cy="160" r="22"/>
+      <path class="exam-curve" d="M108 152A24 24 0 1 1 150 151L151 141 M150 151L140 149 M263 152A24 24 0 1 1 305 151L306 141 M305 151L295 149"/>
+      <path class="exam-curve" d="M229 166V194L224 188M229 194L234 188"/>
+      </g>
+      <circle cx="210" cy="29" r="4"/><circle cx="210" cy="214" r="4"/>
+      <g text-anchor="middle">
+      <text x="85" y="79">2 Ω</text><text x="240" y="79">4 Ω</text><text x="395" y="79">6 Ω</text>
+      <text x="55" y="155">+</text><text x="55" y="174">−</text><text x="365" y="155">+</text><text x="365" y="174">−</text>
+      <text x="30" y="190">10 V</text><text x="385" y="190">4 V</text>
+      <text x="130" y="138">I₁</text><text x="285" y="138">I₂</text>
+      </g>
+      </svg>
+      <figcaption>Obě smyčky jsou zvolené po směru hodinových ručiček.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div><ol>
             <li>Střední větví prochází I₁ dolů a I₂ nahoru. Proud ve zvoleném směru dolů je I₁ − I₂.</li>
             <li>V levé smyčce procházíš zdrojem od − k +, takže 10 = 2I₁ + 4(I₁ − I₂) = 6I₁ − 4I₂.</li>
@@ -512,9 +869,20 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">Cvičné výpočty navíc · příklad 2 ze 3</p>
       <h1>Zesílení invertujícího OZ</h1>
       <nav class="question-steps" aria-label="Cvičné příklady"><a href="#cvik-smycky" aria-label="Příklad 1">1</a><a href="#cvik-invertujici" aria-current="step" aria-label="Příklad 2">2</a><a href="#cvik-neinvertujici" aria-label="Příklad 3">3</a></nav>
-      <p class="question-prompt">Neinvertující vstup zesilovače uzemni. Vstupní rezistor je 1 kΩ a zpětnovazební rezistor má 500 Ω. Urči napěťový zisk i výstupní napětí pro vstup +1 V. Předpokládej ideální OZ v lineárním režimu.</p>
+      <p class="question-prompt">Ze schématu urči napěťový zisk i výstupní napětí pro vstup +1 V. Předpokládej ideální OZ v lineárním režimu.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 490 186" role="img" aria-label="Invertující OZ. R1 má 1 kΩ, R2 má 500 Ω.">
+      <g class="exam-wires">
+      <path d="M57 81H95M149 81H201V37H261M315 37H389V101M201 81H238M238 121H215V154M238 64V138L315 101Z M315 101H436"/>
+      <rect x="95" y="74" width="54" height="14"/><rect x="261" y="30" width="54" height="14"/>
+      <path d="M202 154H228M207 159H223M212 164H218"/>
+      <circle cx="53" cy="81" r="4"/><circle cx="440" cy="101" r="4"/></g>
+      <circle cx="201" cy="81" r="3.5"/><circle cx="389" cy="101" r="3.5"/><text x="122" y="66" text-anchor="middle">R₁ · 1 kΩ</text><text x="288" y="21" text-anchor="middle">R₂ · 500 Ω</text><text x="247" y="85">−</text><text x="247" y="126">+</text><text x="12" y="86">Uᵢₙ</text><text x="448" y="106">Uₒᵤₜ</text>
+      </svg>
+      <figcaption>Invertující zesilovač.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div><ol>
             <li>Záporná zpětná vazba drží invertující vstup přibližně na 0 V. Vstupem ideálního OZ neteče proud.</li>
             <li>Proud vstupním rezistorem pokračuje přes zpětnou vazbu. Platí Uᵢₙ/R₁ = (0 − Uₒᵤₜ)/R₂.</li>
@@ -531,12 +899,29 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
       <p class="question-meta">Cvičné výpočty navíc · příklad 3 ze 3</p>
       <h1>Zesílení neinvertujícího OZ a kaskáda</h1>
       <nav class="question-steps" aria-label="Cvičné příklady"><a href="#cvik-smycky" aria-label="Příklad 1">1</a><a href="#cvik-invertujici" aria-label="Příklad 2">2</a><a href="#cvik-neinvertujici" aria-current="step" aria-label="Příklad 3">3</a></nav>
-      <p class="question-prompt">Výstup invertujícího stupně −0,5 V připoj na neinvertující vstup druhého OZ. Z výstupu druhého stupně vede na invertující vstup rezistor 4 kΩ a odtud na zem rezistor 1 kΩ. Urči zisk druhého stupně i celé kaskády, jejíž původní vstup byl +1 V.</p>
+      <p class="question-prompt">Ze schématu urči zisk druhého stupně, zisk celé kaskády a výstupní napětí pro vstup +1 V. Předpokládej oba OZ v lineárním režimu.</p>
+      <figure class="question-figure">
+      <svg viewBox="0 0 510 222" role="img" aria-label="Kaskáda. První OZ je invertující se vstupním rezistorem 1 kiloohm a zpětnovazebním rezistorem 500 ohmů. Druhý OZ je neinvertující s rezistorem 4 kiloohmy ve zpětné vazbě a 1 kiloohm k zemi.">
+      <g class="exam-wires">
+      <path d="M43 90H61M100 90H150M123 90V35H154M200 35H220V105M150 76V134L206 105Z M206 105H344M150 121H123V155M112 155H134M116 160H130M120 165H126"/>
+      <rect x="61" y="84" width="39" height="12"/><rect x="154" y="29" width="46" height="12"/>
+      <path d="M344 90V148L400 119Z M400 119H463M442 119V183H406M360 183H324V136H344M324 183H302M259 183H240V196M229 196H251M233 201H247M237 206H243"/>
+      <rect x="360" y="177" width="46" height="12"/><rect x="259" y="177" width="43" height="12"/>
+      <circle cx="39" cy="90" r="4"/><circle cx="467" cy="119" r="4"/>
+      </g>
+      <circle cx="123" cy="90" r="3.5"/><circle cx="220" cy="105" r="3.5"/><circle cx="324" cy="183" r="3.5"/><circle cx="442" cy="119" r="3.5"/>
+      <text x="8" y="95">+1 V</text><text x="475" y="124">Uₒᵤₜ</text><text x="270" y="96" text-anchor="middle">U₁</text>
+      <text x="80" y="76" text-anchor="middle">1 kΩ</text><text x="177" y="22" text-anchor="middle">500 Ω</text>
+      <text x="280" y="168" text-anchor="middle">1 kΩ</text><text x="383" y="168" text-anchor="middle">4 kΩ</text>
+      <text x="158" y="94">−</text><text x="158" y="125">+</text><text x="352" y="109">+</text><text x="352" y="140">−</text>
+      </svg>
+      <figcaption>První stupeň je invertující a jeho výstup U₁ je vstupem druhého stupně.</figcaption>
+      </figure>
       <details class="question-answer">
-        <summary>Zobrazit postup a výsledek</summary>
+        <summary>Zobrazit správnou odpověď a postup</summary>
         <div><ol>
             <li>Zpětnovazební dělič přivádí na invertující vstup pětinu výstupu. Záporná zpětná vazba při lineárním provozu udržuje oba vstupy na přibližně stejném napětí.</li>
-            <li>Zisk druhého stupně je 1 + 4 kΩ / 1 kΩ = +5 V/V a jeho výstup je 5 · (−0,5 V) = −2,5 V.</li>
+            <li>První stupeň má zisk −500 Ω / 1 kΩ = −0,5 V/V, takže U₁ = −0,5 V. Zisk druhého stupně je 1 + 4 kΩ / 1 kΩ = +5 V/V a jeho výstup je 5 · (−0,5 V) = −2,5 V.</li>
           </ol>
           <p><strong>Výsledek.</strong> Zisky stupňů se násobí. Celkový zisk je (−0,5) · 5 = −2,5 V/V. Pokud by záporná mez výstupního rozkmitu druhého OZ byla například −2 V, výstup by se v modelu tvrdého ořezu zastavil na −2 V.</p></div>
       </details>
