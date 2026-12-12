@@ -2201,19 +2201,19 @@ resize.observe(liveGraph);
 <p>Přednáška ukazuje oddělený DC/DC měnič DCR021205, izolační zesilovač HCPL-7800 s převodem sigma–delta a obvod napájení po ethernetu (Power over Ethernet, PoE) se třemi referencemi, ukostřením a dvěma signálovými zeměmi. Topologie měničů a řízení napájení rozebírá <a href="#kapitola-11">kapitola 11</a>.</p>
 
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 09 · Galvanické oddělení signálu, snímky 3–23.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-08">← Kapitola 08</a> <a href="#kapitola-10">Kapitola 10 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-10"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 10</span><h2>Modulace a přenos signálu</h2><p>Nosná vlna přenáší informaci tak, že měníme její amplitudu, frekvenci nebo fázi. U amplitudové modulace lze přímo ze spektra poznat, kolik pásma zabere a kde vysílač spotřebovává výkon.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-09">← Kapitola 09</a> <a href="#kapitola-11">Kapitola 11 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 09 · Galvanické oddělení signálu, snímky 3–23.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-08">← Kapitola 08</a> <a href="#kapitola-10">Kapitola 10 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-10"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 10</span><h2>Modulace a přenos signálu</h2><p>Nosná vlna přenáší informaci tak, že měníme její amplitudu, frekvenci nebo fázi. Ze spektra amplitudové modulace lze přímo vyčíst šířku obsazeného pásma i to, na které složky připadá vysílací výkon.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-09">← Kapitola 09</a> <a href="#kapitola-11">Kapitola 11 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
 <div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k10-rf">Od měřeného signálu k rádiovému spoji</a> <a href="#k10-am">Amplitudová modulace a vznik dvou pásem</a> <a href="#exam06q3">Teoretická úloha · AM, SSB a SSB-SC</a> <a href="#k10-angle">Frekvenční a fázová modulace</a> <a href="#k10-qam">Digitální modulace a konstelační diagram</a></nav>
 
 <section id="k10-rf"><h3>Od měřeného signálu k rádiovému spoji</h3>
 <p>Rádiový přenos (radio frequency transmission, RF) využívá elektromagnetické vlnění. Ve vakuu je vlnová délka λ = c/f, kde c ≈ 3,00 × 10<sup>8</sup> m/s a f je frekvence v Hz. Na 2,4 GHz vychází λ ≈ 0,125 m. Frekvence spoje tak určuje například řád rozměrů antény. Pro rádiový přenos se používají rádiové a mikrovlnné oblasti, pro optický přenos například viditelná a infračervená oblast.</p>
-<p>Modulace (modulation) vkládá informaci z modulačního signálu (message signal) do nosné vlny (carrier). U digitálního přenosu může řetězec prochází těmito bloky.</p>
+<p>Modulace (modulation) vkládá informaci z modulačního signálu (message signal) do nosné vlny (carrier). Řetězec digitálního přenosu může obsahovat tyto bloky.</p>
 <p class="formula" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">Zdroj dat → zdrojový kodér → kanálový kodér → modulátor a oscilátor → vysílač → kanál → přijímač → demodulátor → dekodéry</p>
 <p>Zdrojové kódování upravuje reprezentaci dat, například kompresí. Kanálové kódování přidává redundanci pro zjištění či opravu chyb. Přijímač vybírá a zesiluje požadovaný signál, demodulátor z něj rekonstruuje informaci či symboly. Kanál přidává útlum, šum a rušení.</p>
 
 </section>
 
 <section id="k10-am"><h3>Amplitudová modulace a vznik dvou pásem</h3>
-<p>Při amplitudové modulaci (amplitude modulation, AM) se mění amplituda nosné vlny. Vezměme nosnou A<sub>c</sub> cos(2πf<sub>c</sub>t) s vrcholovou amplitudou A<sub>c</sub> ve V a jediný modulační tón s frekvencí f<sub>m</sub> v Hz. Hloubka modulace (modulation index) μ je bezrozměrná a určuje poměr amplitudy změny obálky k její střední hodnotě A<sub>c</sub>. V procentech ji vyjádříme jako 100μ %. Čas t je v sekundách.</p>
+<p>Při amplitudové modulaci (amplitude modulation, AM) se mění amplituda nosné vlny. Uvažujme nosnou A<sub>c</sub> cos(2πf<sub>c</sub>t). Její vrcholová amplituda A<sub>c</sub> se udává ve V. Nosnou moduluje jediný tón s frekvencí f<sub>m</sub> v Hz. Hloubka modulace (modulation index) μ je bezrozměrná a určuje poměr amplitudy změny obálky k její střední hodnotě A<sub>c</sub>. V procentech ji vyjádříme jako 100μ %. Čas t je v sekundách.</p>
 <div class="formula" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">s(t) = A<sub>c</sub>[1 + μ cos(2πf<sub>m</sub>t)] cos(2πf<sub>c</sub>t)</div>
 <details class="question-answer chapter-detail">
 <summary>Odvození · spektrální složky AM</summary>
@@ -2222,7 +2222,7 @@ resize.observe(liveGraph);
 <div class="formula" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">s(t) = A<sub>c</sub> cos(2πf<sub>c</sub>t) + (A<sub>c</sub>μ/2) cos[2π(f<sub>c</sub> + f<sub>m</sub>)t] + (A<sub>c</sub>μ/2) cos[2π(f<sub>c</sub> − f<sub>m</sub>)t]</div>
 </div>
 </details>
-<p>Pro celé modulační pásmo s nejvyšší frekvencí B vzniknou po obou stranách f<sub>c</sub> jeho kopie. Dolní postranní pásmo (lower sideband, LSB) je spektrálně převrácené, horní (upper sideband, USB) zachovává pořadí modulačních frekvencí. Dvoupásmová AM (double sideband, DSB) sahá od f<sub>c</sub> − B do f<sub>c</sub> + B a zabírá šířku 2B.</p>
+<p>Pro celé modulační pásmo s nejvyšší frekvencí B vzniknou po obou stranách f<sub>c</sub> jeho kopie. Dolní postranní pásmo (lower sideband, LSB) je spektrálně převrácené. Horní postranní pásmo (upper sideband, USB) zachovává pořadí modulačních frekvencí. Dvoupásmová AM (double sideband, DSB) sahá od f<sub>c</sub> − B do f<sub>c</sub> + B a zabírá šířku 2B.</p>
 <details class="question-answer chapter-detail slide-check">
 <summary>Kontrola slajdů · nosná v rovnici AM</summary>
 <div>
@@ -2230,15 +2230,15 @@ resize.observe(liveGraph);
 </div>
 </details>
 
-<p>Pro μ = 1 se obálka právě dotkne nuly. Při μ &gt; 1 se mění znaménko amplitudové závorky a při detekci obálky (envelope detection) vzniká zkreslení. Dioda v jednoduchém přijímači usměrní RF signál, kondenzátor paralelně s odporem potlačí nosnou a sleduje pomalejší obálku. Časová konstanta RC musí být dost dlouhá vůči periodě nosné a dost krátká vůči změnám obálky.</p>
+<p>Pro μ = 1 se obálka právě dotkne nuly. Při μ &gt; 1 se mění znaménko amplitudové závorky. Při detekci obálky (envelope detection) proto vzniká zkreslení. Dioda v jednoduchém přijímači usměrní RF signál. Kondenzátor zapojený paralelně k odporu potlačí nosnou a sleduje pomalejší obálku. Časová konstanta RC musí být dost dlouhá vůči periodě nosné a dost krátká vůči změnám obálky.</p>
 
 </section>
 
 <section id="exam06q3" class="exam"><h3>Teoretická úloha · AM, SSB a SSB-SC</h3>
 <ol>
 <li><strong>Co znamená SSB?</strong> Jednopásmová amplitudová modulace (single sideband, SSB) přenáší buď USB, nebo LSB. Pro reálný modulační signál nese každé z nich celou modulovanou informaci. V terminologii tohoto zadání se jako AM SSB označuje varianta s nosnou a jako AM SSB-SC varianta s potlačenou nosnou (single sideband suppressed carrier).</li>
-<li><strong>Jak načrtnout spektra?</strong> Vyznač na ose frekvence f<sub>c</sub> a okraje f<sub>c</sub> ± B. Zvol třeba USB. V grafu SSB ponech svislou čáru na f<sub>c</sub> a pásmo vpravo od ní. V grafu SSB-SC ponech totéž pásmo a na f<sub>c</sub> jen průsečík osy s pomocnou referencí. U jediného modulačního tónu se pásmo v náčrtu nahradí jednou čárou na f<sub>c</sub> + f<sub>m</sub>.</li>
-<li><strong>Jaká je výhoda?</strong> Přechod z DSB na SSB zmenší obsazenou šířku z 2B na B. Potlačení nosné pak ušetří vysílací výkon, který by připadl samotné diskrétní nosné, a šířka zůstává B. Přijímač musí při demodulaci vytvořit místní nosnou s odpovídající frekvencí. Frekvenční chyba se projeví posunem obnoveného spektra.</li>
+<li><strong>Jak načrtnout spektra?</strong> Vyznač na ose frekvence f<sub>c</sub> a okraje f<sub>c</sub> ± B. Zvol třeba USB. V grafu SSB ponech svislou čáru na f<sub>c</sub> a pásmo vpravo od ní. V grafu SSB-SC ponech totéž pásmo a na f<sub>c</sub> jen průsečík osy s pomocnou referencí. Pokud signál moduluje jediný tón, nahraď pásmo v náčrtu jednou čárou na f<sub>c</sub> + f<sub>m</sub>.</li>
+<li><strong>Jaká je výhoda?</strong> Přechod z DSB na SSB zmenší obsazenou šířku z 2B na B. Potlačením nosné se ušetří vysílací výkon, který by připadl samotné diskrétní nosné. Šířka pásma zůstane B. Přijímač musí při demodulaci vytvořit místní nosnou s odpovídající frekvencí. Frekvenční chyba se projeví posunem obnoveného spektra.</li>
 </ol>
 <figure>
 <svg viewBox="0 0 480 340" role="img" aria-label="Jednostranná kladná spektra. DSB s nosnou obsahuje dolní pásmo, nosnou a horní pásmo. SSB s nosnou obsahuje nosnou a horní pásmo. SSB s potlačenou nosnou obsahuje pouze horní pásmo." style="width:100%;max-width:680px;height:auto">
@@ -2272,7 +2272,7 @@ resize.observe(liveGraph);
 <g fill="none" stroke="#8292a8" stroke-width="1.4"><path d="M52 120H342M195 17V222"></path><path stroke-dasharray="3 4" opacity=".8" d="M115 33V204M155 33V204M235 33V204M275 33V204M98 54H292M98 98H292M98 142H292M98 186H292"></path></g>
 <g stroke="#3378ae" stroke-width="10" stroke-linecap="round"><path d="M115 54h.1m40 0h.1m80 0h.1m40 0h.1M115 98h.1m40 0h.1m80 0h.1m40 0h.1M115 142h.1m40 0h.1m80 0h.1m40 0h.1M115 186h.1m40 0h.1m80 0h.1m40 0h.1"></path></g>
 <g fill="currentColor" font-size="15" font-family="system-ui,sans-serif"><text x="347" y="125">I [rel.]</text><text x="203" y="26">Q [rel.]</text><text x="109" y="225">−3</text><text x="148" y="225">−1</text><text x="226" y="225">+1</text><text x="266" y="225">+3</text><text x="61" y="60">+3</text><text x="61" y="103">+1</text><text x="61" y="147">−1</text><text x="61" y="192">−3</text></g>
-</svg><figcaption>Každý bod představuje jeden symbol. Hranice rozhodování leží mezi sousedy. Při pevném průměrném výkonu mají hustší konstelace menší vzdálenost bodů a vyžadují vyšší odstup signálu od šumu (signal-to-noise ratio, SNR).</figcaption></figure>
+</svg><figcaption>Každý bod představuje jeden symbol. Hranice rozhodování leží mezi sousedy. Při stejném průměrném výkonu leží body hustší konstelace blíž u sebe. Taková konstelace proto vyžaduje vyšší odstup signálu od šumu (signal-to-noise ratio, SNR).</figcaption></figure>
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad · datový tok QAM</summary>
 <div>
