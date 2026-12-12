@@ -1898,7 +1898,7 @@ resize.observe(liveGraph);
 <h3>DAC s binárními vahami a žebříčkem R–2R</h3>
 
 <p>DAC nastaví analogové napětí podle číselného kódu. Statické převodní úrovně odpovídají konečnému počtu kódů. U sítě s binárně váženými odpory (binary-weighted resistor DAC) je při aktivním bitu příslušný odpor připojen k referenci. Do společného uzlu invertujícího zesilovače vteče proud U<sub>REF</sub>/R<sub>i</sub>. Označíme-li odpory od nejvyššího bitu R, 2R, 4R, …, je proud každého dalšího bitu poloviční. Zpětnovazební odpor R<sub>f</sub> převede součet proudů na napětí s opačným znaménkem.</p>
-<p>Žebříček R–2R (R–2R ladder) realizuje stejné binární váhy dvěma hodnotami odporů. Správně zakončená vzdálenější část žebříčku se v každém kroku jeví jako stejná zátěž a příspěvek vzdálenějšího bitu se při průchodu dalším stupněm půlí. Uspořádání na sn. 5 přivádí k součtovému uzlu z nejvyššího bitu proud U<sub>REF</sub>/(2R). Pro kód D = Σ b<sub>i</sub> 2<sup>i</sup> a zapojení sn. 5 tedy platí:</p>
+<p>Žebříček R–2R (R–2R ladder) realizuje stejné binární váhy dvěma hodnotami odporů. Pokud je vzdálenější část žebříčku správně zakončená, představuje v každém kroku stejnou zátěž. S každým dalším stupněm se příspěvek vzdálenějšího bitu zmenší na polovinu. Uspořádání na sn. 5 přivádí k součtovému uzlu z nejvyššího bitu proud U<sub>REF</sub>/(2R). Pro kód D = Σ b<sub>i</sub> 2<sup>i</sup> a zapojení sn. 5 tedy platí:</p>
 <p class="formula" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">u<sub>o</sub> = −U<sub>REF</sub> · (R<sub>f</sub>/R) · D/2<sup>n</sup></p>
 <p>U<sub>REF</sub> a u<sub>o</sub> jsou napětí ve voltech, poměr odporů v ohmech je bezrozměrný, b<sub>i</sub> je bit 0 nebo 1 a n je počet bitů. U čtyřbitového DAC s R<sub>f</sub> = R, U<sub>REF</sub> = 4 V a slovem 1011₂ váhy dávají D = 8 + 0 + 2 + 1 = 11. Výstup je −4 V · 11/16 = <strong>−2,75 V</strong>. Krok je 4 V/16 = 0,25 V a největší kód 1111₂ dává −3,75 V. Výstup tedy zůstává o jeden krok od −4 V i při plném kódu.</p>
 <figure>
@@ -1916,7 +1916,7 @@ resize.observe(liveGraph);
 <section id="k07-half-flash">
 <h3>Half-Flash ADC</h3>
 
-<p>Dvoustupňový Half-Flash ADC používá vzorkovač s podržením (sample and hold), aby oba stupně zpracovaly stejný vzorek. První Flash ADC najde hrubý kód a příslušný DAC vrátí začátek zvoleného intervalu. Odečtením vznikne zbytek (residue), na kterém druhý Flash ADC určí jemný kód. Aby jeho prahy pokryly jeden hrubý krok, použije se menší referenční rozsah nebo odpovídající zesílení zbytku.</p>
+<p>Dvoustupňový Half-Flash ADC používá vzorkovač s podržením (sample and hold), aby oba stupně zpracovaly stejný vzorek. První Flash ADC najde hrubý kód a příslušný DAC vrátí začátek zvoleného intervalu. Odečtením vznikne zbytek (residue). Z něj druhý Flash ADC určí jemný kód. Jeho prahy musí pokrýt jeden hrubý krok. K tomu slouží menší referenční rozsah nebo odpovídající zesílení zbytku.</p>
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad · hrubý a jemný kód Half-Flash</summary>
 <div>
@@ -1935,14 +1935,14 @@ resize.observe(liveGraph);
 
 <p>U invertujícího integrátoru (inverting integrator) proud u<sub>i</sub>/R nabíjí kondenzátor C ve zpětné vazbě OZ. Při konstantním vstupu je sklon výstupu −u<sub>i</sub>/(RC). Součin RC má jednotku s a je časová konstanta. Činitel 1/(RC) na sn. 9 má jednotku s<sup>−1</sup>.</p>
 <h4>Jednoduchá rampa (single-slope ADC)</h4>
-<p>Integrátor odstartuje z nuly a z konstantní −U<sub>REF</sub> vytvoří rostoucí rampu u<sub>r</sub>(t) = U<sub>REF</sub>t/(RC). Čítač bere hodinové impulzy do okamžiku, kdy u<sub>r</sub> dosáhne kladného u<sub>i</sub>. Doba je T = RC · u<sub>i</sub>/U<sub>REF</sub> a počet impulzů přibližně f<sub>CLK</sub>T, kde f<sub>CLK</sub> je takt v Hz. Vyšší napětí potřebuje delší převod. Přesnost závisí na R, C, referenci i taktu a po převodu následuje reset rampy.</p>
+<p>Integrátor odstartuje z nuly a z konstantní −U<sub>REF</sub> vytvoří rostoucí rampu u<sub>r</sub>(t) = U<sub>REF</sub>t/(RC). Čítač počítá hodinové impulzy, dokud u<sub>r</sub> nedosáhne kladného u<sub>i</sub>. Doba je T = RC · u<sub>i</sub>/U<sub>REF</sub> a počet impulzů přibližně f<sub>CLK</sub>T, kde f<sub>CLK</sub> je takt v Hz. Vyšší napětí potřebuje delší převod. Přesnost závisí na R, C, referenci i taktu. Po převodu následuje reset rampy.</p>
 <h4>Dvojitá rampa (dual-slope ADC)</h4>
-<p>Po pevnou dobu T<sub>1</sub> integrujeme kladné u<sub>i</sub>, takže výstup z nuly klesne na −u<sub>i</sub>T<sub>1</sub>/(RC). Pak přepneme na −U<sub>REF</sub> a měříme čas T<sub>2</sub> návratu k nule. Oba sklony užívají stejné R a C, proto se při vyrovnání změn faktor 1/(RC) vykrátí. Pro měnící se vstup odpovídá u<sub>i</sub> jeho průměru přes T<sub>1</sub>. Pokud T<sub>1</sub> pokrývá celý počet period rušení, ideální integrace periodickou rušivou složku s nulovým průměrem potlačí.</p>
+<p>Po pevnou dobu T<sub>1</sub> integrujeme kladné u<sub>i</sub>, takže výstup z nuly klesne na −u<sub>i</sub>T<sub>1</sub>/(RC). Pak přepneme na −U<sub>REF</sub> a měříme čas T<sub>2</sub> návratu k nule. V obou fázích určují sklon stejná R a C. Při vyrovnání změn se proto faktor 1/(RC) vykrátí. Pro měnící se vstup odpovídá u<sub>i</sub> jeho průměru přes T<sub>1</sub>. Uvažujme periodickou rušivou složku s nulovým průměrem. Pokud T<sub>1</sub> zahrnuje celý počet jejích period, ideální integrace ji potlačí.</p>
 <p class="formula" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">−u<sub>i</sub>T<sub>1</sub>/(RC) + U<sub>REF</sub>T<sub>2</sub>/(RC) = 0, u<sub>i</sub> = U<sub>REF</sub>T<sub>2</sub>/T<sub>1</sub></p>
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad · doba návratu dvojité rampy</summary>
 <div>
-<p>Napětí jsou ve voltech a obě doby v sekundách. Při U<sub>REF</sub> = 1 V, u<sub>i</sub> = 0,2 V, T<sub>1</sub> = 10 ms a RC = 10 ms klesne integrátor na −0,2 V za 10 ms. T<sub>2</sub> = 0,2 V/1 V · 10 ms = <strong>2 ms</strong>. S taktem 100 kHz mají fáze 1&nbsp;000 a 200 impulzů. Dosazení 1 V · 200/1&nbsp;000 potvrdí 0,2 V. Započteme-li obě fáze, převod trvá 12 ms před započtením resetu.</p>
+<p>Napětí jsou ve voltech a obě doby v sekundách. Při U<sub>REF</sub> = 1 V, u<sub>i</sub> = 0,2 V, T<sub>1</sub> = 10 ms a RC = 10 ms klesne integrátor na −0,2 V za 10 ms. T<sub>2</sub> = 0,2 V/1 V · 10 ms = <strong>2 ms</strong>. S taktem 100 kHz mají fáze 1&nbsp;000 a 200 impulzů. Dosazení 1 V · 200/1&nbsp;000 potvrdí 0,2 V. Obě fáze převodu trvají dohromady 12 ms. Doba resetu v této hodnotě není zahrnutá.</p>
 <figure>
 <svg viewBox="0 0 450 220" role="img" aria-label="Příklad dvojité rampy. Od 0 do 10 milisekund výstup integrátoru klesne na minus 0,2 voltu a do 12 milisekund se vrátí k nule." style="width:100%;max-width:660px;height:auto">
 <g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M71 30v143m-4-137 4-6 4 6M64 70h343m-6-4 6 4-6 4"></path><path d="M71 161h245m0 0V70m49 0v103" stroke-dasharray="4 4" opacity=".7"></path></g>
@@ -1966,14 +1966,14 @@ resize.observe(liveGraph);
 <section id="k07-counter-tracking">
 <h3>Čítačový a sledovací převodník</h3>
 
-<p>Čítačový převodník (counter-type ADC) při každém převodu resetuje čítač. Čítač zvyšuje kód, DAC zvyšuje zkušební napětí po jednom kroku a komparátor rozhoduje o zastavení. Doba tedy roste s měřeným napětím. Sledovací převodník (tracking ADC) kód uchovává a podle komparátoru čítá o jeden krok nahoru nebo dolů. Po rozběhu dobře sleduje pomalé změny, může však kolem jednoho prahu kolísat mezi sousedními kódy. Skok o mnoho úrovní vyžaduje stejný počet taktů jako překonaných kroků. Například o 7 LSB za 7 taktů, při taktu 10 MHz přibližně 0,7 µs.</p>
+<p>Čítačový převodník (counter-type ADC) při každém převodu resetuje čítač. Čítač zvyšuje kód, DAC zvyšuje zkušební napětí po jednom kroku a komparátor rozhoduje o zastavení. Doba tedy roste s měřeným napětím. Sledovací převodník (tracking ADC) kód uchovává a podle komparátoru čítá o jeden krok nahoru nebo dolů. Po rozběhu dobře sleduje pomalé změny. Kolem jednoho prahu však může kolísat mezi sousedními kódy. Skok o mnoho úrovní vyžaduje stejný počet taktů jako překonaných kroků. Například o 7 LSB za 7 taktů, při taktu 10 MHz přibližně 0,7 µs.</p>
 <p>Maximálně 2<sup>n</sup> − 1 kroků plyne z počtu přechodů mezi krajními kódy a je to modelová mez pro počítání po jednom LSB. U jednoduché rampy přednáška užívá stejnou mez pro kalibrovaný rozsah čítače. V reálném čase převodu se navíc projeví reset, měření, zpoždění komparátoru i ustálení DAC podle architektury.</p>
 </section>
 
 <section id="k07-sar">
 <h3>Převodník s postupnou aproximací</h3>
 <p>Příklad používá ideální unipolární převod s rozhodnutím při rovnosti ve prospěch přidaného bitu.</p>
-<p>Převodník s postupnou aproximací (successive approximation register ADC, SAR ADC) drží vzorek vstupu. Registr zkusmo nastaví nejvyšší bit a DAC vytvoří napětí odpovídající zkušebnímu slovu. Je-li u<sub>i</sub> alespoň tak velké jako u<sub>DAC</sub>, registr bit ponechá. Jinak ho nuluje. Postup opakuje od nejvyššího po nejnižší bit, v každém taktu zužuje zbylý interval na polovinu. Ideální doba samotného rozhodování je n · T<sub>CLK</sub>, kde T<sub>CLK</sub> je doba jednoho taktu v sekundách.</p>
+<p>Převodník s postupnou aproximací (successive approximation register ADC, SAR ADC) drží vzorek vstupu. Registr zkusmo nastaví nejvyšší bit a DAC vytvoří napětí odpovídající zkušebnímu slovu. Je-li u<sub>i</sub> alespoň tak velké jako u<sub>DAC</sub>, registr bit ponechá. Jinak ho nuluje. Registr takto vyhodnocuje bity od nejvyššího po nejnižší. V každém taktu se zbývající interval zmenší na polovinu. Ideální doba samotného rozhodování je n · T<sub>CLK</sub>, kde T<sub>CLK</sub> je doba jednoho taktu v sekundách.</p>
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad čtyřbitového SAR</summary>
 <div>
@@ -2005,7 +2005,7 @@ resize.observe(liveGraph);
 <tbody><tr><td>12 bitů</td><td>4&nbsp;095 · 0,1 µs = 409,5 µs</td><td><strong>12 · 0,1 µs = 1,2 µs</strong></td></tr><tr><td>16 bitů</td><td>65&nbsp;535 · 0,1 µs = 6&nbsp;553,5 µs ≈ 6,55 ms</td><td><strong>16 · 0,1 µs = 1,6 µs</strong></td></tr></tbody>
 </table>
 </div>
-<p class="note"><strong>Oprava sn. 23–24.</strong> Časy SAR 12 µs a 16 µs na snímcích jsou pro zadaný takt o řád příliš velké. Na sn. 24 patří do součinu 16 taktů, uvedená dvanáctka je z předchozího příkladu.</p>
+<p class="note"><strong>Oprava sn. 23–24.</strong> Časy SAR 12 µs a 16 µs na snímcích jsou pro zadaný takt o řád příliš velké. Na sn. 24 patří do součinu 16 taktů. Uvedená dvanáctka patří k předchozímu příkladu.</p>
 </div>
 </details>
 </section>
