@@ -64,7 +64,10 @@ guide.addEventListener('toggle', queueSectionUpdate, true);
 
 function showView(view) {
   if (view === currentView) return;
-  for (const page of views) page.hidden = page !== view;
+  for (const page of views) {
+    page.hidden = page !== view;
+    page.classList.toggle('is-current-view', page === view);
+  }
 
   for (const menu of sectionMenus.get(currentView) || []) {
     menu.hidden = true;
