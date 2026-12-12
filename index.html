@@ -445,38 +445,23 @@ details.source p { margin: .4rem 0 0; }
       <details class="question-answer">
         <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
-          <ol>
-            <li><strong>Typ.</strong> Při nízké frekvenci sériový C₂ blokuje cestu k výstupu. Při vysoké frekvenci C₁ stahuje mezilehlý uzel k zemi. Jde o pásmovou propust.</li>
-            <li><strong>Přenos.</strong> Druhý článek zatěžuje první. Pro s = jω, ideální zdroj a vysokoimpedanční měření výstupu vyjde H(s) = ks/(1 + as + bs²), kde k = R₂C₂ = 100 µs, a = R₁C₁ + R₁C₂ + R₂C₂ = 210 µs a b = R₁R₂C₁C₂ = 10⁻⁹ s².</li>
-            <li><strong>Vrchol a meze.</strong> Z |H| = k/√[a² + (1/ω − bω)²] vyjde maximum k/a ≈ 0,476 V/V při f₀ = 1/(2π√b) ≈ <strong>5,03 kHz</strong>. Pro obě meze polož |H| = |H|<sub>max</sub>/√2. Řešením |1/ω − bω| = a vyjdou <strong>741 Hz</strong> a <strong>34,16 kHz</strong>.</li>
-            <li><strong>Náčrt a řád.</strong> Na logaritmické ose frekvence označ vrchol při −6,44 dB a obě meze při −9,45 dB. Levý konec stoupá o 20 dB/dekádu, pravý klesá o 20 dB/dekádu. Druhou mocninou s ve jmenovateli poznáš filtr druhého řádu.</li>
-          </ol>
-          <p><strong>Pozor na zatížení článků.</strong> Hodnoty 1,59 a 15,92 kHz ze vztahu 1/(2πRC) patří samostatným RC článkům. U celého filtru odečítej pokles 3,01 dB od jeho maxima.</p>
-
-          <figure class="question-figure">
-          <svg viewBox="0 0 530 222" role="img" aria-label="Amplitudová charakteristika pásmové propusti. Tečky vyznačují obě meze a vrchol.">
-          <path class="exam-grid" d="M50.00 27V177 M126.00 27V177 M202.00 27V177 M278.00 27V177 M354.00 27V177 M430.00 27V177 M506.00 27V177 M50 177.00H506 M50 152.00H506 M50 127.00H506 M50 102.00H506 M50 77.00H506 M50 52.00H506 M50 27.00H506"/>
-          <path class="exam-axis" d="M50 27V177H506"/>
-          <path class="exam-reference" d="M50 50.62H506"/><circle class="exam-point" cx="268.11" cy="50.62" r="3"/><circle class="exam-point" cx="331.34" cy="43.10" r="3"/><circle class="exam-point" cx="394.55" cy="50.62" r="3"/>
-          <polyline class="exam-curve" points="69.00,174.59 72.80,172.09 76.60,169.59 80.40,167.09 84.20,164.59 88.00,162.09 91.80,159.59 95.60,157.09 99.40,154.59 103.20,152.09 107.00,149.59 110.80,147.09 114.60,144.59 118.40,142.09 122.20,139.59 126.00,137.09 129.80,134.59 133.60,132.09 137.40,129.59 141.20,127.10 145.00,124.60 148.80,122.10 152.60,119.60 156.40,117.10 160.20,114.61 164.00,112.11 167.80,109.61 171.60,107.12 175.40,104.63 179.20,102.14 183.00,99.65 186.80,97.16 190.60,94.68 194.40,92.20 198.20,89.73 202.00,87.27 205.80,84.82 209.60,82.37 213.40,79.95 217.20,77.54 221.00,75.15 224.80,72.79 228.60,70.46 232.40,68.17 236.20,65.94 240.00,63.76 243.80,61.65 247.60,59.63 251.40,57.70 255.20,55.88 259.00,54.18 262.80,52.61 266.60,51.17 270.40,49.88 274.20,48.73 278.00,47.73 281.80,46.86 285.60,46.11 289.40,45.48 293.20,44.96 297.00,44.53 300.80,44.17 304.60,43.88 308.40,43.65 312.20,43.47 316.00,43.34 319.80,43.24 323.60,43.17 327.40,43.13 331.20,43.11 335.00,43.12 338.80,43.16 342.60,43.23 346.40,43.33 350.20,43.46 354.00,43.64 357.80,43.86 361.60,44.15 365.40,44.50 369.20,44.92 373.00,45.44 376.80,46.06 380.60,46.80 384.40,47.66 388.20,48.66 392.00,49.79 395.80,51.07 399.60,52.50 403.40,54.06 407.20,55.75 411.00,57.56 414.80,59.49 418.60,61.50 422.40,63.60 426.20,65.78 430.00,68.01 433.80,70.29 437.60,72.62 441.40,74.97 445.20,77.36 449.00,79.77 452.80,82.20 456.60,84.64 460.40,87.09 464.20,89.55 468.00,92.02 471.80,94.50 475.60,96.98 479.40,99.47 483.20,101.95 487.00,104.45 490.80,106.94 494.60,109.43 498.40,111.93 502.20,114.42 506.00,116.92"/>
-          <text x="50.00" y="197" text-anchor="middle">1</text>
-          <text x="126.00" y="197" text-anchor="middle">10</text>
-          <text x="202.00" y="197" text-anchor="middle">100</text>
-          <text x="278.00" y="197" text-anchor="middle">1k</text>
-          <text x="354.00" y="197" text-anchor="middle">10k</text>
-          <text x="430.00" y="197" text-anchor="middle">100k</text>
-          <text x="506.00" y="197" text-anchor="middle">1M</text>
-          <text x="43" y="181.00" text-anchor="end">−60</text>
-          <text x="43" y="156.00" text-anchor="end">−50</text>
-          <text x="43" y="131.00" text-anchor="end">−40</text>
-          <text x="43" y="106.00" text-anchor="end">−30</text>
-          <text x="43" y="81.00" text-anchor="end">−20</text>
-          <text x="43" y="56.00" text-anchor="end">−10</text>
-          <text x="43" y="31.00" text-anchor="end">0</text>
-          <text x="50" y="17">|H| [dB]</text><text x="506" y="217" text-anchor="end">f [Hz]</text>
-          </svg>
-          <figcaption>Mezní frekvence 741 Hz a 34,16 kHz leží 3,01 dB pod maximem při 5,03 kHz.</figcaption>
-          </figure>
+<p><strong>Pásmová propust druhého řádu.</strong> Sériový C₂ blokuje pomalé změny, C₁ svádí rychlé změny k zemi. Projdou hlavně frekvence mezi oběma mezemi.</p>
+<p>Počítej každý článek samostatně bez vzájemného zatížení. Do <strong>f = 1/(2πRC)</strong> dosazuj Ω a F.</p>
+<ol><li><strong>Dolní mez určí horní propust C₂–R₂.</strong> Od této frekvence signál začíná procházet.<br>f<sub>d</sub> = 1/(2π · 10⁴ · 10⁻⁸) ≈ <strong>1,59 kHz</strong></li>
+<li><strong>Horní mez určí dolní propust R₁–C₁.</strong> Nad ní přenos klesá.<br>f<sub>h</sub> = 1/(2π · 10⁴ · 10⁻⁹) ≈ <strong>15,92 kHz</strong></li></ol>
+<p><strong>Náčrt.</strong> Na logaritmické ose jsou meze jednu dekádu od sebe. Zleva stoupej o 20 dB za dekádu, mezi zlomy veď vodorovnou čáru a vpravo klesej o 20 dB za dekádu. Každý článek je prvního řádu, každý utváří jiný okraj pásma.</p><figure class="question-figure"><svg viewBox="0 0 390 200" role="img" aria-label="Asymptotický náčrt propusti. Zlomy 1,59 kHz a 15,92 kHz. Mezi nimi je jedna dekáda.">
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M42 25V146H374l-6-4m6 4-6 4"/>
+<path stroke-dasharray="4 4" opacity=".55" d="M42 51H62 M330 51H363 M147 51V146 M252 51V146 M42 128H363"/>
+<path stroke="#08776e" stroke-width="3.5" d="M42 128L147 51H252L357 128"/>
+</g><g font-size="15" font-family="system-ui,sans-serif" fill="currentColor">
+<text x="12" y="17">A [dB]</text><text x="26" y="56">0</text><text x="7" y="133">−20</text>
+<g text-anchor="middle"><text x="199" y="35">propustné pásmo</text>
+<text x="147" y="167">1,59 kHz</text><text x="252" y="167">15,92 kHz</text>
+<text x="86" y="71" transform="rotate(-36 86 71)">+20 dB/dek.</text>
+<text x="318" y="71" transform="rotate(36 318 71)">−20 dB/dek.</text></g>
+<text x="372" y="192" text-anchor="end">f [Hz] · logaritmicky</text></g></svg>
+<figcaption>Lomená čára ukazuje asymptoty. V místě zlomu má samotný RC článek přenos 1/√2 ≈ 0,707 své propustné hodnoty, tedy pokles asi o 3 dB.</figcaption></figure>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-06-otazka-1" href="#termin6">Schéma, odvození a graf v kapitole 02 →</a></p>
@@ -499,7 +484,7 @@ details.source p { margin: .4rem 0 0; }
       <figcaption>Zapojení zesilovače.</figcaption>
       </figure>
       <figure class="question-figure">
-      <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uᵢₙ [V] od 0 do 2 sekund, sada A.">
+      <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh vstupního napětí ve voltech od 0 do 2 sekund, sada A.">
       <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
       <path class="exam-axis" d="M50 27V177H506"/>
 
@@ -524,20 +509,19 @@ details.source p { margin: .4rem 0 0; }
         <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
-            <li><strong>Zesílení.</strong> Záporná zpětná vazba v lineárním režimu drží U₋ ≈ U₊. Dělič dává U₋ = UₒᵤₜR₁/(R₁ + R₂), takže A = 1 + R₂/R₁ = <strong>4 V/V</strong> (12,04 dB).</li>
-            <li><strong>Ideální průběh.</strong> Vynásob vstup čtyřmi a výsledek omez na ±12 V. Ořez začíná při |Uᵢₙ| = 3 V. Kosinus má zploštělé vrcholy i dna, průchody nulou zůstávají ve stejných časech.</li>
+            <li><strong>Zesílení.</strong> Záporná zpětná vazba v lineárním režimu drží U₋ ≈ U₊. Dělič dává U₋ = UₒᵤₜR₁/(R₁ + R₂), takže A = 1 + R₂/R₁ = 1 + 120 kΩ / 40 kΩ = <strong>4 V/V</strong> (12,04 dB).</li>
+            <li><strong>Ideální průběh.</strong> Čas na vodorovné ose ponech stejný. Na svislé ose vynásob každý odečet čtyřmi a výsledek omez na ±12 V. Z ±5 V by vyšlo ±20 V, takže kosinus má zploštělé vrcholy i dna. Jejich začátky a konce najdeš tam, kde vstup prochází přes ±3 V. Průchody nulou se v ideálním modelu časově neposunou.</li>
             <li><strong>Impulzy od 1 s.</strong> Kladné impulzy začínají přibližně v 1,05 s, 1,15 s a 1,80 s a dávají +12 V, záporné začínají v 1,10 s a 1,20 s a dávají −12 V. Každý trvá asi 0,05 s. Mezi sérií impulzů a posledním impulzem je výstup od cca 1,25 do 1,80 s nulový.</li>
           </ol>
           <h3>Jak do náčrtu zakreslit reálný OZ</h3>
           <ul>
             <li><strong>Vstupní offset.</strong> V lineární části posuň úroveň přibližně o 4·V<sub>OS</sub> podle znaménka offsetu. Posun se projeví i na úsecích s nulovým vstupem.</li>
             <li><strong>Rychlost přeběhu (slew rate, SR).</strong> Nakresli šikmé hrany se sklonem omezeným na SR. Skok z +12 V na −12 V potřebuje alespoň 24 V/SR. Na sekundové ose může být šikmá hrana vidět až ve zvětšeném detailu.</li>
-            <li><strong>Výstupní rozkmit (rail-to-rail).</strong> Výstup rail-to-rail se přiblíží k napájecím mezím. Skutečné úrovně ořezu závisejí na typu OZ a zátěži. Případná hodnota ±10,5 V slouží jako ilustrace.</li>
+            <li><strong>Výstupní rozkmit (rail-to-rail).</strong> Výstup rail-to-rail se přiblíží k napájecím mezím. Skutečné úrovně ořezu závisejí na typu OZ a zátěži. Na náčrtu vyznač skutečnou horní a dolní mez symbolicky těsně uvnitř napájecích mezí.</li>
           </ul>
-          <p><strong>Časy hran.</strong> Převezmi je ze vstupního grafu. Po sérii impulzů se výstup vrací na nulu přibližně v 1,25 s.</p>
 
           <figure class="question-figure">
-          <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uₒᵤₜ [V] od 0 do 2 sekund, sada A.">
+          <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh výstupního napětí ve voltech od 0 do 2 sekund, sada A.">
           <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
           <path class="exam-axis" d="M50 27V177H506"/>
 
@@ -578,7 +562,7 @@ details.source p { margin: .4rem 0 0; }
     </section>
     <section class="workspace-view question-view" id="termin-06-otazka-3" data-view="exam">
       <p class="question-meta">Sada A · úloha 3 ze 4</p>
-      <h2>Spektrum AM SSB a SSB-SC</h2>
+      <h2>Spektrum AM, SSB a SSB-SC</h2>
       <nav class="question-steps" aria-label="Úlohy sady A"><a href="#termin-06-otazka-1" aria-label="Otázka 1">1</a><a href="#termin-06-otazka-2" aria-label="Otázka 2">2</a><a href="#termin-06-otazka-3" aria-current="step" aria-label="Otázka 3">3</a><a href="#termin-06-otazka-4" aria-label="Otázka 4">4</a></nav>
       <p class="question-prompt">Vysvětli jednopásmovou amplitudovou modulaci. Načrtni kladnou část spektra pro SSB s nosnou a pro SSB-SC a vysvětli výhodu potlačení nosné.</p>
       <figure class="question-figure">
@@ -595,8 +579,8 @@ details.source p { margin: .4rem 0 0; }
         <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
-            <li><strong>Princip.</strong> U běžné AM leží kolem nosné f<sub>c</sub> dvě postranní pásma a každé nese tutéž informaci. SSB (single sideband) ponechá jedno z nich. Zvol třeba horní pásmo USB.</li>
-            <li><strong>Náčrt.</strong> U SSB s nosnou vyznač čáru na f<sub>c</sub> a horní pásmo až do f<sub>c</sub> + B, kde B je nejvyšší modulační frekvence. V SSB-SC (suppressed carrier) zůstane stejné pásmo bez čáry na f<sub>c</sub>. Pro tón 2 kHz a nosnou 100 kHz to jsou čáry na 100 a 102 kHz, respektive samotná čára na 102 kHz.</li>
+            <li><strong>Princip.</strong> Modulační tón o frekvenci f<sub>m</sub> vytvoří u běžné AM složky f<sub>c</sub> − f<sub>m</sub> a f<sub>c</sub> + f<sub>m</sub>. Celé dolní a horní postranní pásmo nesou tutéž informaci. SSB (single sideband) ponechá jedno z nich. V náčrtu je zvolené horní pásmo USB.</li>
+            <li><strong>Náčrt.</strong> Vodorovná osa udává frekvenci, svislá amplitudu složek. Pro modulační pásmo od 0 do B zabírá USB úsek od f<sub>c</sub> do f<sub>c</sub> + B. U SSB s nosnou přidej na f<sub>c</sub> svislou čáru. U SSB-SC (suppressed carrier) ponech samotné USB. Pro tón 2 kHz a nosnou 100 kHz má SSB s nosnou čáry na 100 a 102 kHz a SSB-SC jedinou čáru na 102 kHz.</li>
             <li><strong>Úspora.</strong> Odstranění jednoho pásma zmenší šířku z 2B na B. Potlačení nosné šetří vysílací výkon a šířka pásma zůstává B. Přijímač si při demodulaci vytvoří místní nosnou.</li>
           </ol>
 
@@ -609,7 +593,7 @@ details.source p { margin: .4rem 0 0; }
           <g stroke="#c14d27" stroke-width="3"><path d="M250 79V25M250 177V123"></path></g>
           <g fill="currentColor" font-family="system-ui,sans-serif" font-size="15"><text x="75" y="21">|S| [rel.]</text><text x="75" y="48">DSB</text><text x="75" y="146">SSB</text><text x="75" y="242">SSB-SC</text><text x="177" y="72">LSB</text><text x="290" y="72">USB</text><text x="290" y="170">USB</text><text x="290" y="268">USB</text><text x="145" y="310" text-anchor="middle">f<tspan baseline-shift="sub">c</tspan> − B</text><text x="250" y="310" text-anchor="middle">f<tspan baseline-shift="sub">c</tspan></text><text x="355" y="310" text-anchor="middle">f<tspan baseline-shift="sub">c</tspan> + B</text><text x="407" y="307">f [Hz]</text></g>
           </svg>
-          <figcaption>Pásmový náčrt. V obou variantách je ponechané horní pásmo. Svislá čára na f<sub>c</sub> označuje nosnou.</figcaption>
+          <figcaption>Na společné frekvenční ose sleduj dva kroky. Přechodem z AM na SSB zmizí dolní pásmo a potlačením nosné zmizí svislá čára na f<sub>c</sub>.</figcaption>
           </figure>
         </div>
       </details>
@@ -637,7 +621,7 @@ details.source p { margin: .4rem 0 0; }
           <ol>
             <li><strong>Nabití a držení.</strong> Jakmile vstup překročí napětí uložené na C, výstupní pin OZ stoupne a otevře diodu. C se nabíjí a výstup za diodou sleduje vstup. Při poklesu vstupu pod uloženou špičku se dioda zavře a C drží napětí. Sepnutí SW umožní vybití přes R, pokud vstup současně C nedobíjí.</li>
             <li><strong>Superdioda.</strong> Tvoří ji OZ a dioda ve zpětné vazbě. Zpětná vazba snímá napětí až za diodou. Při vedení zvýší OZ napětí na svém pinu o propustný úbytek diody, takže napětí na C může sledovat i vstup hluboko pod běžným úbytkem samotné diody.</li>
-            <li><strong>Náčrt.</strong> Po resetu a s rozpojeným SW spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). V tomto směru a za ideálních podmínek platí Uₒᵤₜ = max(0, Uᵢₙ). Při následném poklesu vstupu detektor drží dosažených +5 V.</li>
+            <li><strong>Náčrt.</strong> Na vodorovnou osu vynes Uᵢₙ, na svislou Uₒᵤₜ. Po resetu a s rozpojeným SW spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). Vodorovný úsek odpovídá zavřené diodě, rostoucí úsek sledování vstupu. Pro tento vzestup platí v ideálním modelu Uₒᵤₜ = max(0, Uᵢₙ). Při návratu ke stejnému vstupnímu napětí už detektor drží dosažených +5 V.</li>
           </ol>
 
           <figure class="question-figure">
@@ -675,37 +659,23 @@ details.source p { margin: .4rem 0 0; }
       <details class="question-answer">
         <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
-          <ol>
-            <li>Při velmi nízké frekvenci odpojuje C₂ výstup od vstupu, při vysoké C₁ stahuje mezilehlý uzel k zemi. Jde o <strong>pásmovou propust druhého řádu</strong>.</li>
-            <li>Se započtením zatížení prvního článku druhým vyjde H(s) = ks/(1 + as + bs²), kde k = R₂C₂ = 1 ms, a = R₁C₁ + R₁C₂ + R₂C₂ = 2,10 ms a b = R₁R₂C₁C₂ = 10⁻⁷ s².</li>
-            <li>Maximum k/a ≈ 0,476 V/V (−6,44 dB) nastane při f₀ = 1/(2π√b) ≈ <strong>503 Hz</strong>. Meze určí podmínka |H| = |H|<sub>max</sub>/√2, tedy |1/ω − bω| = a. Vyjde <strong>74,1 Hz a 3,416 kHz</strong> při −9,45 dB.</li>
-            <li>Levý konec charakteristiky stoupá a pravý klesá o 20 dB/dekádu. Člen s² ve jmenovateli určuje druhý řád. Obě meze jsou desetkrát níž než v sadě A, protože časové konstanty RC jsou desetkrát větší.</li>
-          </ol>
-
-          <figure class="question-figure">
-          <svg viewBox="0 0 530 222" role="img" aria-label="Amplitudová charakteristika pásmové propusti. Tečky vyznačují obě meze a vrchol.">
-          <path class="exam-grid" d="M50.00 27V177 M126.00 27V177 M202.00 27V177 M278.00 27V177 M354.00 27V177 M430.00 27V177 M506.00 27V177 M50 177.00H506 M50 152.00H506 M50 127.00H506 M50 102.00H506 M50 77.00H506 M50 52.00H506 M50 27.00H506"/>
-          <path class="exam-axis" d="M50 27V177H506"/>
-          <path class="exam-reference" d="M50 50.62H506"/><circle class="exam-point" cx="192.11" cy="50.62" r="3"/><circle class="exam-point" cx="255.34" cy="43.10" r="3"/><circle class="exam-point" cx="318.55" cy="50.62" r="3"/>
-          <polyline class="exam-curve" points="50.00,137.09 53.80,134.59 57.60,132.09 61.40,129.59 65.20,127.10 69.00,124.60 72.80,122.10 76.60,119.60 80.40,117.10 84.20,114.61 88.00,112.11 91.80,109.61 95.60,107.12 99.40,104.63 103.20,102.14 107.00,99.65 110.80,97.16 114.60,94.68 118.40,92.20 122.20,89.73 126.00,87.27 129.80,84.82 133.60,82.37 137.40,79.95 141.20,77.54 145.00,75.15 148.80,72.79 152.60,70.46 156.40,68.17 160.20,65.94 164.00,63.76 167.80,61.65 171.60,59.63 175.40,57.70 179.20,55.88 183.00,54.18 186.80,52.61 190.60,51.17 194.40,49.88 198.20,48.73 202.00,47.73 205.80,46.86 209.60,46.11 213.40,45.48 217.20,44.96 221.00,44.53 224.80,44.17 228.60,43.88 232.40,43.65 236.20,43.47 240.00,43.34 243.80,43.24 247.60,43.17 251.40,43.13 255.20,43.11 259.00,43.12 262.80,43.16 266.60,43.23 270.40,43.33 274.20,43.46 278.00,43.64 281.80,43.86 285.60,44.15 289.40,44.50 293.20,44.92 297.00,45.44 300.80,46.06 304.60,46.80 308.40,47.66 312.20,48.66 316.00,49.79 319.80,51.07 323.60,52.50 327.40,54.06 331.20,55.75 335.00,57.56 338.80,59.49 342.60,61.50 346.40,63.60 350.20,65.78 354.00,68.01 357.80,70.29 361.60,72.62 365.40,74.97 369.20,77.36 373.00,79.77 376.80,82.20 380.60,84.64 384.40,87.09 388.20,89.55 392.00,92.02 395.80,94.50 399.60,96.98 403.40,99.47 407.20,101.95 411.00,104.45 414.80,106.94 418.60,109.43 422.40,111.93 426.20,114.42 430.00,116.92 433.80,119.42 437.60,121.92 441.40,124.41 445.20,126.91 449.00,129.41 452.80,131.91 456.60,134.41 460.40,136.91 464.20,139.41 468.00,141.91 471.80,144.41 475.60,146.91 479.40,149.41 483.20,151.91 487.00,154.41 490.80,156.91 494.60,159.41 498.40,161.91 502.20,164.41 506.00,166.91"/>
-          <text x="50.00" y="197" text-anchor="middle">1</text>
-          <text x="126.00" y="197" text-anchor="middle">10</text>
-          <text x="202.00" y="197" text-anchor="middle">100</text>
-          <text x="278.00" y="197" text-anchor="middle">1k</text>
-          <text x="354.00" y="197" text-anchor="middle">10k</text>
-          <text x="430.00" y="197" text-anchor="middle">100k</text>
-          <text x="506.00" y="197" text-anchor="middle">1M</text>
-          <text x="43" y="181.00" text-anchor="end">−60</text>
-          <text x="43" y="156.00" text-anchor="end">−50</text>
-          <text x="43" y="131.00" text-anchor="end">−40</text>
-          <text x="43" y="106.00" text-anchor="end">−30</text>
-          <text x="43" y="81.00" text-anchor="end">−20</text>
-          <text x="43" y="56.00" text-anchor="end">−10</text>
-          <text x="43" y="31.00" text-anchor="end">0</text>
-          <text x="50" y="17">|H| [dB]</text><text x="506" y="217" text-anchor="end">f [Hz]</text>
-          </svg>
-          <figcaption>Na okrajích propustného pásma klesne přenos o 3,01 dB vůči vrcholu.</figcaption>
-          </figure>
+<p><strong>Pásmová propust druhého řádu.</strong> Sériový C₂ blokuje pomalé změny, C₁ svádí rychlé změny k zemi. Projdou hlavně frekvence mezi oběma mezemi.</p>
+<p>Počítej každý článek samostatně bez vzájemného zatížení. Do <strong>f = 1/(2πRC)</strong> dosazuj Ω a F.</p>
+<ol><li><strong>Dolní mez určí horní propust C₂–R₂.</strong> Od této frekvence signál začíná procházet.<br>f<sub>d</sub> = 1/(2π · 10³ · 10⁻⁶) ≈ <strong>159,15 Hz</strong></li>
+<li><strong>Horní mez určí dolní propust R₁–C₁.</strong> Nad ní přenos klesá.<br>f<sub>h</sub> = 1/(2π · 10³ · 10⁻⁷) ≈ <strong>1,59 kHz</strong></li></ol>
+<p><strong>Náčrt.</strong> Na logaritmické ose jsou meze jednu dekádu od sebe. Zleva stoupej o 20 dB za dekádu, mezi zlomy veď vodorovnou čáru a vpravo klesej o 20 dB za dekádu. Každý článek je prvního řádu, každý utváří jiný okraj pásma.</p><figure class="question-figure"><svg viewBox="0 0 390 200" role="img" aria-label="Asymptotický náčrt propusti. Zlomy 159 Hz a 1,59 kHz. Mezi nimi je jedna dekáda.">
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M42 25V146H374l-6-4m6 4-6 4"/>
+<path stroke-dasharray="4 4" opacity=".55" d="M42 51H62 M330 51H363 M147 51V146 M252 51V146 M42 128H363"/>
+<path stroke="#08776e" stroke-width="3.5" d="M42 128L147 51H252L357 128"/>
+</g><g font-size="15" font-family="system-ui,sans-serif" fill="currentColor">
+<text x="12" y="17">A [dB]</text><text x="26" y="56">0</text><text x="7" y="133">−20</text>
+<g text-anchor="middle"><text x="199" y="35">propustné pásmo</text>
+<text x="147" y="167">159,15 Hz</text><text x="252" y="167">1,59 kHz</text>
+<text x="86" y="71" transform="rotate(-36 86 71)">+20 dB/dek.</text>
+<text x="318" y="71" transform="rotate(36 318 71)">−20 dB/dek.</text></g>
+<text x="372" y="192" text-anchor="end">f [Hz] · logaritmicky</text></g></svg>
+<figcaption>Lomená čára ukazuje asymptoty. V místě zlomu má samotný RC článek přenos 1/√2 ≈ 0,707 své propustné hodnoty, tedy pokles asi o 3 dB.</figcaption></figure>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-08-otazka-1" href="#termin8">Podrobný výklad v kapitole 02 →</a></p>
@@ -728,7 +698,7 @@ details.source p { margin: .4rem 0 0; }
       <figcaption>Zapojení zesilovače.</figcaption>
       </figure>
       <figure class="question-figure">
-      <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uᵢₙ [V] od 0 do 2 sekund, sada B.">
+      <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh vstupního napětí ve voltech od 0 do 2 sekund, sada B.">
       <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
       <path class="exam-axis" d="M50 27V177H506"/>
 
@@ -753,19 +723,19 @@ details.source p { margin: .4rem 0 0; }
         <summary>Zobrazit správnou odpověď a postup</summary>
         <div>
           <ol>
-            <li>V lineárním režimu je U₋ ≈ 0 V a vstup OZ neodebírá proud. Platí Uᵢₙ/R₁ = −Uₒᵤₜ/R₂, tedy <strong>A = −R₂/R₁ = −3 V/V</strong>.</li>
-            <li>V první sekundě je výstup přibližně −12 sin(4πt) V. Vstupní sinus dosahuje ±4 V, takže se výstup při ideálním rozkmitu ±12 V mezí právě dotýká.</li>
+            <li>V lineárním režimu je U₋ ≈ 0 V a vstup OZ neodebírá proud. Platí Uᵢₙ/R₁ = −Uₒᵤₜ/R₂, tedy <strong>A = −R₂/R₁ = −90 kΩ / 30 kΩ = −3 V/V</strong>.</li>
+            <li>Ponech stejné časy a každý vstupní odečet vynásob −3. Dvě periody za sekundu dávají f = 2 Hz, takže v první sekundě vychází Uₒᵤₜ(t) ≈ −12 sin(4πt) V, kde t je v sekundách. Kladné vrcholy vstupu se objeví jako záporná minima výstupu. Při ideálním rozkmitu ±12 V se křivka mezí pouze dotkne.</li>
             <li>Impulzy +5 V se oříznou na −12 V přibližně v intervalech 1,20–1,25 s a 1,60–1,65 s. Impulzy −5 V dají +12 V v intervalech 1,25–1,30 s a 1,65–1,70 s. Mezi nimi je výstup nulový tam, kde je nulový vstup.</li>
           </ol>
           <h3>Jak do náčrtu zakreslit reálný OZ</h3>
           <ul>
-            <li>Vstupní offset se v lineárním režimu projeví posunem výstupu přibližně o (1 + R₂/R₁)·V<sub>OS</sub> = 4·V<sub>OS</sub> podle znaménka offsetu.</li>
+            <li>Vstupní offset lze modelovat jako malé napětí na neinvertujícím vstupu. Při Uᵢₙ = 0 ho zpětnovazební dělič přenese na výstup se ziskem 1 + R₂/R₁ = 4. Lineární část se tedy posune o 4·V<sub>OS</sub> podle znaménka offsetu.</li>
             <li>Rychlost přeběhu omezí sklon hran. Přechod mezi −12 V a +12 V trvá alespoň 24 V/SR.</li>
             <li>Rail-to-rail výstup se přiblíží k napájecím mezím. U běžného OZ může menší rozkmit oříznout i sinusové vrcholy. Přesné meze závisí na typu OZ a zátěži.</li>
           </ul>
 
           <figure class="question-figure">
-          <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh napětí Uₒᵤₜ [V] od 0 do 2 sekund, sada B.">
+          <svg viewBox="0 0 530 222" role="img" aria-label="Časový průběh výstupního napětí ve voltech od 0 do 2 sekund, sada B.">
           <path class="exam-grid" d="M50.00 27V177 M164.00 27V177 M278.00 27V177 M323.60 27V177 M369.20 27V177 M414.80 27V177 M460.40 27V177 M506.00 27V177 M50 177.00H506 M50 102.00H506 M50 27.00H506"/>
           <path class="exam-axis" d="M50 27V177H506"/>
 
@@ -839,7 +809,7 @@ details.source p { margin: .4rem 0 0; }
           <path d="M54 180v13h343m-6-4 6 4-6 4M108 188v10m108-10v10m162-10v10" fill="none" stroke="currentColor" stroke-width="1.5"></path>
           <g fill="currentColor" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle"><text x="54" y="215">0</text><text x="108" y="215">1</text><text x="216" y="215">3</text><text x="378" y="215">6</text><text x="421" y="199">t [µs]</text></g>
           </svg>
-          <figcaption>TDM. Sdílená linka střídá vzorky jednotlivých kanálů.</figcaption>
+          <figcaption>Na sdílené lince postupuj zleva doprava v čase. V každém rámci přiděl první slot kanálu A, druhý kanálu B a třetí kanálu C.</figcaption>
           </figure>
           <figure class="question-figure">
           <svg viewBox="0 0 450 282" role="img" aria-label="Frekvenční multiplex. Každá větev je modulována na vlastní nosnou a všechny se sečtou. Přijímač oddělí kanály pásmovými propustmi a demoduluje je. Obsazené intervaly jsou 8 až 12, 14 až 18 a 20 až 24 kilohertzů." style="width:100%;max-width:660px;height:auto">
@@ -849,7 +819,7 @@ details.source p { margin: .4rem 0 0; }
           <g stroke="#18324a" stroke-width="1"><path fill="#bcebe2" d="M148 239v-24q26-30 53 0v24z"></path><path fill="#dfecfe" d="M227 239v-24q26-30 53 0v24z"></path><path fill="#faeacf" d="M306 239v-24q26-30 53 0v24z"></path></g>
           <g fill="currentColor" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle"><text x="84" y="167">|S(f)| [rel.]</text><text x="174" y="189">A</text><text x="253" y="189">B</text><text x="332" y="189">C</text><text x="42" y="264">0</text><text x="148" y="264">8</text><text x="201" y="264">12</text><text x="227" y="264">14</text><text x="280" y="264">18</text><text x="306" y="264">20</text><text x="359" y="264">24</text><text x="405" y="264">f [kHz]</text></g>
           </svg>
-          <figcaption>FDM. Kanály běží současně v oddělených frekvenčních pásmech.</figcaption>
+          <figcaption>Spodní graf ukazuje spektrum společné linky. Na vodorovné ose leží pásma A, B a C kolem 10, 16 a 22 kHz. Například filtr B propustí 14 až 18 kHz a demodulátor obnoví signál B.</figcaption>
           </figure>
         </div>
       </details>
@@ -877,7 +847,7 @@ details.source p { margin: .4rem 0 0; }
           <ol>
             <li>Jakmile vstup překročí napětí uložené na C, výstupní pin OZ otevře diodu a C se dobíjí. Při poklesu vstupu dioda zavře a kondenzátor drží maximum. Po sepnutí SW může R kondenzátor vybít, pokud ho vstup současně nedobíjí.</li>
             <li>Superdiodu tvoří OZ s diodou D v záporné zpětné vazbě. Zpětná vazba snímá napětí za diodou. OZ na svém pinu vyrovná její propustný úbytek, takže napětí na C může sledovat i malé kladné vstupy.</li>
-            <li>Se zadanými počátečními podmínkami platí v ideálním modelu <strong>Uₒᵤₜ = max(0, Uᵢₙ)</strong>. Spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). Po dosažení +5 V a následném poklesu vstupu výstup drží +5 V.</li>
+            <li>Na vodorovné ose čti Uᵢₙ, na svislé Uₒᵤₜ. Vybitý C určuje první plošinu na 0 V. Jakmile vstup stoupne nad 0 V, výstup jde po diagonále Uₒᵤₜ = Uᵢₙ. Spoj body (−5 V, 0 V), (0 V, 0 V) a (+5 V, +5 V). Při následném poklesu si v grafu představ vodorovný návrat při Uₒᵤₜ = +5 V, protože kondenzátor drží maximum.</li>
           </ol>
 
           <figure class="question-figure">
@@ -926,7 +896,7 @@ details.source p { margin: .4rem 0 0; }
             <li>Po vynásobení první rovnice dvěma a druhé třemi je součet 8 = 22I₂. Dosazením dostaneš I₂ = 4/11 A ≈ 0,36 A a I₁ = 21/11 A ≈ 1,91 A.</li>
           </ol>
           <p><strong>Výsledek.</strong> Středním odporem teče 17/11 A ≈ 1,55 A dolů. Kdyby proud vyšel záporný, znamenalo by to opačný směr vůči zvolené šipce.</p>
-          <p><strong>Kontrola.</strong> Napětí mezi uzly je z prostřední větve 4 Ω · 17/11 A ≈ 6,18 V. Z levé větve vyjde 10 V − 2 Ω · 21/11 A ≈ 6,18 V.</p></div>
+          <p><strong>Kontrola.</strong> Napětí horního uzlu vůči dolnímu vyjde ve všech větvích stejně. Prostřední dává 4 Ω · 17/11 A, levá 10 V − 2 Ω · 21/11 A a pravá 4 V + 6 Ω · 4/11 A. Všechny tři výrazy dávají přibližně 6,18 V.</p></div>
       </details>
       <nav class="question-controls" aria-label="Pohyb mezi příklady">
         <a class="action" href="#cvicne-vypocty">Přehled příkladů</a><a class="action action-primary" href="#cvik-invertujici">Další příklad →</a>
@@ -955,7 +925,7 @@ details.source p { margin: .4rem 0 0; }
             <li>Záporná zpětná vazba drží invertující vstup přibližně na 0 V. Vstupem ideálního OZ neteče proud.</li>
             <li>Proud vstupním rezistorem pokračuje přes zpětnou vazbu. Platí Uᵢₙ/R₁ = (0 − Uₒᵤₜ)/R₂.</li>
           </ol>
-          <p><strong>Výsledek.</strong> Aᵥ = −R₂/R₁ = −0,5 V/V. Při vstupu +1 V je výstup −0,5 V. Záporné znaménko označuje změnu polarity.</p></div>
+          <p><strong>Výsledek.</strong> Aᵥ = −R₂/R₁ = −500 Ω / 1 kΩ = −0,5 V/V. Při vstupu +1 V je výstup −0,5 V. Záporné znaménko označuje změnu polarity.</p></div>
       </details>
       <p><a class="lesson-link" data-explanation="cvik-invertujici" href="#exam08q2">Podrobný výklad v kapitole 02 →</a></p>
       <nav class="question-controls" aria-label="Pohyb mezi příklady">
@@ -988,7 +958,7 @@ details.source p { margin: .4rem 0 0; }
       <details class="question-answer">
         <summary>Zobrazit správnou odpověď a postup</summary>
         <div><ol>
-            <li>Zpětnovazební dělič přivádí na invertující vstup pětinu výstupu. Záporná zpětná vazba při lineárním provozu udržuje oba vstupy na přibližně stejném napětí.</li>
+            <li>Ve druhém stupni sleduj dělič od výstupu přes 4 kΩ a 1 kΩ k zemi. Na invertujícím vstupu je pětina výstupního napětí. Záporná zpětná vazba ji nastaví na U₁, které přichází na neinvertující vstup.</li>
             <li>První stupeň má zisk −500 Ω / 1 kΩ = −0,5 V/V, takže U₁ = −0,5 V. Zisk druhého stupně je 1 + 4 kΩ / 1 kΩ = +5 V/V a jeho výstup je 5 · (−0,5 V) = −2,5 V.</li>
           </ol>
           <p><strong>Výsledek.</strong> Zisky stupňů se násobí. Celkový zisk je (−0,5) · 5 = −2,5 V/V. Pokud by záporná mez výstupního rozkmitu druhého OZ byla například −2 V, výstup by se v modelu tvrdého ořezu zastavil na −2 V.</p></div>
@@ -1279,7 +1249,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 
 <section id="rc">
 <div data-reading="detailed"><h3>3. Pasivní RC pásmová propust</h3>
-<h4 id="termin6">Sada A · úplné řešení</h4>
+<h4 id="termin6">Sada A · dva samostatné RC články</h4>
 <p>Pasivní RC filtr (passive RC filter) využívá frekvenční závislost kondenzátoru. Při nízké frekvenci se kondenzátor chová skoro jako rozpojený obvod. Při vysoké frekvenci se jeho chování blíží zkratu. Nejdřív sleduj cestu signálu od vstupu k výstupu. Pak spočítej mezní frekvence.</p>
 <figure><svg class="circuit" viewBox="0 0 430 170" role="img" aria-label="Pásmová propust ze sady A. Od vstupu sériově R1, z uzlu Ux C1 do země, dále sériově C2 do výstupu, R2 z výstupu do země.">
     <g class="wire">
@@ -1292,9 +1262,25 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
     <text x="108" y="48" text-anchor="middle">R₁ · 10 kΩ</text><text x="200" y="49" text-anchor="middle">Uₓ</text>
     <text x="257" y="28" text-anchor="middle">C₂ · 10 nF</text>
     <text x="177" y="113" text-anchor="end">C₁ · 1 nF</text><text x="340" y="116">R₂</text><text x="340" y="137">10 kΩ</text></g></svg><figcaption>Uₓ označuje mezilehlý uzel. Obě dolní svorky jsou na společné zemi.</figcaption></figure>
-
+<p><strong>Pásmová propust druhého řádu.</strong> Sériový C₂ blokuje pomalé změny, C₁ svádí rychlé změny k zemi. Projdou hlavně frekvence mezi oběma mezemi.</p>
+<p>Počítej každý článek samostatně bez vzájemného zatížení. Do <strong>f = 1/(2πRC)</strong> dosazuj Ω a F.</p>
+<ol><li><strong>Dolní mez určí horní propust C₂–R₂.</strong> Od této frekvence signál začíná procházet.<br>f<sub>d</sub> = 1/(2π · 10⁴ · 10⁻⁸) ≈ <strong>1,59 kHz</strong></li>
+<li><strong>Horní mez určí dolní propust R₁–C₁.</strong> Nad ní přenos klesá.<br>f<sub>h</sub> = 1/(2π · 10⁴ · 10⁻⁹) ≈ <strong>15,92 kHz</strong></li></ol>
+<p><strong>Náčrt.</strong> Na logaritmické ose jsou meze jednu dekádu od sebe. Zleva stoupej o 20 dB za dekádu, mezi zlomy veď vodorovnou čáru a vpravo klesej o 20 dB za dekádu. Každý článek je prvního řádu, každý utváří jiný okraj pásma.</p><figure class="question-figure"><svg viewBox="0 0 390 200" role="img" aria-label="Asymptotický náčrt propusti. Zlomy 1,59 kHz a 15,92 kHz. Mezi nimi je jedna dekáda.">
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M42 25V146H374l-6-4m6 4-6 4"/>
+<path stroke-dasharray="4 4" opacity=".55" d="M42 51H62 M330 51H363 M147 51V146 M252 51V146 M42 128H363"/>
+<path stroke="#08776e" stroke-width="3.5" d="M42 128L147 51H252L357 128"/>
+</g><g font-size="15" font-family="system-ui,sans-serif" fill="currentColor">
+<text x="12" y="17">A [dB]</text><text x="26" y="56">0</text><text x="7" y="133">−20</text>
+<g text-anchor="middle"><text x="199" y="35">propustné pásmo</text>
+<text x="147" y="167">1,59 kHz</text><text x="252" y="167">15,92 kHz</text>
+<text x="86" y="71" transform="rotate(-36 86 71)">+20 dB/dek.</text>
+<text x="318" y="71" transform="rotate(36 318 71)">−20 dB/dek.</text></g>
+<text x="372" y="192" text-anchor="end">f [Hz] · logaritmicky</text></g></svg>
+<figcaption>Lomená čára ukazuje asymptoty. V místě zlomu má samotný RC článek přenos 1/√2 ≈ 0,707 své propustné hodnoty, tedy pokles asi o 3 dB.</figcaption></figure>
 <details class="question-answer chapter-detail">
-<summary>Odvození · přenos zatížené RC pásmové propusti</summary>
+<summary>Navíc · proč se přímo spojené články ovlivňují</summary>
 <div>
 <ol class="numbered">
 <li><strong>Urči typ.</strong> Při <i>f</i> → 0 sériový C₂ přeruší cestu k výstupu a R₂ stáhne výstup na zem. Při <i>f</i> → ∞ C₁ spojí mezilehlý uzel se zemí a C₂ tento uzel propojí s výstupem. Výstup tedy zaniká na obou koncích spektra. Mezi nimi část signálu projde. Jde o <strong>pásmovou propust (band-pass filter)</strong>.</li>
@@ -1321,7 +1307,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 </div>
 </details>
 <details class="question-answer chapter-detail">
-<summary>Řešený příklad · meze, vrchol a náčrt pro sadu A</summary>
+<summary>Navíc · přesný přenos se zatížením (sada A)</summary>
 <div>
 <h4>Najdi vrchol a obě mezní frekvence</h4>
 <p>Po dosazení s = jω se jmenovatel rozdělí na reálnou část 1 − bω² a imaginární část aω. Pro ω &gt; 0 dostaneme dva rovnocenné tvary amplitudy.</p>
@@ -1361,7 +1347,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 </table>
 </div>
 <p>V modelu s oddělením člen R₁C₂ odpadne. Koeficient <i>a</i> klesne na 110 µs. Počítáme stejnými vztahy, pokaždé vůči maximu dané křivky. Geometrický střed 5,03 kHz je v obou modelech stejný, protože <i>b</i> zůstává stejné.</p>
-<div class="exam">Obě ručně psané varianty ze 6. 1. rozpoznávají pásmovou propust a uvádějí hodnoty jednotlivých RC článků. Fotografie kreslí souvislý pásmový průběh. Oporou pro náčrt skutečného zapojení je vypočtený vrchol a dvě hranice pod ním. Samotné překrytí křivek jednotlivých článků v anotovaném zadání společný přenos neukáže.</div>
+
 </div>
 </details>
 <h4 id="termin8">Sada B · stejné zapojení, jiné hodnoty</h4>
@@ -1376,9 +1362,13 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
     <text x="108" y="48" text-anchor="middle">R₁ · 1 kΩ</text><text x="200" y="49" text-anchor="middle">Uₓ</text>
     <text x="257" y="28" text-anchor="middle">C₂ · 1 µF</text>
     <text x="177" y="113" text-anchor="end">C₁ · 100 nF</text><text x="340" y="116">R₂</text><text x="340" y="137">1 kΩ</text></g></svg><figcaption>Zapojení s druhou sadou hodnot součástek.</figcaption></figure>
-
+<p><strong>Pásmová propust druhého řádu.</strong> Sériový C₂ blokuje pomalé změny, C₁ svádí rychlé změny k zemi. Projdou hlavně frekvence mezi oběma mezemi.</p>
+<p>Počítej každý článek samostatně bez vzájemného zatížení. Do <strong>f = 1/(2πRC)</strong> dosazuj Ω a F.</p>
+<ol><li><strong>Dolní mez určí horní propust C₂–R₂.</strong> Od této frekvence signál začíná procházet.<br>f<sub>d</sub> = 1/(2π · 10³ · 10⁻⁶) ≈ <strong>159,15 Hz</strong></li>
+<li><strong>Horní mez určí dolní propust R₁–C₁.</strong> Nad ní přenos klesá.<br>f<sub>h</sub> = 1/(2π · 10³ · 10⁻⁷) ≈ <strong>1,59 kHz</strong></li></ol>
+<p><strong>Náčrt.</strong> Na logaritmické ose jsou meze jednu dekádu od sebe. Zleva stoupej o 20 dB za dekádu, mezi zlomy veď vodorovnou čáru a vpravo klesej o 20 dB za dekádu. Každý článek je prvního řádu, každý utváří jiný okraj pásma.</p><p>Pro kontrolu porovnej se sadou A. odpor klesl desetkrát, kapacita vzrostla stokrát. RC je desetkrát větší, obě meze jsou desetkrát nižší.</p>
 <details class="question-answer chapter-detail">
-<summary>Řešený příklad · mezní frekvence pro sadu B</summary>
+<summary>Navíc · přesný přenos se zatížením (sada B)</summary>
 <div>
 <p>Odpory jsou desetkrát menší a kapacity stokrát větší. Každý součin <i>RC</i> je proto desetkrát větší. Vyjde <i>k</i> = 1,00 ms, <i>a</i> = 2,10 ms a <i>b</i> = 10⁻⁷ s². Poměr <i>k/a</i> se nezmění, kdežto D se zvětší desetkrát. Obě mezní frekvence i frekvence vrcholu se posunou o jednu dekádu doleva. Tvar, řád i úroveň vrcholu podle vypočtených hodnot zůstanou stejné.</p>
 <div class="eq" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">f<sub>d</sub> = <strong>74,1 Hz</strong> &nbsp; · &nbsp; f₀ = <strong>503 Hz</strong> &nbsp; · &nbsp; f<sub>h</sub> = <strong>3,416 kHz</strong> &nbsp; · &nbsp; A<sub>max</sub> = −6,44 dB</div>
@@ -1388,28 +1378,29 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Proč oba konce spektra zaniknou</h3>
-<p>Při nízké frekvenci sériový kondenzátor C₂ brání přenosu na výstup. Při vysoké frekvenci svádí C₁ mezilehlý uzel k zemi. Mezi těmito oblastmi signál projde. Pasivní stupně se navzájem zatěžují. Skutečné meze proto vyjdou z přenosu celé sítě.</p>
-<figure>
-<svg viewBox="0 0 360 215" role="img" aria-label="Přenos pásmové propusti roste od nízkých frekvencí k maximu a pak klesá. Mezní frekvence leží zhruba 3 decibely pod vrcholem.">
-<title>Mezní frekvence zatížené pásmové propusti</title>
-<g fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="M46 30v135h286l-6-4m6 4-6 4" />
-<path stroke-dasharray="4 4" d="M46 72h286 M46 99h286 M119 99v66 M253 99v66" />
-<path stroke="#08776e" stroke-width="3" d="M52 150Q89 121 119 99Q187 45 253 99Q289 127 318 150" />
-</g>
-<g fill="currentColor" font-family="system-ui,sans-serif" font-size="14">
-<text x="46" y="22">Přenos [dB]</text><text x="323" y="66" text-anchor="end">−6,44</text><text x="323" y="94" text-anchor="end">−9,45</text>
-<text x="119" y="188" text-anchor="middle">dolní mez</text><text x="253" y="188" text-anchor="middle">horní mez</text><text x="331" y="207" text-anchor="end">f [Hz]</text>
-</g>
-</svg>
-<figcaption>Najdi průsečíky křivky s čárou 3,01 dB pod vrcholem. Tam začíná a končí propustné pásmo. Náčrt používá logaritmickou osu frekvence.</figcaption>
-</figure>
+<p class="princip">Horní propust určuje dolní mez. Dolní propust určuje horní mez.</p>
+<p>C₂ v sérii zastaví nízké frekvence, C₁ do země potlačí vysoké. Pro každý článek zvlášť použij f = 1/(2πRC). Větší RC dává nižší mez.</p><figure class="question-figure"><svg viewBox="0 0 390 200" role="img" aria-label="Asymptotický náčrt propusti. Zlomy 1,59 kHz a 15,92 kHz. Mezi nimi je jedna dekáda.">
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M42 25V146H374l-6-4m6 4-6 4"/>
+<path stroke-dasharray="4 4" opacity=".55" d="M42 51H62 M330 51H363 M147 51V146 M252 51V146 M42 128H363"/>
+<path stroke="#08776e" stroke-width="3.5" d="M42 128L147 51H252L357 128"/>
+</g><g font-size="15" font-family="system-ui,sans-serif" fill="currentColor">
+<text x="12" y="17">A [dB]</text><text x="26" y="56">0</text><text x="7" y="133">−20</text>
+<g text-anchor="middle"><text x="199" y="35">propustné pásmo</text>
+<text x="147" y="167">1,59 kHz</text><text x="252" y="167">15,92 kHz</text>
+<text x="86" y="71" transform="rotate(-36 86 71)">+20 dB/dek.</text>
+<text x="318" y="71" transform="rotate(36 318 71)">−20 dB/dek.</text></g>
+<text x="372" y="192" text-anchor="end">f [Hz] · logaritmicky</text></g></svg>
+<figcaption>Sada A bez vzájemného zatížení. Lomená čára ukazuje asymptoty. V místě zlomu má samotný RC článek přenos 1/√2 ≈ 0,707 své propustné hodnoty, tedy pokles asi o 3 dB.</figcaption></figure><p>V sadě B je každé RC desetkrát větší. Meze proto klesnou na <strong>159 Hz a 1,59 kHz</strong>.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
 
 <section id="laborator">
 <div data-reading="detailed"><h3>4. Posuň charakteristiku změnou R a C</h3>
+<p class="princip">Pro úlohy počítej obě meze zvlášť. Simulace navíc ukazuje, jak se liší přenos přímo spojených článků.</p>
+<div class="eq">Samostatné články · C₂–R₂ <output id="rc-hp"></output> · R₁–C₁ <output id="rc-lp"></output></div>
+<details class="chapter-detail"><summary>Prozkoumat skutečný obvod se zatížením</summary>
 <p>Obě předvolby používají stejný obvod. Zkus zvětšit oba odpory nebo obě kapacity stejným násobkem. Křivka se posune k nižším frekvencím. Změna jediné součástky může změnit i šířku pásma a výšku vrcholu.</p>
 <div class="app">
 <div class="presets" hidden><button id="preset6" type="button">Hodnoty sady A</button><button id="preset8" type="button">Hodnoty sady B</button></div>
@@ -1430,6 +1421,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 <figcaption id="live-note">Osa frekvence se přizpůsobí při krajních hodnotách. Obě sady součástek používají stejné měřítko.</figcaption>
 </figure>
 </div>
+</details>
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Co se stane při změně hodnot R a C</h3>
@@ -1456,7 +1448,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 <p>Dělič drží U₋ = Uₒᵤₜ·R₁/(R₁ + R₂). Polož U₋ ≈ U₊ = Uᵢₙ a vyřeš rovnici pro Uₒᵤₜ/Uᵢₙ. Pro zadané odpory vyjde:</p>
 <div class="eq" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">A = 1 + R₂/R₁ = 1 + 120 kΩ / 40 kΩ = <strong>4 V/V</strong> ≈ 12,04 dB</div>
 <p>Při vstupu +5 V by lineární model dal +20 V. Napájení je ±12 V. V náčrtu předpokládej, že výstup může dosáhnout až k napájecím mezím. Ořízni ho tedy na ±12 V. Už od |Uᵢₙ| = 12 V / 4 = 3 V výstup leží na jedné z mezí.</p>
-<figure><svg class="diagram" viewBox="0 0 600 251" role="img" aria-label="Časový průběh výstupu podle grafu v zadání, s omezením na plus a minus 12 voltů."><path d="M53 187.4H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="192.4" text-anchor="end">-12</text><path d="M53 113.0H573" stroke="#c5d3d9" stroke-dasharray="5 4"></path><text x="45" y="118.0" text-anchor="end">0</text><path d="M53 38.599999999999994H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="43.599999999999994" text-anchor="end">12</text><path d="M53 32V198" stroke="#dce7eb"></path><text x="53" y="220" text-anchor="middle">0</text><path d="M183.0 32V198" stroke="#dce7eb"></path><text x="183.0" y="220" text-anchor="middle">0,5</text><path d="M313 32V198" stroke="#dce7eb"></path><text x="313" y="220" text-anchor="middle">1</text><path d="M443.0 32V198" stroke="#dce7eb"></path><text x="443.0" y="220" text-anchor="middle">1,5</text><path d="M573 32V198" stroke="#dce7eb"></path><text x="573" y="220" text-anchor="middle">2</text><text x="53" y="24">U<tspan font-size="72%" baseline-shift="sub">out</tspan> [V]</text><text x="574" y="242" text-anchor="end">t [s]</text><polyline points="53.00,38.60 54.08,38.60 55.17,38.60 56.25,38.60 57.33,38.60 58.42,38.60 59.50,38.60 60.58,38.60 61.67,38.60 62.75,38.60 63.83,38.60 64.92,38.60 66.00,38.60 67.08,38.60 68.17,38.60 69.25,38.60 70.33,38.60 71.42,38.60 72.50,40.11 73.58,45.46 74.67,51.00 75.75,56.71 76.83,62.56 77.92,68.56 79.00,74.68 80.08,80.91 81.17,87.22 82.25,93.60 83.33,100.04 84.42,106.51 85.50,113.00 86.58,119.49 87.67,125.96 88.75,132.40 89.83,138.78 90.92,145.09 92.00,151.32 93.08,157.44 94.17,163.44 95.25,169.29 96.33,175.00 97.42,180.54 98.50,185.89 99.58,187.40 100.67,187.40 101.75,187.40 102.83,187.40 103.92,187.40 105.00,187.40 106.08,187.40 107.17,187.40 108.25,187.40 109.33,187.40 110.42,187.40 111.50,187.40 112.58,187.40 113.67,187.40 114.75,187.40 115.83,187.40 116.92,187.40 118.00,187.40 119.08,187.40 120.17,187.40 121.25,187.40 122.33,187.40 123.42,187.40 124.50,187.40 125.58,187.40 126.67,187.40 127.75,187.40 128.83,187.40 129.92,187.40 131.00,187.40 132.08,187.40 133.17,187.40 134.25,187.40 135.33,187.40 136.42,187.40 137.50,185.89 138.58,180.54 139.67,175.00 140.75,169.29 141.83,163.44 142.92,157.44 144.00,151.32 145.08,145.09 146.17,138.78 147.25,132.40 148.33,125.96 149.42,119.49 150.50,113.00 151.58,106.51 152.67,100.04 153.75,93.60 154.83,87.22 155.92,80.91 157.00,74.68 158.08,68.56 159.17,62.56 160.25,56.71 161.33,51.00 162.42,45.46 163.50,40.11 164.58,38.60 165.67,38.60 166.75,38.60 167.83,38.60 168.92,38.60 170.00,38.60 171.08,38.60 172.17,38.60 173.25,38.60 174.33,38.60 175.42,38.60 176.50,38.60 177.58,38.60 178.67,38.60 179.75,38.60 180.83,38.60 181.92,38.60 183.00,38.60 184.08,38.60 185.17,38.60 186.25,38.60 187.33,38.60 188.42,38.60 189.50,38.60 190.58,38.60 191.67,38.60 192.75,38.60 193.83,38.60 194.92,38.60 196.00,38.60 197.08,38.60 198.17,38.60 199.25,38.60 200.33,38.60 201.42,38.60 202.50,40.11 203.58,45.46 204.67,51.00 205.75,56.71 206.83,62.56 207.92,68.56 209.00,74.68 210.08,80.91 211.17,87.22 212.25,93.60 213.33,100.04 214.42,106.51 215.50,113.00 216.58,119.49 217.67,125.96 218.75,132.40 219.83,138.78 220.92,145.09 222.00,151.32 223.08,157.44 224.17,163.44 225.25,169.29 226.33,175.00 227.42,180.54 228.50,185.89 229.58,187.40 230.67,187.40 231.75,187.40 232.83,187.40 233.92,187.40 235.00,187.40 236.08,187.40 237.17,187.40 238.25,187.40 239.33,187.40 240.42,187.40 241.50,187.40 242.58,187.40 243.67,187.40 244.75,187.40 245.83,187.40 246.92,187.40 248.00,187.40 249.08,187.40 250.17,187.40 251.25,187.40 252.33,187.40 253.42,187.40 254.50,187.40 255.58,187.40 256.67,187.40 257.75,187.40 258.83,187.40 259.92,187.40 261.00,187.40 262.08,187.40 263.17,187.40 264.25,187.40 265.33,187.40 266.42,187.40 267.50,185.89 268.58,180.54 269.67,175.00 270.75,169.29 271.83,163.44 272.92,157.44 274.00,151.32 275.08,145.09 276.17,138.78 277.25,132.40 278.33,125.96 279.42,119.49 280.50,113.00 281.58,106.51 282.67,100.04 283.75,93.60 284.83,87.22 285.92,80.91 287.00,74.68 288.08,68.56 289.17,62.56 290.25,56.71 291.33,51.00 292.42,45.46 293.50,40.11 294.58,38.60 295.67,38.60 296.75,38.60 297.83,38.60 298.92,38.60 300.00,38.60 301.08,38.60 302.17,38.60 303.25,38.60 304.33,38.60 305.42,38.60 306.50,38.60 307.58,38.60 308.67,38.60 309.75,38.60 310.83,38.60 311.92,38.60 313.00,38.60 313.00,38.60 313.00,113.00 326.00,113.00 326.00,38.60 339.00,38.60 339.00,187.40 352.00,187.40 352.00,38.60 365.00,38.60 365.00,187.40 378.00,187.40 378.00,113.00 521.00,113.00 521.00,38.60 534.00,38.60 534.00,113.00 573.00,113.00 573.00,113.00" fill="none" stroke="#08776e" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg><figcaption>Orientační rekonstrukce výstupu ze vstupního grafu v zadání. Obdélníkové úseky i sinusové vrcholy jsou omezené na ±12 V. Časy odečtené z grafu jsou přibližné.</figcaption></figure>
+<figure><svg class="diagram" viewBox="0 0 600 251" role="img" aria-label="Časový průběh výstupu podle grafu v zadání, s omezením na plus a minus 12 voltů."><path d="M53 187.4H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="192.4" text-anchor="end">-12</text><path d="M53 113.0H573" stroke="#c5d3d9" stroke-dasharray="5 4"></path><text x="45" y="118.0" text-anchor="end">0</text><path d="M53 38.599999999999994H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="43.599999999999994" text-anchor="end">12</text><path d="M53 32V198" stroke="#dce7eb"></path><text x="53" y="220" text-anchor="middle">0</text><path d="M183.0 32V198" stroke="#dce7eb"></path><text x="183.0" y="220" text-anchor="middle">0,5</text><path d="M313 32V198" stroke="#dce7eb"></path><text x="313" y="220" text-anchor="middle">1</text><path d="M443.0 32V198" stroke="#dce7eb"></path><text x="443.0" y="220" text-anchor="middle">1,5</text><path d="M573 32V198" stroke="#dce7eb"></path><text x="573" y="220" text-anchor="middle">2</text><text x="53" y="24">U<tspan font-size="72%" baseline-shift="sub">out</tspan> [V]</text><text x="540" y="242" text-anchor="end">t [s]</text><polyline points="53.00,38.60 54.08,38.60 55.17,38.60 56.25,38.60 57.33,38.60 58.42,38.60 59.50,38.60 60.58,38.60 61.67,38.60 62.75,38.60 63.83,38.60 64.92,38.60 66.00,38.60 67.08,38.60 68.17,38.60 69.25,38.60 70.33,38.60 71.42,38.60 72.50,40.11 73.58,45.46 74.67,51.00 75.75,56.71 76.83,62.56 77.92,68.56 79.00,74.68 80.08,80.91 81.17,87.22 82.25,93.60 83.33,100.04 84.42,106.51 85.50,113.00 86.58,119.49 87.67,125.96 88.75,132.40 89.83,138.78 90.92,145.09 92.00,151.32 93.08,157.44 94.17,163.44 95.25,169.29 96.33,175.00 97.42,180.54 98.50,185.89 99.58,187.40 100.67,187.40 101.75,187.40 102.83,187.40 103.92,187.40 105.00,187.40 106.08,187.40 107.17,187.40 108.25,187.40 109.33,187.40 110.42,187.40 111.50,187.40 112.58,187.40 113.67,187.40 114.75,187.40 115.83,187.40 116.92,187.40 118.00,187.40 119.08,187.40 120.17,187.40 121.25,187.40 122.33,187.40 123.42,187.40 124.50,187.40 125.58,187.40 126.67,187.40 127.75,187.40 128.83,187.40 129.92,187.40 131.00,187.40 132.08,187.40 133.17,187.40 134.25,187.40 135.33,187.40 136.42,187.40 137.50,185.89 138.58,180.54 139.67,175.00 140.75,169.29 141.83,163.44 142.92,157.44 144.00,151.32 145.08,145.09 146.17,138.78 147.25,132.40 148.33,125.96 149.42,119.49 150.50,113.00 151.58,106.51 152.67,100.04 153.75,93.60 154.83,87.22 155.92,80.91 157.00,74.68 158.08,68.56 159.17,62.56 160.25,56.71 161.33,51.00 162.42,45.46 163.50,40.11 164.58,38.60 165.67,38.60 166.75,38.60 167.83,38.60 168.92,38.60 170.00,38.60 171.08,38.60 172.17,38.60 173.25,38.60 174.33,38.60 175.42,38.60 176.50,38.60 177.58,38.60 178.67,38.60 179.75,38.60 180.83,38.60 181.92,38.60 183.00,38.60 184.08,38.60 185.17,38.60 186.25,38.60 187.33,38.60 188.42,38.60 189.50,38.60 190.58,38.60 191.67,38.60 192.75,38.60 193.83,38.60 194.92,38.60 196.00,38.60 197.08,38.60 198.17,38.60 199.25,38.60 200.33,38.60 201.42,38.60 202.50,40.11 203.58,45.46 204.67,51.00 205.75,56.71 206.83,62.56 207.92,68.56 209.00,74.68 210.08,80.91 211.17,87.22 212.25,93.60 213.33,100.04 214.42,106.51 215.50,113.00 216.58,119.49 217.67,125.96 218.75,132.40 219.83,138.78 220.92,145.09 222.00,151.32 223.08,157.44 224.17,163.44 225.25,169.29 226.33,175.00 227.42,180.54 228.50,185.89 229.58,187.40 230.67,187.40 231.75,187.40 232.83,187.40 233.92,187.40 235.00,187.40 236.08,187.40 237.17,187.40 238.25,187.40 239.33,187.40 240.42,187.40 241.50,187.40 242.58,187.40 243.67,187.40 244.75,187.40 245.83,187.40 246.92,187.40 248.00,187.40 249.08,187.40 250.17,187.40 251.25,187.40 252.33,187.40 253.42,187.40 254.50,187.40 255.58,187.40 256.67,187.40 257.75,187.40 258.83,187.40 259.92,187.40 261.00,187.40 262.08,187.40 263.17,187.40 264.25,187.40 265.33,187.40 266.42,187.40 267.50,185.89 268.58,180.54 269.67,175.00 270.75,169.29 271.83,163.44 272.92,157.44 274.00,151.32 275.08,145.09 276.17,138.78 277.25,132.40 278.33,125.96 279.42,119.49 280.50,113.00 281.58,106.51 282.67,100.04 283.75,93.60 284.83,87.22 285.92,80.91 287.00,74.68 288.08,68.56 289.17,62.56 290.25,56.71 291.33,51.00 292.42,45.46 293.50,40.11 294.58,38.60 295.67,38.60 296.75,38.60 297.83,38.60 298.92,38.60 300.00,38.60 301.08,38.60 302.17,38.60 303.25,38.60 304.33,38.60 305.42,38.60 306.50,38.60 307.58,38.60 308.67,38.60 309.75,38.60 310.83,38.60 311.92,38.60 313.00,38.60 313.00,38.60 313.00,113.00 326.00,113.00 326.00,38.60 339.00,38.60 339.00,187.40 352.00,187.40 352.00,38.60 365.00,38.60 365.00,187.40 378.00,187.40 378.00,113.00 521.00,113.00 521.00,38.60 534.00,38.60 534.00,113.00 573.00,113.00 573.00,113.00" fill="none" stroke="#08776e" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg><figcaption>Orientační rekonstrukce výstupu ze vstupního grafu v zadání. Obdélníkové úseky i sinusové vrcholy jsou omezené na ±12 V. Časy odečtené z grafu jsou přibližné.</figcaption></figure>
 </div>
 </details>
 <h4 id="exam08q2">Invertující zapojení (inverting amplifier)</h4>
@@ -1479,7 +1471,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 <p>Proud z Uᵢₙ přes R₁ musí pokračovat přes R₂ k výstupu. Platí Uᵢₙ/R₁ ≈ (0 − Uₒᵤₜ)/R₂. Z toho vyjde:</p>
 <div class="eq" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">A = −R₂/R₁ = −90 kΩ / 30 kΩ = <strong>−3 V/V</strong></div>
 <p>Při vstupu +4 V vyjde −12 V. Při vstupu +5 V by lineární model dal −15 V. Výstup se ale zastaví na dolní napájecí mezi. U vstupních −5 V se výstup ořízne na horní mezi. Poměr kΩ/kΩ je bezrozměrný. Výstup získáš vynásobením vstupu hodnotou −3 a omezením výsledku na rozsah ±12 V.</p>
-<figure><svg class="diagram" viewBox="0 0 600 251" role="img" aria-label="Časový průběh výstupu podle grafu v zadání, s omezením na plus a minus 12 voltů."><path d="M53 187.4H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="192.4" text-anchor="end">-12</text><path d="M53 113.0H573" stroke="#c5d3d9" stroke-dasharray="5 4"></path><text x="45" y="118.0" text-anchor="end">0</text><path d="M53 38.599999999999994H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="43.599999999999994" text-anchor="end">12</text><path d="M53 32V198" stroke="#dce7eb"></path><text x="53" y="220" text-anchor="middle">0</text><path d="M183.0 32V198" stroke="#dce7eb"></path><text x="183.0" y="220" text-anchor="middle">0,5</text><path d="M313 32V198" stroke="#dce7eb"></path><text x="313" y="220" text-anchor="middle">1</text><path d="M443.0 32V198" stroke="#dce7eb"></path><text x="443.0" y="220" text-anchor="middle">1,5</text><path d="M573 32V198" stroke="#dce7eb"></path><text x="573" y="220" text-anchor="middle">2</text><text x="53" y="24">U<tspan font-size="72%" baseline-shift="sub">out</tspan> [V]</text><text x="574" y="242" text-anchor="end">t [s]</text><polyline points="53.00,113.00 54.08,116.89 55.17,120.78 56.25,124.64 57.33,128.47 58.42,132.26 59.50,135.99 60.58,139.66 61.67,143.26 62.75,146.78 63.83,150.20 64.92,153.52 66.00,156.73 67.08,159.82 68.17,162.78 69.25,165.61 70.33,168.29 71.42,170.82 72.50,173.19 73.58,175.40 74.67,177.43 75.75,179.29 76.83,180.97 77.92,182.46 79.00,183.76 80.08,184.86 81.17,185.77 82.25,186.48 83.33,186.99 84.42,187.30 85.50,187.40 86.58,187.30 87.67,186.99 88.75,186.48 89.83,185.77 90.92,184.86 92.00,183.76 93.08,182.46 94.17,180.97 95.25,179.29 96.33,177.43 97.42,175.40 98.50,173.19 99.58,170.82 100.67,168.29 101.75,165.61 102.83,162.78 103.92,159.82 105.00,156.73 106.08,153.52 107.17,150.20 108.25,146.78 109.33,143.26 110.42,139.66 111.50,135.99 112.58,132.26 113.67,128.47 114.75,124.64 115.83,120.78 116.92,116.89 118.00,113.00 119.08,109.11 120.17,105.22 121.25,101.36 122.33,97.53 123.42,93.74 124.50,90.01 125.58,86.34 126.67,82.74 127.75,79.22 128.83,75.80 129.92,72.48 131.00,69.27 132.08,66.18 133.17,63.22 134.25,60.39 135.33,57.71 136.42,55.18 137.50,52.81 138.58,50.60 139.67,48.57 140.75,46.71 141.83,45.03 142.92,43.54 144.00,42.24 145.08,41.14 146.17,40.23 147.25,39.52 148.33,39.01 149.42,38.70 150.50,38.60 151.58,38.70 152.67,39.01 153.75,39.52 154.83,40.23 155.92,41.14 157.00,42.24 158.08,43.54 159.17,45.03 160.25,46.71 161.33,48.57 162.42,50.60 163.50,52.81 164.58,55.18 165.67,57.71 166.75,60.39 167.83,63.22 168.92,66.18 170.00,69.27 171.08,72.48 172.17,75.80 173.25,79.22 174.33,82.74 175.42,86.34 176.50,90.01 177.58,93.74 178.67,97.53 179.75,101.36 180.83,105.22 181.92,109.11 183.00,113.00 184.08,116.89 185.17,120.78 186.25,124.64 187.33,128.47 188.42,132.26 189.50,135.99 190.58,139.66 191.67,143.26 192.75,146.78 193.83,150.20 194.92,153.52 196.00,156.73 197.08,159.82 198.17,162.78 199.25,165.61 200.33,168.29 201.42,170.82 202.50,173.19 203.58,175.40 204.67,177.43 205.75,179.29 206.83,180.97 207.92,182.46 209.00,183.76 210.08,184.86 211.17,185.77 212.25,186.48 213.33,186.99 214.42,187.30 215.50,187.40 216.58,187.30 217.67,186.99 218.75,186.48 219.83,185.77 220.92,184.86 222.00,183.76 223.08,182.46 224.17,180.97 225.25,179.29 226.33,177.43 227.42,175.40 228.50,173.19 229.58,170.82 230.67,168.29 231.75,165.61 232.83,162.78 233.92,159.82 235.00,156.73 236.08,153.52 237.17,150.20 238.25,146.78 239.33,143.26 240.42,139.66 241.50,135.99 242.58,132.26 243.67,128.47 244.75,124.64 245.83,120.78 246.92,116.89 248.00,113.00 249.08,109.11 250.17,105.22 251.25,101.36 252.33,97.53 253.42,93.74 254.50,90.01 255.58,86.34 256.67,82.74 257.75,79.22 258.83,75.80 259.92,72.48 261.00,69.27 262.08,66.18 263.17,63.22 264.25,60.39 265.33,57.71 266.42,55.18 267.50,52.81 268.58,50.60 269.67,48.57 270.75,46.71 271.83,45.03 272.92,43.54 274.00,42.24 275.08,41.14 276.17,40.23 277.25,39.52 278.33,39.01 279.42,38.70 280.50,38.60 281.58,38.70 282.67,39.01 283.75,39.52 284.83,40.23 285.92,41.14 287.00,42.24 288.08,43.54 289.17,45.03 290.25,46.71 291.33,48.57 292.42,50.60 293.50,52.81 294.58,55.18 295.67,57.71 296.75,60.39 297.83,63.22 298.92,66.18 300.00,69.27 301.08,72.48 302.17,75.80 303.25,79.22 304.33,82.74 305.42,86.34 306.50,90.01 307.58,93.74 308.67,97.53 309.75,101.36 310.83,105.22 311.92,109.11 313.00,113.00 313.00,113.00 313.00,113.00 365.00,113.00 365.00,187.40 378.00,187.40 378.00,38.60 391.00,38.60 391.00,113.00 469.00,113.00 469.00,187.40 482.00,187.40 482.00,38.60 495.00,38.60 495.00,113.00 573.00,113.00 573.00,113.00" fill="none" stroke="#08776e" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg><figcaption>Orientační rekonstrukce výstupu ze vstupního grafu v zadání. Sinus dosahuje napájecích mezí, obdélníkové impulzy se oříznou. Časy odečtené z grafu jsou přibližné.</figcaption></figure>
+<figure><svg class="diagram" viewBox="0 0 600 251" role="img" aria-label="Časový průběh výstupu podle grafu v zadání, s omezením na plus a minus 12 voltů."><path d="M53 187.4H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="192.4" text-anchor="end">-12</text><path d="M53 113.0H573" stroke="#c5d3d9" stroke-dasharray="5 4"></path><text x="45" y="118.0" text-anchor="end">0</text><path d="M53 38.599999999999994H573" stroke="#989ba6" stroke-dasharray="5 4"></path><text x="45" y="43.599999999999994" text-anchor="end">12</text><path d="M53 32V198" stroke="#dce7eb"></path><text x="53" y="220" text-anchor="middle">0</text><path d="M183.0 32V198" stroke="#dce7eb"></path><text x="183.0" y="220" text-anchor="middle">0,5</text><path d="M313 32V198" stroke="#dce7eb"></path><text x="313" y="220" text-anchor="middle">1</text><path d="M443.0 32V198" stroke="#dce7eb"></path><text x="443.0" y="220" text-anchor="middle">1,5</text><path d="M573 32V198" stroke="#dce7eb"></path><text x="573" y="220" text-anchor="middle">2</text><text x="53" y="24">U<tspan font-size="72%" baseline-shift="sub">out</tspan> [V]</text><text x="540" y="242" text-anchor="end">t [s]</text><polyline points="53.00,113.00 54.08,116.89 55.17,120.78 56.25,124.64 57.33,128.47 58.42,132.26 59.50,135.99 60.58,139.66 61.67,143.26 62.75,146.78 63.83,150.20 64.92,153.52 66.00,156.73 67.08,159.82 68.17,162.78 69.25,165.61 70.33,168.29 71.42,170.82 72.50,173.19 73.58,175.40 74.67,177.43 75.75,179.29 76.83,180.97 77.92,182.46 79.00,183.76 80.08,184.86 81.17,185.77 82.25,186.48 83.33,186.99 84.42,187.30 85.50,187.40 86.58,187.30 87.67,186.99 88.75,186.48 89.83,185.77 90.92,184.86 92.00,183.76 93.08,182.46 94.17,180.97 95.25,179.29 96.33,177.43 97.42,175.40 98.50,173.19 99.58,170.82 100.67,168.29 101.75,165.61 102.83,162.78 103.92,159.82 105.00,156.73 106.08,153.52 107.17,150.20 108.25,146.78 109.33,143.26 110.42,139.66 111.50,135.99 112.58,132.26 113.67,128.47 114.75,124.64 115.83,120.78 116.92,116.89 118.00,113.00 119.08,109.11 120.17,105.22 121.25,101.36 122.33,97.53 123.42,93.74 124.50,90.01 125.58,86.34 126.67,82.74 127.75,79.22 128.83,75.80 129.92,72.48 131.00,69.27 132.08,66.18 133.17,63.22 134.25,60.39 135.33,57.71 136.42,55.18 137.50,52.81 138.58,50.60 139.67,48.57 140.75,46.71 141.83,45.03 142.92,43.54 144.00,42.24 145.08,41.14 146.17,40.23 147.25,39.52 148.33,39.01 149.42,38.70 150.50,38.60 151.58,38.70 152.67,39.01 153.75,39.52 154.83,40.23 155.92,41.14 157.00,42.24 158.08,43.54 159.17,45.03 160.25,46.71 161.33,48.57 162.42,50.60 163.50,52.81 164.58,55.18 165.67,57.71 166.75,60.39 167.83,63.22 168.92,66.18 170.00,69.27 171.08,72.48 172.17,75.80 173.25,79.22 174.33,82.74 175.42,86.34 176.50,90.01 177.58,93.74 178.67,97.53 179.75,101.36 180.83,105.22 181.92,109.11 183.00,113.00 184.08,116.89 185.17,120.78 186.25,124.64 187.33,128.47 188.42,132.26 189.50,135.99 190.58,139.66 191.67,143.26 192.75,146.78 193.83,150.20 194.92,153.52 196.00,156.73 197.08,159.82 198.17,162.78 199.25,165.61 200.33,168.29 201.42,170.82 202.50,173.19 203.58,175.40 204.67,177.43 205.75,179.29 206.83,180.97 207.92,182.46 209.00,183.76 210.08,184.86 211.17,185.77 212.25,186.48 213.33,186.99 214.42,187.30 215.50,187.40 216.58,187.30 217.67,186.99 218.75,186.48 219.83,185.77 220.92,184.86 222.00,183.76 223.08,182.46 224.17,180.97 225.25,179.29 226.33,177.43 227.42,175.40 228.50,173.19 229.58,170.82 230.67,168.29 231.75,165.61 232.83,162.78 233.92,159.82 235.00,156.73 236.08,153.52 237.17,150.20 238.25,146.78 239.33,143.26 240.42,139.66 241.50,135.99 242.58,132.26 243.67,128.47 244.75,124.64 245.83,120.78 246.92,116.89 248.00,113.00 249.08,109.11 250.17,105.22 251.25,101.36 252.33,97.53 253.42,93.74 254.50,90.01 255.58,86.34 256.67,82.74 257.75,79.22 258.83,75.80 259.92,72.48 261.00,69.27 262.08,66.18 263.17,63.22 264.25,60.39 265.33,57.71 266.42,55.18 267.50,52.81 268.58,50.60 269.67,48.57 270.75,46.71 271.83,45.03 272.92,43.54 274.00,42.24 275.08,41.14 276.17,40.23 277.25,39.52 278.33,39.01 279.42,38.70 280.50,38.60 281.58,38.70 282.67,39.01 283.75,39.52 284.83,40.23 285.92,41.14 287.00,42.24 288.08,43.54 289.17,45.03 290.25,46.71 291.33,48.57 292.42,50.60 293.50,52.81 294.58,55.18 295.67,57.71 296.75,60.39 297.83,63.22 298.92,66.18 300.00,69.27 301.08,72.48 302.17,75.80 303.25,79.22 304.33,82.74 305.42,86.34 306.50,90.01 307.58,93.74 308.67,97.53 309.75,101.36 310.83,105.22 311.92,109.11 313.00,113.00 313.00,113.00 313.00,113.00 365.00,113.00 365.00,187.40 378.00,187.40 378.00,38.60 391.00,38.60 391.00,113.00 469.00,113.00 469.00,187.40 482.00,187.40 482.00,38.60 495.00,38.60 495.00,113.00 573.00,113.00 573.00,113.00" fill="none" stroke="#08776e" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg><figcaption>Orientační rekonstrukce výstupu ze vstupního grafu v zadání. Sinus dosahuje napájecích mezí, obdélníkové impulzy se oříznou. Časy odečtené z grafu jsou přibližné.</figcaption></figure>
 </div>
 </details>
 <h4>Tři projevy skutečného OZ v náčrtu</h4>
@@ -1539,7 +1531,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 <section id="priority">
 <div data-reading="detailed"><h3>Co si procvičit</h3>
 <ol class="numbered">
-<li><strong>Pasivní RC filtr.</strong> Rozpoznat pásmovou propust ze schématu, spočítat zatíženou kaskádu a zakreslit obě meze relativně k vrcholu. Vysvětlit řád 2 a asymptotické sklony +20 a −20 dB/dekádu.</li>
+<li><strong>Pasivní RC filtr.</strong> Rozpoznat pásmovou propust ze schématu, určit obě meze samostatně pomocí 1/(2πRC) a načrtnout asymptoty. Vysvětlit řád 2 a asymptotické sklony +20 a −20 dB/dekádu.</li>
 <li><strong>Operační zesilovač.</strong> Určit polaritu a zesílení, načrtnout výstup a odlišit tři projevy reálného OZ. Umět říct, který mění klidovou úroveň, který hranu a který rozkmit.</li>
 <li><strong>Tranzistory a komparátor.</strong> Znát pracovní bod, stabilizaci emitorovým odporem, rozdíl mezi zesilovačem a sledovačem a rozhodnutí komparátoru podle polarity vstupů.</li>
 </ol>
@@ -1601,7 +1593,7 @@ function drawChart(container, data) {
   const left = 43;
   const top = 27;
   const right = width-14;
-  const bottom = height-57;
+  const bottom = height-74;
   const lowDecade = Math.min(0, Math.floor(Math.log10(data.low))-1);
   const highDecade = Math.max(6, Math.ceil(Math.log10(data.high))+1);
   const minDb = Math.min(-60, Math.floor((data.cutoff-34)/10)*10);
@@ -1635,7 +1627,7 @@ function drawChart(container, data) {
   for (let decade = lowDecade; decade <= highDecade; decade++) {
     const pos = x(10**decade);
     svg += line(pos,top,pos,bottom,'chart-grid');
-    if ((decade-lowDecade)%freqStep === 0) svg += text(pos,bottom+17,'10'+superscript(decade),'middle');
+    if ((decade-lowDecade)%freqStep === 0) svg += text(pos,bottom+24,'10'+superscript(decade),'middle');
   }
   svg += line(left,top,left,bottom,'axis') + line(left,bottom,right,bottom,'axis');
   svg += line(left,threshold,right,threshold,'mark');
@@ -1646,8 +1638,8 @@ function drawChart(container, data) {
   }
   svg += text(left,16,'A [dB]');
   svg += text(right,16,format(data.cutoff)+' dB na mezi','end');
-  svg += text(left,bottom+36,'+20 dB/dek.');
-  svg += text(right,bottom+36,'−20 dB/dek.','end');
+  svg += text(left,bottom+45,'+20 dB/dek.');
+  svg += text(right,bottom+45,'−20 dB/dek.','end');
   svg += text((left+right)/2,height-8,'f [Hz] · logaritmická stupnice','middle');
   container.innerHTML = svg+'</svg>';
 }
@@ -1666,6 +1658,8 @@ function update() {
     document.getElementById(control.id+'-val').textContent = label;
     control.setAttribute('aria-valuetext', label);
   });
+  document.getElementById('rc-hp').textContent = frequency(1/(2*Math.PI*components[1]*components[3]));
+  document.getElementById('rc-lp').textContent = frequency(1/(2*Math.PI*components[0]*components[2]));
   liveData = response(components);
   for (const key of ['low','center','high']) {
     document.getElementById(key).textContent = frequency(liveData[key]);
@@ -1779,10 +1773,10 @@ resize.observe(liveGraph);
 <p>Když proudový limit (current limit) dosáhne prahu, úbytek <i>U</i><sub>RI</sub> otevře tranzistor <i>T</i><sub>3</sub>. Ten odvede část proudu z báze <i>T</i><sub>1</sub>, a omezí tím proud do zátěže. Nástup omezení je přibližně při <i>I</i><sub>RI</sub> ≈ <i>U</i><sub>BE3</sub>/<i>R</i><sub>I</sub>. Přes <i>R</i><sub>I</sub> teče výstupní proud i menší proud děličem, takže <i>I</i><sub>OUT</sub> je za normálního napětí přibližně <i>U</i><sub>BE3</sub>/<i>R</i><sub>I</sub> − <i>I</i><sub>d</sub>. <i>U</i><sub>BE3</sub> závisí na proudu a teplotě. Snímek 20 ilustruje měkký nástup při přibližně 0,5 V.</p>
 <figure>
 <svg viewBox="0 0 430 206" role="img" aria-label="Výstupní charakteristika zdroje s osami proud v ampérech a napětí ve voltech. Výstup drží konstantní napětí až k limitu. S pevným limitem klesá napětí při téměř konstantním proudu, se zpětným omezením proud při klesajícím napětí klesá.">
-<g fill="none" stroke="#71839a" stroke-width="1.5"><path d="M55 20V162H393 M51 26L55 20L59 26 M387 158L393 162L387 166"></path><path stroke-dasharray="4 4" d="M55 53H314 M314 53V162"></path></g>
+<g fill="none" stroke="#71839a" stroke-width="1.5"><path d="M55 20V162H393 M51 26L55 20L59 26 M387 158L393 162L387 166 M178 162v5 M320 162v5"></path><path stroke-dasharray="4 4" d="M55 53H303"></path></g>
 <path d="M55 53H303Q316 53 318 67L320 162" fill="none" stroke="#176ba6" stroke-width="3.5"></path>
 <path d="M303 53Q312 53 303 69L178 162" fill="none" stroke="#a5541a" stroke-width="3.5" stroke-dasharray="6 4"></path>
-<g fill="currentColor" font-family="system-ui,sans-serif" font-size="15"><text x="64" y="25">U₀ [V]</text><text x="346" y="188">I₀ [A]</text><text x="28" y="57">U₀</text><text x="39" y="177">0</text><text x="289" y="181">I<tspan baseline-shift="sub" font-size="11">LIMIT</tspan></text><text x="115" y="190">proud při zkratu</text></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="15"><text x="64" y="25">U₀ [V]</text><text x="346" y="188">I₀ [A]</text><text x="28" y="57">U₀</text><text x="39" y="177">0</text><text x="320" y="183" text-anchor="middle">I<tspan baseline-shift="sub" font-size="11">LIMIT</tspan></text><text x="178" y="183" text-anchor="middle">proud při zkratu</text></g>
 </svg>
 <figcaption>Modře pevné omezení proudu, přerušovaně zpětné snížení proudu při přetížení (foldback). Při zkratu jsou výstupní svorky na stejném potenciálu, tedy <i>U</i><sub>0</sub> = 0 V. Princip podle snímků 20–21.</figcaption>
 </figure>
@@ -1828,7 +1822,7 @@ resize.observe(liveGraph);
 <div data-reading="detailed"><h3>1. Millerův integrátor</h3>
 <p>Integrační zesilovač (integrator) převádí plochu pod vstupním průběhem na změnu napětí. U invertujícího Millerova zapojení vede vstup přes rezistor <i>R</i> do invertujícího uzlu. Výstup je k témuž uzlu připojen přes kondenzátor <i>C</i>. Dokud pracuje operační zesilovač (operational amplifier, OZ) v lineárním režimu, záporná zpětná vazba udržuje oba vstupy skoro na stejném potenciálu. Na neinvertujícím vstupu je potenciál země a v invertujícím uzlu vzniká virtuální zem (virtual ground).</p>
 <figure>
-<svg viewBox="0 0 430 185" role="img" aria-label="Millerův integrátor s rezistorem na vstupu minus, zpětnovazebním kondenzátorem a uzemněným vstupem plus">
+<svg viewBox="0 0 430 197" role="img" aria-label="Millerův integrátor s rezistorem na vstupu minus, zpětnovazebním kondenzátorem a uzemněným vstupem plus">
 <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="27" cy="111" r="4"></circle><path d="M31 111H65 M65 103H117V119H65Z M117 111H194 M166 111V41H252 M252 28V54 M262 28V54 M262 41H324V132 M194 96V168L282 132Z M282 132H374 M194 152H172V175 M162 175H182 M166 180H178 M170 184H174"></path><circle cx="378" cy="132" r="4"></circle>
 </g>
@@ -1851,17 +1845,18 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Integrátor sčítá plochu pod průběhem</h3>
-<p>U Millerova integrátoru drží OZ invertující uzel blízko nule. Konstantní vstup proto protlačí vstupním rezistorem stálý proud do kondenzátoru ve zpětné vazbě. Kondenzátor se nabíjí rovnoměrně a výstup opisuje rampu. Kladný vstup znamená klesající výstup, záporný vstup rostoucí. Výpočet přičítá změnu k počátečnímu výstupnímu napětí.</p>
+<p class="princip">Kondenzátor ve zpětné vazbě sčítá náboj. Stálý vstup proto vytvoří rampu.</p>
+<p>OZ drží invertující vstup blízko nule, takže rezistorem teče proud daný vstupním napětím. Kladný vstup nabíjí kondenzátor tak, že výstup klesá. Záporný vstup výstup zvedá. Větší RC znamená pomalejší rampu.</p>
 <figure>
 <svg viewBox="0 0 360 215" role="img" aria-label="Vstupní obdélníkový pulz 0,5 voltu končí ve 40 milisekundách. Výstup integrátoru za tuto dobu klesne z nuly na minus dva volty a zůstane na této hodnotě.">
 <title>Kladný napěťový pulz a výstupní rampa</title>
 <g fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="M79 26v63h258l-6-4m6 4-6 4 M79 117v67h258l-6-4m6 4-6 4" />
-<path stroke-dasharray="4 4" d="M252 40v144 M79 116h252 M79 164h173" />
+<path d="M79 26v46h258l-6-4m6 4-6 4 M79 102v82h258l-6-4m6 4-6 4" />
+<path stroke-dasharray="4 4" d="M100 72v112 M252 40v144 M79 116h252 M79 164h173" />
 <path stroke="#08776e" stroke-width="3" d="M79 72h21V40h152v32h64 M79 116h21l152 48h64" />
 </g>
 <g fill="currentColor" font-family="system-ui,sans-serif" font-size="14">
-<text x="15" y="30">Vstup</text><text x="70" y="45" text-anchor="end">+0,5 V</text><text x="70" y="77" text-anchor="end">0</text>
+<text x="15" y="21">Vstup</text><text x="70" y="45" text-anchor="end">+0,5 V</text><text x="70" y="77" text-anchor="end">0</text>
 <text x="15" y="108">Výstup</text><text x="70" y="121" text-anchor="end">0</text><text x="70" y="169" text-anchor="end">−2 V</text>
 <text x="100" y="205" text-anchor="middle">0</text><text x="252" y="205" text-anchor="middle">40 ms</text><text x="338" y="205" text-anchor="end">čas</text>
 </g>
@@ -1885,7 +1880,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Derivátor měří sklon</h3>
-<p>Přesuneme-li kondenzátor na vstup a rezistor do zpětné vazby, proud kondenzátorem roste s rychlostí změny vstupního napětí. Stálý vstup dává po ustálení nulu. Lineární náběh z −1 na +1&nbsp;V za 10&nbsp;ms dává při RC = 1&nbsp;ms výstup −0,20&nbsp;V. Ostré hrany a rychlý šum vyvolají velkou odezvu, proto praktické zapojení omezuje zesílení na vysokých frekvencích.</p>
+<p class="princip">Kondenzátor na vstupu převádí rychlost změny napětí na proud. Zpětnovazební odpor z něj udělá výstupní napětí.</p>
+<p>Při stálém vstupu proud po ustálení zanikne a výstup je nulový. Náběh z −1 na +1&nbsp;V za 10&nbsp;ms dává při RC = 1&nbsp;ms výstup −0,20&nbsp;V. Ostré hrany a rychlý šum mají velký sklon, proto se v praktickém zapojení zesílení na vysokých frekvencích omezuje.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -1899,14 +1895,15 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Jak propustit malé napětí přes diodu</h3>
-<p>Běžná dioda malé napětí téměř nepropustí. Přesný jednocestný usměrňovač snímá výstup až za diodou. Když dioda vede, OZ zvedne napětí na svém výstupním pinu o její propustný úbytek a na zátěži zůstane přibližně požadovaná hodnota. Při opačné polaritě dioda uzavře cestu a odpor stáhne výstup k nule. Dvoucestné zapojení zápornou část převrátí a vytvoří přibližně absolutní hodnotu.</p>
+<p class="princip">Zpětná vazba snímá napětí za diodou, takže její úbytek pokryje OZ.</p>
+<p>Když dioda vede, pin OZ je přibližně o jeden diodový úbytek výš než výstup na zátěži. Při opačné polaritě se dioda zavře a odpor stáhne výstup k nule. Dvoucestné zapojení zápornou polovinu převrátí a dává přibližně |u<sub>i</sub>|.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
 
 <section id="exam06q4" class="exam">
 <div data-reading="detailed"><h3>4. Vrcholový detektor se superdiodou</h3>
-<p id="exam08q4">Tato úloha používá stejné zapojení a průběh vstupu v obou sadách.</p>
+<p id="exam08q4">Uvažujeme rostoucí vstup a kondenzátor vybitý na 0&nbsp;V.</p>
 <p>Vrcholový detektor (peak detector) uchovává nejvyšší napětí od posledního vynulování. V tomto zapojení přichází <i>U</i><sub>IN</sub> na vstup „+“, anoda diody <i>D</i> je na výstupním pinu OZ a katoda na společném uzlu <i>U</i><sub>OUT</sub>. Na stejném uzlu je horní elektroda kondenzátoru <i>C</i> i vstup „−“. Rezistor <i>R</i> se spínačem <i>SW</i> tvoří vybíjecí větev.</p>
 <figure>
 <svg viewBox="0 0 440 250" role="img" aria-label="Vrcholový detektor. Dioda směřuje od výstupního pinu OZ k uzlu výstupu. Z uzlu vede zpětná vazba na minus, kondenzátor na zem a rezistor přes otevřený spínač na zem.">
@@ -1946,7 +1943,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Vrcholový detektor si pamatuje maximum</h3>
-<p>Když vstup překročí napětí uložené na kondenzátoru, superdioda vede a OZ kondenzátor dobije. Když vstup klesne, dioda se zavře a kondenzátor přibližně drží dosažený vrchol. Se zavřeným vybíjecím spínačem může napětí přes odpor klesnout a začít nové měření. Svod způsobuje pomalý pokles i při otevřeném spínači. Konečná rychlost OZ zase omezuje, jak dobře obvod zachytí krátkou kladnou napěťovou špičku. Při volbě kapacity se tak vyvažuje rychlé nabíjení a pomalý pokles během držení.</p>
+<p class="princip">Dioda pustí proud do kondenzátoru při novém maximu a při poklesu vstupu uzavře cestu zpět.</p>
+<p>Po resetu na 0&nbsp;V drží výstup nulu až do první kladné hodnoty. Po zachycení +2&nbsp;V ji drží i při poklesu vstupu na +1&nbsp;V. Větší kapacita snižuje pokles způsobený stejným svodovým proudem, ale při omezeném nabíjecím proudu ztíží zachycení krátké špičky.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2002,11 +2000,12 @@ resize.observe(liveGraph);
 </figure>
 <p>Přenosová funkce (transfer function) je <i>H</i>(<i>s</i>) = <i>U</i><sub>o</sub>(<i>s</i>)/<i>U</i><sub>i</sub>(<i>s</i>). V harmonickém ustáleném stavu se dosazuje <i>s</i> = jω, kde j² = −1, ω = 2π<i>f</i> v rad/s a <i>f</i> je v hertzech. Modul |<i>H</i>| vyjadřuje poměr amplitud ve V/V a úhel ∠<i>H</i> fázový posun. Napěťový přenos v dB je 20 log<sub>10</sub>|<i>H</i>|.</p>
 <p>Mezní frekvenci (cutoff frequency) můžeme určit podle poklesu amplitudy. Pokud klesne na 1/√2 referenční amplitudy v propustném pásmu nebo maxima, odpovídá to −3,0103 dB <em>vzhledem k této referenci</em>. Pokud je třeba dodržet zadané zvlnění nebo útlum v pásmu, použijeme meze stanovené specifikací návrhu.</p>
-<p>Viz také <a href="#rc">kapitole 02</a>.</p>
+<p>Viz také <a href="#rc">kapitola 02</a>.</p>
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Vyber část spektra, kterou chceš zachovat</h3>
-<p>Dolní propust zachovává pomalé změny, horní propust potlačuje stejnosměrnou složku a pomalý drift. Pásmová propust vybírá interval frekvencí a pásmová zádrž stejný interval tlumí. Reálný filtr potřebuje místo mezi propustným pásmem a pásmem útlumu. Modul přenosu říká, jak se změní amplituda sinusovky, fáze říká, o kolik se sinusovka posune. Mez −3,01&nbsp;dB vyjadřuje pokles vůči zvolené referenci, typicky vůči přenosu v pásmu nebo jeho maximu.</p>
+<p class="princip">Dolní propust zachovává pomalé změny, horní odstraní drift. Pásmová propust propustí vybraný interval, pásmová zádrž ho potlačí.</p>
+<p>Modul přenosu říká, jak se změní amplituda sinusovky, a fáze, o kolik se posune. Pokles o 3&nbsp;dB znamená asi 71&nbsp;% referenční amplitudy. U pásmové propusti se často měří vůči vrcholu.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2027,7 +2026,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Co dělá kondenzátor a jak rychle přenos klesá</h3>
-<p>V dolní RC propusti je kondenzátor z výstupu na zem. Při nízké frekvenci odebírá malý proud, při vysoké výstup stále silněji přitahuje k zemi. Pro R = 10&nbsp;kΩ a C = 100&nbsp;nF vychází mez přibližně 159&nbsp;Hz, předpokládáme-li ideální zdroj a vysokoimpedanční zátěž. Daleko nad mezí sníží zvýšení frekvence na desetinásobek přenos jednopólové dolní propusti přibližně o 20&nbsp;dB. Dva póly typické dolní propusti dávají −40&nbsp;dB/dekádu. U pásmové propusti se každý okraj posuzuje zvlášť.</p>
+<p class="princip">Kondenzátor má při vyšší frekvenci menší impedanci. Paralelně k výstupu proto tlumí rychlé změny, v sérii se vstupem propouští právě je.</p>
+<p>U nezatížené RC propusti s ideálním zdrojem je mez f<sub>c</sub> = 1/(2πRC). Menší R nebo C posune mez výš. Pro 10&nbsp;kΩ a 100&nbsp;nF vychází asi 159&nbsp;Hz. Daleko nad mezí ztrácí jednopólová dolní propust asi 20&nbsp;dB na každé desetinásobné zvýšení frekvence. U pásmové propusti se strmost posuzuje zvlášť na obou okrajích.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2059,7 +2059,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Aktivní prvek odděluje zátěž od filtru</h3>
-<p>Když dva pasivní RC články propojíme přímo, vstup druhého zatíží první. Sledovač mezi nimi umožní navrhnout oba stupně samostatněji. Aktivní obvody jako Sallen–Key a MFB také dovolují nastavit polohu pólů a tvar přechodu i při stejném řádu. V praxi musí OZ zvládnout požadovaný rozkmit a frekvenci. Změna tolerance prvků je zvlášť znát u ostře laděných filtrů.</p>
+<p class="princip">Sledovač mezi RC články má velký vstupní odpor, takže druhý článek nezmění přenos prvního.</p>
+<p>V zapojení Sallen–Key druhý kondenzátor propojuje výstup sledovače s prvním RC uzlem. Pomáhá určit tvar přechodu. Dvě dolní propusti druhého řádu mohou daleko za mezí klesat stejně strmě, ale u meze se lišit podle činitele jakosti Q.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2068,11 +2069,11 @@ resize.observe(liveGraph);
 <div data-reading="detailed"><h3>4. Pásmová propust a zádrž</h3>
 <p>PP lze získat kaskádou HP a DP s oddělením stupňů nebo jedním aktivním stupněm MFB. Pro standardní PP druhého řádu s mezemi <i>f</i><sub>1</sub> a <i>f</i><sub>2</sub> naměřenými 3,01 dB pod vrcholem platí <i>B</i> = <i>f</i><sub>2</sub> − <i>f</i><sub>1</sub> v Hz, <i>f</i><sub>m</sub> = √(<i>f</i><sub>1</sub><i>f</i><sub>2</sub>) a <i>Q</i> = <i>f</i><sub>m</sub>/<i>B</i>. Vrchol je tedy mezi mezemi uprostřed na logaritmické ose. Podmínka součinu normalizovaných mezí na snímku 22 vychází z této volby střední frekvence. U MFB zapojení ze snímku 23 dává volba <i>R</i><sub>2</sub> a společné <i>C</i> šířku <i>B</i> = 1/(π<i>R</i><sub>2</sub><i>C</i>).</p>
 <p>Typická PZ druhého řádu má <i>H</i>(<i>s</i>) = <i>A</i><sub>0</sub>[1 + (<i>s</i>/ω<sub>0</sub>)²] / [1 + <i>s</i>/(<i>Q</i>ω<sub>0</sub>) + (<i>s</i>/ω<sub>0</sub>)²]. Při <i>s</i> = jω<sub>0</sub> je čitatel nulový a přenos má v tomto bodě nulu. Daleko od zářezu se přenos na obou stranách blíží hodnotě <i>A</i><sub>0</sub>. Pasivní dvojitý T článek (twin-T notch) skládá dvě T větve. Rezistorová větev má dva sériové <i>R</i> a příčnou kapacitu 2<i>C</i>, kapacitní větev má dva sériové <i>C</i> a příčný odpor <i>R</i>/2. Jejich příspěvky se zruší při <i>f</i><sub>m</sub> = 1/(2π<i>RC</i>). Pro 50 Hz lze vyjít z <i>C</i> = 100 nF a <i>R</i> ≈ 31,8 kΩ. Hloubku zářezu určuje také přesnost poměrů součástek. Další možností je Wienův–Robinsonův můstek (Wien–Robinson bridge), který vytváří zářez odečtením dvou napětí můstku.</p>
-<p>Příkladem je vícestupňová zádrž 50 Hz s topologií MFB.</p>
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Vybrat široké pásmo, nebo vyříznout jediný tón</h3>
-<p>Pásmová propust s mezemi 100 a 400&nbsp;Hz má šířku 300&nbsp;Hz. U standardní propusti druhého řádu leží střed v jejich geometrickém průměru, zde 200&nbsp;Hz, tedy uprostřed na logaritmické ose. Zářez pro síťové rušení 50&nbsp;Hz pracuje opačně. V dvojitém T článku se příspěvky dvou větví na laděné frekvenci vyruší. Hloubku zářezu proto ovlivní přesnost poměrů součástek.</p>
+<p class="princip">Pásmovou propust složíš z horní a dolní propusti, pokud mezi jejich mezemi zůstane použitelné pásmo. Zářez potlačí okolí zvolené frekvence.</p>
+<p>Pro standardní pásmovou propust druhého řádu s mezemi 100 a 400&nbsp;Hz je šířka 300&nbsp;Hz a střed 200&nbsp;Hz. Na logaritmické ose je střed od každé meze vzdálen stejným poměrem 2. U zářezu 50&nbsp;Hz se příspěvky dvou větví na laděné frekvenci vyruší. Hloubku zářezu ovlivní přesnost součástek.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2105,9 +2106,10 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Co se při vzorkování překlopí do užitečného pásma</h3>
-<p>Při vzorkování 1&nbsp;kS/s může složka 960&nbsp;Hz vytvořit stejný sled vzorků jako složka 40&nbsp;Hz s odpovídající fází. Po převodu je už digitální filtr od sebe nerozliší. Proto má antialiasingová dolní propust tlumit nežádoucí složky už na analogovém vstupu.</p>
+<p class="princip">Jakmile dvě různé frekvence vytvoří stejný sled vzorků, filtr za ADC je už nerozliší.</p>
+<p>Při 1&nbsp;kS/s může složka 960&nbsp;Hz vytvořit stejný sled jako 40&nbsp;Hz s vhodnou fází. Proto musí analogový filtr potlačit nežádoucí složky před vzorkováním.</p>
 <figure>
-<svg viewBox="0 0 360 160" role="img" aria-label="Při vzorkování 1 kilovzorek za sekundu se kladná frekvence 960 hertzů zrcadlí přes Nyquistovu mez 500 hertzů na 40 hertzů.">
+<svg viewBox="0 0 360 171" role="img" aria-label="Při vzorkování 1 kilovzorek za sekundu se kladná frekvence 960 hertzů zrcadlí přes Nyquistovu mez 500 hertzů na 40 hertzů.">
 <title>Zobrazení aliasu při vzorkování</title>
 <g fill="none" stroke="currentColor" stroke-width="1.5">
 <path fill="#d5eeeb" d="M18 109h153v11H18z" /><path d="M18 120h324l-6-4m6 4-6 4" />
@@ -2116,7 +2118,7 @@ resize.observe(liveGraph);
 </g>
 <g fill="currentColor" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
 <text x="171" y="25">vzorkování 1 kS/s</text><text x="171" y="76">Nyquistova mez</text>
-<text x="30" y="142">40</text><text x="171" y="142">500</text><text x="312" y="142">960</text><text x="340" y="156">f [Hz]</text>
+<text x="30" y="142">40</text><text x="171" y="142">500</text><text x="312" y="142">960</text><text x="326" y="164">f [Hz]</text>
 </g>
 </svg>
 <figcaption>960 Hz leží 40 Hz pod vzorkovací frekvencí. Po překladu spektra se objeví stejně daleko od nuly, na 40 Hz.</figcaption>
@@ -2144,7 +2146,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Omezovač zastaví napětí na nastavené mezi</h3>
-<p>Představ si vstup, který má projít beze změny v rozsahu −2 až +3&nbsp;V. Oboustranný omezovač propustí 1&nbsp;V jako 1&nbsp;V, ale z −4&nbsp;V udělá −2&nbsp;V a ze 4&nbsp;V udělá 3&nbsp;V. V precizní buňce zavede vodivá dioda zápornou zpětnou vazbu. OZ potom dorovná úbytek na diodě a drží uzel u referenčního napětí. U jednoduchého omezovače se Zenerovými diodami se jejich úbytky naopak přímo promítají do meze.</p>
+<p class="princip">U oboustranného omezovače signál mezi mezemi projde, mimo ně se výstup drží na příslušné mezi.</p>
+<p>Pro meze −2 a +3&nbsp;V projde 1&nbsp;V beze změny, −4&nbsp;V dá −2&nbsp;V a +4&nbsp;V dá +3&nbsp;V. Vodivá dioda v precizní buňce uzavře zápornou zpětnou vazbu. OZ pak drží výstup na referenci a pokryje úbytek diody.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2158,7 +2161,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Komparátor rozhoduje podle rozdílu vstupů</h3>
-<p>Pokud je vstup + výš než vstup −, výstup míří k vysoké úrovni. Při opačném rozdílu míří k nízké. Lehce zašuměný signál blízko jediného prahu ho může několikrát překročit a způsobit sérii falešných přepnutí. U rychlého měření se projeví i zpoždění mezi překročením prahu a změnou výstupu.</p>
+<p class="princip">Když je napětí na + vyšší než na −, výstup míří k vysoké úrovni. Při opačném rozdílu míří k nízké.</p>
+<p>Šum kolem jediného prahu může vyvolat několik přepnutí za sebou. Při rychlém ději se navíc projeví zpoždění mezi překročením prahu a změnou výstupu.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2169,11 +2173,11 @@ resize.observe(liveGraph);
 
 <p>Schmittův klopný obvod (Schmitt trigger) zavádí kladnou zpětnou vazbou (positive feedback) dva prahy. U invertující varianty je signál na vstupu −. Dokud je výstup vysoko, vstup musí vystoupat až k vyššímu prahu, aby výstup klesl. Po překlopení se práh sníží. Výstup přejde zpět na vysokou úroveň až poté, co vstup klesne pod nižší práh. Mezi prahy obvod uchovává poslední stav. Rozestup prahů je šířka hystereze (hysteresis).</p>
 <figure>
-<svg viewBox="0 0 450 242" role="img" aria-label="Vlevo invertující Schmittův obvod. R2 vede z výstupu na plus vstup, R1 z plus vstupu na referenci. Vpravo hysterezní smyčka. Výstup klesá při rostoucím vstupu na 1,4 voltu a roste při klesajícím vstupu na minus 0,6 voltu." style="width:100%;max-width:660px;height:auto">
-<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M66 51v80l75-40z M25 70h41m75 21h63m-34 0v25m0 36v43m0 36v8m0-60H47v-65h19"></path><rect x="163" y="116" width="14" height="36"></rect><rect x="163" y="195" width="14" height="36"></rect><path d="M235 125h199m-6-4 6 4-6 4M321 195V42m-4 6 4-6 4 6"></path><path d="M298 75v113m77-113v113" stroke-dasharray="4 4" opacity=".65"></path></g>
+<svg viewBox="0 0 450 256" role="img" aria-label="Vlevo invertující Schmittův obvod. R2 vede z výstupu na plus vstup, R1 z plus vstupu na referenci. Vpravo hysterezní smyčka. Výstup klesá při rostoucím vstupu na 1,4 voltu a roste při klesajícím vstupu na minus 0,6 voltu." style="width:100%;max-width:660px;height:auto">
+<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M66 51v80l75-40z M25 70h41m75 21h63m-34 0v25m0 36v43m0 36v4m0-56H47v-65h19"></path><rect x="163" y="116" width="14" height="36"></rect><rect x="163" y="195" width="14" height="36"></rect><circle cx="170" cy="237" r="2"></circle><path d="M235 125h199m-6-4 6 4-6 4M321 195V42m-4 6 4-6 4 6"></path><path d="M298 75v113m77-113v113" stroke-dasharray="4 4" opacity=".65"></path></g>
 <g fill="currentColor"><circle cx="170" cy="91" r="3"></circle><circle cx="170" cy="179" r="3"></circle></g>
 <g fill="none" stroke="#08776e" stroke-width="2.8" stroke-linejoin="round"><path d="M241 75h134v92h51 M426 167H298V75h-57"></path><path d="m349 70 7 5-7 5m21 22 5 7 5-7m-62 60-7 5 7 5m-24-77 4-7 4 7"></path></g>
-<g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="20" y="64">uᵢ</text><text x="76" y="75">−</text><text x="76" y="120">+</text><text x="204" y="96">uₒ</text><text x="183" y="137">R₂</text><text x="183" y="217">R₁</text><text x="122" y="239">Uref</text><text x="330" y="40">uₒ [V]</text><text x="400" y="115">uᵢ [V]</text><text x="246" y="66">+10 V</text><text x="384" y="158">−10 V</text><text x="269" y="206">−0,6 V</text><text x="357" y="206">1,4 V</text></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="20" y="64">uᵢ</text><text x="76" y="75">−</text><text x="76" y="120">+</text><text x="204" y="96">uₒ</text><text x="183" y="137">R₂</text><text x="183" y="217">R₁</text><text x="158" y="240" text-anchor="end">U<tspan baseline-shift="sub" font-size="10">ref</tspan></text><text x="330" y="40">uₒ [V]</text><text x="400" y="115">uᵢ [V]</text><text x="246" y="66">+10 V</text><text x="384" y="158">−10 V</text><text x="269" y="206">−0,6 V</text><text x="357" y="206">1,4 V</text></g>
 </svg>
 <figcaption>Invertující zapojení ze sn. 11 a směry překlápění pro prahy vypočtené v příkladu. Na horní větvi vede rostoucí vstup doprava, na dolní klesající vstup doleva.</figcaption>
 </figure>
@@ -2198,7 +2202,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Se dvěma prahy si obvod pamatuje stav</h3>
-<p>Kladná zpětná vazba posune práh podle stavu výstupu. V invertujícím Schmittově obvodu rostoucí vstup překlopí výstup dolů až na horním prahu. K návratu nahoru musí vstup překročit dolní práh směrem dolů. Mezi prahy může při stejném napětí platit kterýkoli stav podle předchozího průběhu. Šum, který nedosáhne k druhému prahu, proto po překlopení výstup hned nevrátí zpět.</p>
+<p class="princip">Kladná zpětná vazba po překlopení odsune práh od okamžité hodnoty vstupu.</p>
+<p>U invertujícího Schmittova obvodu překročení horního prahu při růstu vstupu přepne výstup do nízké úrovně. Tím se sníží i práh. Pro návrat musí vstup klesnout pod dolní práh. Mezi prahy proto rozhoduje poslední stav a malý návrat vstupu další překlopení nevyvolá.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2212,7 +2217,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Nejvyšší vstup převezme řízení výstupu</h3>
-<p>U amplitudového selektoru jsou výstupy OZ připojené na společný uzel přes diody. Při vstupech 2, 3 a 5&nbsp;V vede dioda větve s 5&nbsp;V. Záporná zpětná vazba této větve drží výstup přibližně na 5&nbsp;V a nižší větve své diody zavřou. Vyžaduje to dostatečný napájecí rozkmit. Pokud jsou u probíraného zapojení všechny vstupy záporné, zátěžový odpor stáhne volný uzel k nule.</p>
+<p class="princip">Větev s nejvyšším kladným vstupem zvedne společný uzel natolik, že se diody ostatních větví zavřou.</p>
+<p>Při 2, 3 a 5&nbsp;V drží zpětná vazba třetí větve uzel přibližně na 5&nbsp;V, pokud to rozkmit OZ dovolí. Při všech záporných vstupech stáhne zátěžový odpor uzel k nule.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2226,7 +2232,7 @@ resize.observe(liveGraph);
 <svg viewBox="0 0 450 249" role="img" aria-label="Dvoubitový Flash ADC. Čtyři shodné odpory mezi referencí a zemí dávají prahy tři čtvrtiny, polovinu a jednu čtvrtinu reference. Tři komparátory porovnávají tyto prahy se společným vstupem a posílají výsledek do binárního kodéru." style="width:100%;max-width:660px;height:auto">
 <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M61 18v12m0 28v20m0 28v20m0 28v20m0 28v14m-12 0h24m-20 4h16m-12 4h8"></path>
 <rect x="54" y="30" width="14" height="28"></rect><rect x="54" y="78" width="14" height="28"></rect><rect x="54" y="126" width="14" height="28"></rect><rect x="54" y="174" width="14" height="28"></rect>
-<path d="M61 68h154m-154 48h154m-154 48h154M215 57V95L270 76Z M215 105V143L270 124Z M215 153V191L270 172Z M174 209V86h41m-41 48h41m-41 48h41M270 76h41m-41 48h41m-41 48h41m91-68h28m-28 41h28"></path>
+<path d="M61 68H215 M61 116H169 M186 116H215 M61 164H169 M186 164H215M215 57V95L270 76Z M215 105V143L270 124Z M215 153V191L270 172Z M174 209V171q11-7 0-14V123q11-7 0-14V86h41m-41 48h41m-41 48h41M270 76h41m-41 48h41m-41 48h41m91-68h28m-28 41h28"></path>
 <rect x="311" y="60" width="91" height="129" rx="8"></rect></g>
 <g fill="currentColor"><circle cx="61" cy="68" r="3"></circle><circle cx="61" cy="116" r="3"></circle><circle cx="61" cy="164" r="3"></circle><circle cx="174" cy="86" r="3"></circle><circle cx="174" cy="134" r="3"></circle><circle cx="174" cy="182" r="3"></circle></g>
 <g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="13" y="22">Uref</text><text x="74" y="50">R</text><text x="74" y="97">R</text><text x="74" y="145">R</text><text x="74" y="194">R</text><text x="93" y="61">¾ Uref</text><text x="93" y="110">½ Uref</text><text x="93" y="158">¼ Uref</text><text x="224" y="73">−</text><text x="224" y="91">+</text><text x="224" y="121">−</text><text x="224" y="139">+</text><text x="224" y="169">−</text><text x="224" y="187">+</text><text x="331" y="129">Kodér</text><text x="434" y="109">b₁</text><text x="434" y="150">b₀</text><text x="167" y="229">uᵢ</text></g>
@@ -2245,7 +2251,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Flash ADC zkouší všechny prahy najednou</h3>
-<p>Po odečtení vzorku porovnávají komparátory stejné napětí s různými prahy současně. U dvoubitového rozsahu 0 až 4&nbsp;V jsou tři prahy po 1&nbsp;V. Vstup 2,5&nbsp;V projde přes první dva, takže teploměrový kód od nejvyššího prahu je 011. Kodér z něj vytvoří binární kód 10₂.</p>
+<p class="princip">Každý komparátor hlídá jednu hranici mezi kódy. Počet překročených hranic udává výsledný kód.</p>
+<p>U dvoubitového rozsahu 0 až 4&nbsp;V jsou tři prahy po 1&nbsp;V. Vzorek 2,5&nbsp;V překročí dva. Od nejvyššího prahu čteme teploměrový kód 011, který kodér přeloží na 10₂.</p>
 <figure>
 <svg viewBox="0 0 360 152" role="img" aria-label="Při vstupu 2,5 V přepnou komparátory s prahem 1 V a 2 V, komparátor s prahem 3 V zůstane nízko. Kodér přiřadí binární kód 10.">
 <title>Jeden vzorek a tři prahy dvoubitového Flash ADC</title>
@@ -2295,7 +2302,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>DAC sčítá příspěvky nastavených bitů</h3>
-<p>Každý méně významný bit přispívá polovinou předchozí váhy. Žebříček R–2R to zajistí opakováním stejného děliče a správným zakončením. Potřebuje jen dvě hodnoty odporů. U čtyřbitového invertujícího DAC s referencí 4&nbsp;V a jednotkovým poměrem zpětnovazebního odporu k R odpovídá kroku 0,25&nbsp;V. Kód 1011₂ váží 8 + 2 + 1 = 11 kroků a na výstupu dostaneme −2,75&nbsp;V.</p>
+<p class="princip">Každý méně významný bit přispívá polovinou předchozí váhy. Žebříček R–2R váhu půlí v každém stupni se stejnou zátěží.</p>
+<p>U čtyřbitového invertujícího DAC s referencí 4&nbsp;V a R<sub>f</sub> = R je krok 0,25&nbsp;V. Kód 1011₂ váží 8 + 2 + 1 = 11 kroků a na výstupu je −2,75&nbsp;V. I nejvyšší kód 1111₂ dává jen 15 kroků.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2319,7 +2327,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Half-Flash rozdělí převod na hrubý a jemný</h3>
-<p>První stupeň vybere hrubý interval. DAC z jeho kódu vyrobí spodní hranici a druhý stupeň změří rozdíl mezi drženým vzorkem a touto hranicí. Když první krok měří po 1&nbsp;V, vstup 12,4&nbsp;V dá hrubý výsledek 12 a zbytek 0,4&nbsp;V. Dva čtyřbitové stupně potřebují dohromady 30 komparátorů, úplný osmibitový Flash 255. Jemný stupeň ale čeká na ustálení zbytku.</p>
+<p class="princip">První stupeň najde dolní hranici hrubého intervalu. Druhý změří jen zbývající část v rámci tohoto intervalu.</p>
+<p>Při hrubém kroku 1&nbsp;V dá vzorek 12,4&nbsp;V nejprve kód 12 a DAC vytvoří 12&nbsp;V. Druhý stupeň pak převádí rozdíl 0,4&nbsp;V v rozsahu jednoho hrubého kroku. Dva čtyřbitové stupně potřebují celkem 30 komparátorů. Osmibitový Flash jich potřebuje 255. Jemný stupeň čeká na ustálení zbytku.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2353,7 +2362,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Integrační převodník měří napětí pomocí času</h3>
-<p>Jednoduchá rampa roste známou rychlostí. Čítač změří, jak dlouho jí trvá dostat se na měřené napětí. U dvojité rampy integrátor nejprve po pevnou dobu sčítá měřený vstup. Pak se přepne na referenci opačné polarity a měří se doba návratu k nule. Obě rampy používají stejné R a C, proto se ve výpočtu vykrátí. Návrat za 2&nbsp;ms po integraci dlouhé 10&nbsp;ms při referenci 1&nbsp;V odpovídá vstupu 0,2&nbsp;V. Integrace přes celé periody rušení s nulovým průměrem je potlačí.</p>
+<p class="princip">Jednoduchá rampa měří čas do dosažení vstupu. Dvojitá rampa měří čas návratu integrátoru k nule.</p>
+<p>U dvojité rampy vstup po pevnou dobu určuje velikost odchylky od nuly. Reference opačné polarity pak určuje rychlost návratu. Stejné RC mění oba sklony ve stejném poměru, takže se z výsledku vykrátí. Návrat za 2&nbsp;ms po integraci dlouhé 10&nbsp;ms při referenci 1&nbsp;V znamená vstup 0,2&nbsp;V. Průměrování přes celé periody potlačí rušení s nulovým průměrem.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2367,7 +2377,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Čítač postupuje po jednom kroku</h3>
-<p>Čítačový ADC začne od nuly a zvyšuje zkušební napětí DAC po jednom kroku. Vyšší napětí tak obvykle znamená delší převod. Sledovací varianta ponechá poslední kód a mění ho nahoru nebo dolů podle komparátoru. Pomalé změny sleduje průběžně, ale po skoku o sedm kroků potřebuje přibližně sedm taktů.</p>
+<p class="princip">Čítačový ADC začíná od nuly. Sledovací ADC pokračuje od posledního kódu a umí počítat oběma směry.</p>
+<p>Každý takt změní zkušební napětí DAC o jeden krok. Sledovací převodník proto pomalé změny průběžně dohání a po skoku o sedm kroků potřebuje přibližně sedm taktů.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2375,7 +2386,6 @@ resize.observe(liveGraph);
 <section id="k07-sar">
 <div data-reading="detailed">
 <h3>Převodník s postupnou aproximací</h3>
-<p>Příklad používá ideální unipolární převod s rozhodnutím při rovnosti ve prospěch přidaného bitu.</p>
 <p>Převodník s postupnou aproximací (successive approximation register ADC, SAR ADC) drží vzorek vstupu. Registr zkusmo nastaví nejvyšší bit a DAC vytvoří napětí odpovídající zkušebnímu slovu. Je-li u<sub>i</sub> alespoň tak velké jako u<sub>DAC</sub>, registr bit ponechá. Jinak ho nuluje. Registr takto vyhodnocuje bity od nejvyššího po nejnižší. V každém taktu se zbývající interval zmenší na polovinu. Ideální doba samotného rozhodování je n · T<sub>CLK</sub>, kde T<sub>CLK</sub> je doba jednoho taktu v sekundách.</p>
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad čtyřbitového SAR</summary>
@@ -2445,7 +2455,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Sigma–delta vymění rychlost vzorkování za rozlišení v pásmu</h3>
-<p>Modulátor přesouvá kvantizační šum k vyšším frekvencím, kde ho digitální dolní propust potlačí. Decimace pak sníží frekvenci vzorků. PCM je zápis vzorků jako číselných slov. Při 16 bitech a 1&nbsp;kS/s má jeden kanál datový tok 16&nbsp;kbit/s před přidáním režie.</p>
+<p class="princip">Převzorkování nechává prostor pro kvantizační šum nad užitečným pásmem. Zpětná vazba jej tam vytlačí a digitální filtr potlačí.</p>
+<p>Po filtraci stačí ponechat méně vzorků za sekundu. Tomu se říká decimace. PCM zapisuje jednotlivé vzorky digitálními slovy. Při 16 bitech a 1&nbsp;kS/s má jeden kanál datový tok 16&nbsp;kbit/s před přidáním režie.</p>
 <table>
 <caption>Jaký kompromis volím při převodu?</caption>
 <thead><tr><th scope="col">ADC</th><th scope="col">Co získám</th><th scope="col">Co mě omezuje</th></tr></thead>
@@ -2632,9 +2643,9 @@ resize.observe(liveGraph);
 
 <p>Každá větev má sériový odpor R<sub>1</sub>, tranzistorový spínač k zemi a napěťový sledovač (voltage follower). V přednáškovém zapojení se pro vybranou větev spínač otevře. V nevybraných větvích sepnutý spínač stáhne vstup sledovače k nule. Všechny sledovače vedou přes stejné odpory R<sub>2</sub> do invertujícího součtového zesilovače (inverting summing amplifier) s odporem R<sub>3</sub> ve zpětné vazbě.</p>
 <figure>
-<svg viewBox="0 0 450 254" role="img" aria-label="Dvě analogové větve. Vstupy přes R1 vedou do sledovačů. Spínač z vybrané horní větve k zemi je rozepnutý, dolní je sepnutý. Výstupy sledovačů vedou přes R2 na invertující vstup součtového zesilovače s odporem R3 ve zpětné vazbě." style="width:100%;max-width:660px;height:auto">
+<svg viewBox="0 0 450 267" role="img" aria-label="Dvě analogové větve. Vstupy přes R1 vedou do sledovačů. Spínač z vybrané horní větve k zemi je rozepnutý, dolní je sepnutý. Výstupy sledovačů vedou přes R2 na invertující vstup součtového zesilovače s odporem R3 ve zpětné vazbě." style="width:100%;max-width:660px;height:auto">
 <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 59h23m40 0h44m0-16h-11V21h61v30m-50-21v42l47-21z M168 51h20m39 0h42v88h36 M94 59v24l14 23m-14 6v12m-12 0h24m-20 4h16m-12 4h8"></path>
-<path d="M14 186h23m40 0h44m0-16h-11v-22h61v30m-50-21v42l47-21z M168 178h20m39 0h42v-39 M94 186v62m-12 0h24m-20 4h16"></path>
+<path d="M14 186h23m40 0h44m0-16h-11v-22h61v30m-50-21v42l47-21z M168 178h20m39 0h42v-39 M94 186v24m0 6v11m0 6v15m-12 0h24m-20 4h16m-12 4h8"></path>
 <path d="M305 125v47l55-24zm0 32h-18v35m-12 0h24m-20 4h16m-12 4h8 M269 139V105h32m41 0h38v43m-20 0h63"></path><rect x="37" y="54" width="40" height="10"></rect><rect x="37" y="181" width="40" height="10"></rect><rect x="188" y="46" width="39" height="10"></rect><rect x="188" y="173" width="39" height="10"></rect><rect x="301" y="100" width="41" height="10"></rect><circle cx="94" cy="109" r="3"></circle><circle cx="94" cy="213" r="3"></circle><circle cx="94" cy="230" r="3"></circle></g>
 <g fill="currentColor"><circle cx="94" cy="59" r="3"></circle><circle cx="94" cy="186" r="3"></circle><circle cx="171" cy="51" r="3"></circle><circle cx="171" cy="178" r="3"></circle><circle cx="269" cy="139" r="3"></circle><circle cx="380" cy="148" r="3"></circle></g>
 <g fill="currentColor" font-family="system-ui,sans-serif" font-size="14"><text x="12" y="52">uᵢ₁</text><text x="12" y="179">uᵢ₂</text><text x="48" y="48">R₁</text><text x="48" y="175">R₁</text><text x="203" y="40">R₂</text><text x="203" y="168">R₂</text><text x="314" y="94">R₃</text><text x="130" y="47">−</text><text x="130" y="64">+</text><text x="130" y="174">−</text><text x="130" y="191">+</text><text x="311" y="143">−</text><text x="311" y="163">+</text><text x="423" y="154">uₒ</text><text x="111" y="103">T₁</text><text x="111" y="232">T₂</text></g>
@@ -2647,7 +2658,7 @@ resize.observe(liveGraph);
 <div data-reading="intuitive" hidden>
 <h3>Analogový MUX před společným převodníkem</h3>
 <p class="princip">Analogový MUX před ADC sdílí jeden převodník mezi čidly. TDM na lince sdílí jednu přenosovou cestu.</p>
-<p>ADC musí po přepnutí počkat na ustálení napětí a teprve poté vzorkovat.</p>
+<p>Po přepnutí napětí na vstupu ADC ještě dobíhá k nové hodnotě. Teprve po ustálení vzorek odpovídá vybranému čidlu.</p>
 <p>V probíraném zapojení otevřený spínač uvolní vybranou větev. Sepnuté spínače stahují nevybrané vstupy sledovačů k zemi a jejich příspěvky do součtového zesilovače klesnou téměř k nule. Konečný odpor sepnutého spínače ponechá malé zbytkové napětí, které se může projevit jako přeslech.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
@@ -2672,7 +2683,7 @@ resize.observe(liveGraph);
 <div data-reading="intuitive" hidden>
 <h3>Digitální selektor a distributor</h3>
 <p class="princip">Selektor vybírá, odkud číst. Distributor vybírá, kam poslat data.</p>
-<p>V uvedeném selektoru pro S = 1 projde A, pro S = 0 projde B. Distributor předá jediný datový vstup na vybranému výstupu, ostatní výstupy mají v probíraném zapojení logickou nulu. Se dvěma adresovými bity lze takto vybrat jednu ze čtyř větví.</p>
+<p>V uvedeném selektoru pro S = 1 projde A, pro S = 0 projde B. Distributor předá jediný datový vstup na vybraný výstup, ostatní výstupy mají v probíraném zapojení logickou nulu. Se dvěma adresovými bity lze takto vybrat jednu ze čtyř větví.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2795,7 +2806,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Samostatná cesta pro napájení</h3>
-<p>Má-li sekundární strana dostávat energii z primární, izolovaný DC/DC měnič rozkmitá vstupní napětí a předá energii impulzním transformátorem. Sekundární usměrňovač a filtr z ní vytvoří stejnosměrné napájení s vlastní zemí. Tak může zesilovač A2 zpracovávat měřený signál z PD2 a současně získávat energii oddělenou cestou. Má-li sekundární strana vlastní baterii, přenos napájení přes bariéru odpadá.</p>
+<p class="princip">Izolovaný DC/DC měnič předá energii transformátorem a vytvoří stejnosměrné napájení s vlastní referenční zemí.</p>
+<p>Spínač přerušuje stejnosměrný proud, aby se v transformátoru měnil magnetický tok. Na sekundární straně pulzy usměrní a vyhladí kondenzátor. Samostatnou napájecí větev může zajistit i baterie.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
 </section>
@@ -2842,7 +2854,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Kam se tón promítne při AM</h3>
-<p>Vezmi nosnou 100&nbsp;kHz a měň její amplitudu tónem 1&nbsp;kHz. Násobení obou kosinů vytváří rozdílovou složku 99&nbsp;kHz a součtovou složku 101&nbsp;kHz. U běžné AM zůstává i samotná nosná na 100&nbsp;kHz. Má-li zpráva celé pásmo do kmitočtu B, vzniknou dvě jeho spektrální kopie a celková šířka je 2B.</p>
+<p class="princip">Násobení nosné tónem vytvoří dvě složky, jednu pod nosnou a druhou nad ní.</p>
+<p>Nosná 100&nbsp;kHz a tón 1&nbsp;kHz dají složky 99 a 101&nbsp;kHz. U běžné AM zůstane i složka na 100&nbsp;kHz. Má-li zpráva pásmo do kmitočtu B, zabere dvojice postranních pásem dohromady 2B.</p>
 <p>U běžné AM může přijímač sledovat obálku. Při přemodulování, tedy při hloubce modulace nad 100&nbsp;%, obálka ztratí věrnou podobu modulačního signálu a jednoduchý detektor zkreslí výsledek.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
 </div>
@@ -2976,7 +2989,7 @@ resize.observe(liveGraph);
 
 </div>
 <div data-reading="intuitive" hidden>
-<h3>Lineární regulátor mění rozdíl napětí na teplo</h3>
+<h3>Lineární regulátor odvádí ztrátový výkon jako teplo</h3>
 <p class="princip">Lineární regulátor drží výstup řízením úbytku na tranzistoru, <a href="#k11-spinane">buck</a> dávkuje energii spínáním.</p>
 <p>Při převodu 12&nbsp;V na 5&nbsp;V zbývá na tranzistoru 7&nbsp;V. Má-li zátěž 0,5&nbsp;A a zanedbáme vlastní odběr regulátoru, vstupní příkon je 6&nbsp;W. Zátěž dostane 2,5&nbsp;W a v regulátoru vznikne 3,5&nbsp;W ztrátového výkonu, který je potřeba odvést jako teplo. Při poklesu vstupu pod součet výstupního napětí a potřebné rezervy (dropout) regulátor přestane držet požadovaný výstup. LDO má tuto rezervu menší.</p>
 <button type="button" class="section-detail" hidden>Podrobný výklad této části</button>
@@ -2988,8 +3001,8 @@ resize.observe(liveGraph);
 <p>Spínaný zdroj (switch-mode power supply, SMPS) řídí přenos energie spínáním tranzistoru. Cívka a kondenzátor uchovávají energii mezi spínacími intervaly. Na sepnutém spínači je malý úbytek napětí. Rozepnutým spínačem teče malý proud. Díky tomu má zdroj vysokou účinnost. V reálném zařízení vznikají také spínací, vodivé a magnetické ztráty. Nevýhodou bývá vysokofrekvenční rušení a zvlnění. Rychlé proudové smyčky na desce plošných spojů mají mít malou plochu a analogové obvody potřebují promyšlený návratový proud a filtraci.</p>
 <h4>Snižující měnič (buck, step-down)</h4>
 <figure><svg viewBox="0 0 490 170" role="img" aria-label="Snižující měnič. Vstup vede přes spínač a cívku k výstupu. Nulová dioda má anodu na zemi a katodu v uzlu mezi spínačem a cívkou. Výstupní kondenzátor a zátěž jsou paralelně mezi výstupem a zemí." style="width:100%;max-width:680px;height:auto">
-<g fill="none" stroke="#3378ae" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M56 59H96l37-19m9 19h65q7-16 14 0q7-16 14 0q7-16 14 0q7-16 14 0q7-16 14 0h110v23m0 36v22H56m110-81v31m0 24v26m143-81v34m0 12v35"></path><path d="M156 90h20m-20 23 10-19 10 19zM294 93h30m-30 12h30"></path><rect x="379" y="82" width="16" height="36"></rect><circle cx="56" cy="59" r="3"></circle><circle cx="56" cy="140" r="3"></circle></g>
-<g fill="#3378ae"><circle cx="166" cy="59" r="3.7"></circle><circle cx="166" cy="140" r="3.7"></circle><circle cx="309" cy="59" r="3.7"></circle><circle cx="309" cy="140" r="3.7"></circle></g>
+<g fill="none" stroke="#3378ae" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M59 59H96l37-19 M144 59h63q7-16 14 0q7-16 14 0q7-16 14 0q7-16 14 0q7-16 14 0H387V82 M387 118V140H59 M166 59V90 M166 113V140 M309 59V93 M309 105V140"></path><path d="M156 90h20m-20 23 10-23 10 23zM294 93h30m-30 12h30"></path><rect x="379" y="82" width="16" height="36"></rect><circle cx="56" cy="59" r="3"></circle><circle cx="56" cy="140" r="3"></circle><circle cx="142" cy="59" r="2"></circle></g>
+<g fill="#3378ae"><circle cx="96" cy="59" r="2.8"></circle><circle cx="166" cy="59" r="3.7"></circle><circle cx="166" cy="140" r="3.7"></circle><circle cx="309" cy="59" r="3.7"></circle><circle cx="309" cy="140" r="3.7"></circle></g>
 <g fill="currentColor" font-family="system-ui,sans-serif" font-size="16"><text x="15" y="93">U<tspan baseline-shift="sub">in</tspan></text><text x="106" y="33">S</text><text x="232" y="37">L</text><text x="180" y="109">D<tspan baseline-shift="sub">1</tspan></text><text x="327" y="104">C</text><text x="404" y="106">R<tspan baseline-shift="sub">z</tspan></text><text x="355" y="44">U<tspan baseline-shift="sub">out</tspan></text><text x="320" y="161">GND</text></g>
 </svg><figcaption>Buck podle snímku 16. Sepnutý S vede proud ze vstupu do cívky a zátěže. Rozepnutý S přeruší vstupní cestu. Proud cívky pokračuje přes nulovou diodu D<sub>1</sub> ze země do spínacího uzlu.</figcaption></figure>
 <details class="question-answer chapter-detail">
@@ -3011,7 +3024,8 @@ resize.observe(liveGraph);
 </div>
 <div data-reading="intuitive" hidden>
 <h3>Buck přenáší energii v pulzech</h3>
-<p>Snižující měnič (buck) střídá dva stavy. Když je spínač sepnutý, vstup napájí výstup přes tlumivku a její proud roste. Když se spínač rozepne, tlumivka udržuje stejný směr proudu. Návratová cesta vede ze země přes nulovou diodu D do spínacího uzlu a pak tlumivkou znovu do výstupu. V režimu spojitého proudu proud tlumivkou do dalšího sepnutí neklesne na nulu. Kondenzátor vyrovnává rozdíl mezi okamžitým proudem tlumivky a odběrem zátěže.</p>
+<p class="princip">Při sepnutí proud tlumivky roste. Po rozepnutí teče stejným směrem přes nulovou diodu a postupně klesá.</p>
+<p>V režimu spojitého proudu proud tlumivkou do dalšího sepnutí neklesne na nulu. Kondenzátor vyrovnává rozdíl mezi okamžitým proudem tlumivky a odběrem zátěže.</p>
 <figure data-demo="buck">
 <svg viewBox="0 0 360 295" role="img" aria-label="Při sepnutí teče proud ze vstupu přes spínač a tlumivku do výstupu. Při rozepnutí proud tlumivky pokračuje ve stejném směru a vrací se přes diodu.">
 <title>Dvě proudové cesty snižujícího měniče</title>
@@ -3080,7 +3094,7 @@ resize.observe(liveGraph);
 <li><strong>Sekvenční zapínání (power sequencing).</strong> Napájecí větve mají předepsané pořadí a zpoždění. Například nejdřív naběhne řízení, potom převodníky a nakonec výkonové výstupy.</li>
 <li><strong>Přepínání zdrojů (power-path switching) a odpojování domén (power gating).</strong> Přenosný přístroj může při připojeném USB napájet zátěž a nabíjet baterii, po odpojení přejít na baterii. Klidový odběr nevyužitých bloků se omezuje vypnutím jejich napájecí větve.</li>
 <li><strong>PoE (Power over Ethernet).</strong> Data a energie jsou vedené jedním ethernetovým kabelem. Napájení dodává PoE přepínač nebo injektor. U napájeného zařízení ho zpracuje vlastní PD rozhraní nebo oddělí splitter. Napájecí větev může využít spínaný měnič a analogová část následný LDO.</li>
-<li><strong>Získávání energie z okolí (energy harvesting).</strong> Solární článek, termoelektrický generátor nebo piezoelektrický měnič poskytuje proměnlivý výkon. Superkondenzátor nebo akumulátor kryje krátké špičky při měření či vysílání. Dlouhodobá soběstačnost vyžaduje, aby průměrná získaná energie pokryla spotřebu i ztráty.</li>
+<li><strong>Získávání energie z okolí (energy harvesting).</strong> Solární článek, termoelektrický generátor nebo piezoelektrický měnič poskytuje proměnlivý výkon. Superkondenzátor nebo akumulátor kryje krátké špičky při měření či vysílání. Dlouhodobá soběstačnost vyžaduje, aby průměrný získaný výkon pokryl příkon zařízení i ztráty při ukládání a převodu energie.</li>
 </ul>
 
 </div>
