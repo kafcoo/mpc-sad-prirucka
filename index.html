@@ -231,11 +231,6 @@ summary{cursor:pointer;color:var(--accent);font-weight:650}
   border-radius: .45rem;
 }
 .chapter-nav a:hover { background: var(--wash); }
-.chapter-nav .exam-return {
-  background: #e5f3f0;
-  color: #075b53;
-  font-weight: 650;
-}
 .lesson-body, .lesson .legacy-main {
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
@@ -332,9 +327,8 @@ details.source p { margin: .4rem 0 0; }
 <nav class="site-nav" aria-label="Hlavní navigace">
   <div class="site-nav-inner">
     <details class="nav-panel chapter-picker">
-      <summary>Obsah<span class="active-chapter" aria-hidden="true"></span></summary>
+      <summary>Kapitoly<span class="active-chapter" aria-hidden="true"></span></summary>
       <ul class="nav-popover">
-        <li><a href="#prehled">Obsah kurzu</a></li>
         <li><a href="#kapitola-01">Signál a akviziční cesta</a></li>
         <li><a href="#kapitola-02">Úprava signálu</a></li>
         <li><a href="#kapitola-03">Napájení a zdroje referenčního napětí</a></li>
@@ -346,32 +340,32 @@ details.source p { margin: .4rem 0 0; }
         <li><a href="#kapitola-09">Galvanické oddělení signálu</a></li>
         <li><a href="#kapitola-10">Modulace a přenos signálu</a></li>
         <li><a href="#kapitola-11">Napájecí zdroje</a></li>
-        <li><a href="#zkousky">Teoretické úlohy</a></li>
+        <li class="chapter-list-footer"><a href="#prehled">Přehled</a><a href="#zkousky">Teoretické úlohy</a></li>
       </ul>
     </details>
     <details class="nav-panel" id="search-panel" hidden>
-      <summary>Hledat</summary>
-      <form class="nav-popover" role="search">
+      <summary><span class="search-icon" aria-hidden="true"></span> Hledat</summary>
+      <form class="nav-popover search-popover" role="search">
         <label for="guide-search">Hledat v příručce</label>
         <div class="search-input">
-          <input type="search" id="guide-search" required>
+          <input type="search" id="guide-search" placeholder="Například mezní frekvence" required>
           <button type="submit">Hledat</button>
         </div>
         <div class="search-actions">
           <button type="button" data-search-step="-1" disabled>Předchozí</button>
           <button type="button" data-search-step="1" disabled>Další</button>
+          <output role="status" for="guide-search"></output>
           <button type="reset">Vymazat</button>
         </div>
-        <output role="status" for="guide-search"></output>
       </form>
     </details>
     <a class="to-top" href="#studijni-prirucka">↑ Nahoru</a>
   </div>
 </nav>
 <div class="reading-layout">
-  <nav class="chapter-sidebar" aria-label="Kapitoly příručky">
+  <nav class="chapter-sidebar" aria-labelledby="chapter-sidebar-label">
+      <h2 id="chapter-sidebar-label">Kapitoly</h2>
       <ul class="chapter-list">
-        <li><a href="#prehled">Obsah kurzu</a></li>
         <li><a href="#kapitola-01"><span class="chapter-number" aria-hidden="true">01</span>Signál a akviziční cesta</a></li>
         <li><a href="#kapitola-02"><span class="chapter-number" aria-hidden="true">02</span>Úprava signálu</a></li>
         <li><a href="#kapitola-03"><span class="chapter-number" aria-hidden="true">03</span>Napájení a zdroje referenčního napětí</a></li>
@@ -383,7 +377,7 @@ details.source p { margin: .4rem 0 0; }
         <li><a href="#kapitola-09"><span class="chapter-number" aria-hidden="true">09</span>Galvanické oddělení signálu</a></li>
         <li><a href="#kapitola-10"><span class="chapter-number" aria-hidden="true">10</span>Modulace a přenos signálu</a></li>
         <li><a href="#kapitola-11"><span class="chapter-number" aria-hidden="true">11</span>Napájecí zdroje</a></li>
-        <li><a href="#zkousky">Teoretické úlohy</a></li>
+        <li class="chapter-list-footer"><a href="#prehled">Přehled</a><a href="#zkousky">Teoretické úlohy</a></li>
       </ul>
   </nav>
 <main id="studijni-prirucka" tabindex="-1">
@@ -399,7 +393,7 @@ details.source p { margin: .4rem 0 0; }
     </div>
     <section class="workspace-view" id="zkousky" data-view="exam">
       <h2>Teoretické úlohy</h2><p>Vyber sadu nebo úlohu. Pod zadáním si můžeš rozbalit odpověď a postup.</p>
-      <div class="terms"><section class="term-card"><h3>Sada A</h3><p>Čtyři otázky s vypracovanými postupy a náčrty.</p><ol><li><a href="#termin-06-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-06-otazka-2">Neinvertující zesilovač a omezení výstupu</a></li><li><a href="#termin-06-otazka-3">Spektrum AM SSB a SSB-SC</a></li><li><a href="#termin-06-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
+      <div class="terms"><section class="term-card"><h3>Sada A</h3><ol><li><a href="#termin-06-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-06-otazka-2">Neinvertující zesilovač a omezení výstupu</a></li><li><a href="#termin-06-otazka-3">Spektrum AM SSB a SSB-SC</a></li><li><a href="#termin-06-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-06-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section><section class="term-card"><h3>Sada B</h3><ol><li><a href="#termin-08-otazka-1">Pasivní RC filtr a mezní frekvence</a></li><li><a href="#termin-08-otazka-2">Invertující zesilovač a omezení výstupu</a></li><li><a href="#termin-08-otazka-3">Časový a frekvenční multiplex</a></li><li><a href="#termin-08-otazka-4">Vrcholový detektor se superdiodou</a></li></ol>
     <a class="action action-primary" href="#termin-08-otazka-1">Začít 1. otázkou <span aria-hidden="true">→</span></a></section></div>
       <section class="term-card practice-card" id="cvicne-vypocty">
@@ -988,11 +982,10 @@ details.source p { margin: .4rem 0 0; }
         <a class="action" href="#cvicne-vypocty">Přehled příkladů</a><a class="action" href="#cvik-invertujici">← Předchozí příklad</a>
       </nav>
     </section>
-<article class="lesson workspace-view" data-view="chapter" id="kapitola-01"><header><div><div class="course">MPC-SAD · PŘEDNÁŠKA 01</div><h2>Signál a akviziční cesta</h2><p>Od fyzikální veličiny k číslu v počítači.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-02">Kapitola 02 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div>
+<article class="lesson workspace-view" data-view="chapter" id="kapitola-01"><header><div><div class="course">MPC-SAD · PŘEDNÁŠKA 01</div><h2>Signál a akviziční cesta</h2><p>Od fyzikální veličiny k číslu v počítači.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><span class="chapter-button" aria-disabled="true">← Předchozí kapitola</span><a class="chapter-button" href="#kapitola-02">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
 
 <div class="legacy-main">
-<nav aria-label="Obsah"><a href="#akvizice">Akviziční cesta</a><a href="#vzorkovani">Vzorkování</a><a href="#zatizeni">Zatížení zdroje</a><a href="#proud">Proud</a><a href="#frekvence">Frekvence</a><a href="#odpor">Odpor</a><a href="#priority01">Co si procvičit</a></nav>
+<nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#akvizice">Akviziční cesta</a><a href="#vzorkovani">Vzorkování</a><a href="#zatizeni">Zatížení zdroje</a><a href="#proud">Proud</a><a href="#frekvence">Frekvence</a><a href="#odpor">Odpor</a><a href="#priority01">Co si procvičit</a></nav>
 <h3 id="akvizice">1. Od fyzikální veličiny k číslu</h3>
 
 <figure class="inset">
@@ -1071,12 +1064,6 @@ details.source p { margin: .4rem 0 0; }
 </div>
 </details>
 
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrola slajdů · převod frekvence na napětí</summary>
-<div>
-<p class="exam"><strong>Nesrovnalost ve slajdech:</strong> Snímek 24 uvádí ve výsledném vztahu R₁. Z nábojové bilance na snímcích 22–23 vychází vybíjecí odpor Rₐ.</p>
-</div>
-</details>
 
 <h4 id="odpor">Odpor</h4>
 <figure><img src="data:image/png;base64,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" alt="Wheatstoneův můstek se dvěma děliči a měřením mezi jejich středy"><figcaption>Při vyvážení mají oba střední uzly stejné napětí, takže rozdíl ΔU je nulový. Změna Rₓ můstek rozváží.</figcaption></figure>
@@ -1087,7 +1074,7 @@ details.source p { margin: .4rem 0 0; }
 </div>
 
 
-<nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-02">Kapitola 02 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
+<nav class="chapter-nav" aria-label="Navigace kurzem"><span class="chapter-button" aria-disabled="true">← Předchozí kapitola</span><a class="chapter-button" href="#kapitola-02">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
 <script>
 (() => {
 
@@ -1122,11 +1109,10 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 }
 
 })();
-</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-02"><header><div><div class="course">MPC-SAD · PŘEDNÁŠKA 02</div><h2>Úprava signálu</h2><p>Jak připravit biosignál pro převodník a jak přečíst filtr ze schématu.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-01">← Kapitola 01</a> <a href="#kapitola-03">Kapitola 03 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div>
+</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-02"><header><div><div class="course">MPC-SAD · PŘEDNÁŠKA 02</div><h2>Úprava signálu</h2><p>Jak připravit biosignál pro převodník a jak přečíst filtr ze schématu.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-01">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-03">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
 
 <div class="legacy-main" id="obsah">
-<nav aria-label="Obsah"><a href="#uprava">Před převodníkem</a><a href="#decibely">Co znamená −3 dB</a><a href="#rc">Pasivní RC filtr</a><a href="#laborator">Interaktivní graf</a><a href="#oz">Operační zesilovač</a><a href="#tranzistory">Tranzistory</a><a href="#priority">Co si procvičit</a></nav>
+<nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#uprava">Před převodníkem</a><a href="#decibely">Co znamená −3 dB</a><a href="#rc">Pasivní RC filtr</a><a href="#laborator">Interaktivní graf</a><a href="#oz">Operační zesilovač</a><a href="#tranzistory">Tranzistory</a><a href="#priority">Co si procvičit</a></nav>
 
 <section id="uprava"><h3>1. Co potřebuje signál před převodníkem</h3>
 <p>Snímač může dodat biosignál o velikosti jednotek mikrovoltů až milivoltů. Úprava signálu (signal conditioning) má využít vstupní rozsah analogově-digitálního převodníku (analog-to-digital converter, ADC) a přitom zachovat informaci, kvůli které měříme. Zesílení pomáhá využít rozsah. Filtrace omezuje pomalé změny nebo rychlé rušení podle toho, kde leží užitečný signál.</p>
@@ -1158,12 +1144,6 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 </div>
 </details>
 
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrola slajdů · pokles přenosu o 3 dB</summary>
-<div>
-<div class="exam"><strong>Pozor na snímek 27.</strong> Formulace „poloviční zisk“ je pro napěťový zisk nepřesná. Poloviční napětí by znamenalo −6,02 dB. Snímky 29–32 správně odvozují pokles výkonu na polovinu. Pro samostatný sinus se navíc v katalogových listech používá šířka pásma pro plný rozkmit (full-power bandwidth), která závisí na rychlosti přeběhu a zvolené amplitudě.</div>
-</div>
-</details>
 
 
 </section>
@@ -1357,7 +1337,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 <figcaption>Zvětšený detail kladné hrany. Šedá přerušovaná čára ukazuje idealizaci s nulovým offsetem a okamžitou hranou. Polohy a délka šikmé hrany jsou schematické.</figcaption></figure>
 <ul class="numbered">
 <li><strong>Vstupní napěťový offset (input offset voltage, V<sub>OS</sub>).</strong> Malý ekvivalentní rozdíl vstupních napětí posune klidový výstup. V prvním zapojení například |V<sub>OS</sub>| = 1 mV vytvoří přibližně 4 · 1 mV = 4 mV výstupního posunu. V invertujícím zapojení se offset násobí kladným šumovým ziskem (noise gain) 1 + R₂/R₁ = 4. U oříznutého vrcholu se posun úrovně projeví až po návratu z omezení. Může ovšem změnit okamžik, kdy ořez začne.</li>
-<li><strong>Rychlost přeběhu (slew rate, SR).</strong> Omezuje |dUₒᵤₜ/dt| [V/µs]. Pro změnu o 10 V a SR = 2 V/µs platí Δt ≥ 10 V / (2 V/µs) = 5 µs. Nakresli šikmou hranu, případně detail s jemnější časovou osou. Na časové ose v sekundách ze zadání splývá mikrosekundová hrana se svislicí. U sinu o špičkové amplitudě U<sub>p</sub> [V] je největší sklon 2πfU<sub>p</sub> [V/s]. Limit plného rozkmitu je přibližně SR/(2πU<sub>p</sub>) [Hz], pokud SR převedeš na V/s.</li>
+<li><strong>Rychlost přeběhu (slew rate, SR).</strong> Omezuje |dUₒᵤₜ/dt| [V/µs]. Pro změnu o 10 V a SR = 2 V/µs platí Δt ≥ 10 V / (2 V/µs) = 5 µs. Nakresli šikmou hranu, případně detail s jemnější časovou osou. Na časové ose v sekundách ze zadání splývá mikrosekundová hrana se svislicí. U sinu o špičkové amplitudě U<sub>p</sub> [V] je největší sklon 2πfU<sub>p</sub> [V/s]. Limit plného rozkmitu je přibližně SR/(2πU<sub>p</sub>) [Hz], pokud SR převedeš na V/s. Pro samostatný sinus se v katalogových listech používá šířka pásma pro plný rozkmit (full-power bandwidth). Závisí na rychlosti přeběhu a zvolené amplitudě.</li>
 <li><strong>Rozkmit k napájecím mezím (rail-to-rail output).</strong> Určuje, jak blízko se výstup dostane k napájení, typicky v závislosti na zátěži. Přibližuje ořez k ±12 V. Jestliže konkrétní OZ se zátěží dosáhne jen ±10,5 V, ořízni na ±10,5 V. Formulaci „zesílení Rail-to-Rail“ v otázce 2 vylož jako výstupní rozkmit.</li>
 </ul>
 <div class="exam">V zadání nejsou číselné hodnoty offsetu, SR ani odstupu od napájecích mezí. Idealizované průběhy používají ±12 V. V ručně anotovaném zadání je u prvního zesilovače uvedeno „4 dB“. Výpočet dává 4 V/V, tedy 12,04 dB.</div>
@@ -1398,7 +1378,7 @@ for (const controls of slider.closest('figure').querySelectorAll('.ends, .preset
 
 
 
-<nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-01">← Kapitola 01</a> <a href="#kapitola-03">Kapitola 03 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
+<nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-01">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-03">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
 <script>
 (() => {
 
@@ -1536,8 +1516,8 @@ resize.observe(fixedGraph);
 resize.observe(liveGraph);
 
 })();
-</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-03"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 03</span><h2>Napájení a zdroje referenčního napětí</h2><p>Napájení dodává energii obvodu. Napěťová reference mu dává měřítko. Když se měřítko převodníku posune, stejně velký biosignál dostane jiný digitální kód. Tato kapitola ukazuje přesnou referenci, regulaci napětí a ochranu zdroje při přetížení.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-02">← Kapitola 02</a> <a href="#kapitola-04">Kapitola 04 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k03-referencni-napeti">1. Napěťová reference určuje měřítko</a> <a href="#k03-stabilizace">2. Stabilizace napětí a symetrické napájení</a> <a href="#k03-proudovy-limit">3. Výkonový stupeň a proudový limit</a> <a href="#k03-proudove-zdroje">4. Zdroj konstantního proudu a LM317</a></nav>
+</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-03"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 03</span><h2>Napájení a zdroje referenčního napětí</h2><p>Napájení dodává energii obvodu. Napěťová reference mu dává měřítko. Když se měřítko převodníku posune, stejně velký biosignál dostane jiný digitální kód. Tato kapitola ukazuje přesnou referenci, regulaci napětí a ochranu zdroje při přetížení.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-02">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-04">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k03-referencni-napeti">1. Napěťová reference určuje měřítko</a> <a href="#k03-stabilizace">2. Stabilizace napětí a symetrické napájení</a> <a href="#k03-proudovy-limit">3. Výkonový stupeň a proudový limit</a> <a href="#k03-proudove-zdroje">4. Zdroj konstantního proudu a LM317</a></nav>
 
 <section id="k03-referencni-napeti"><h3>1. Napěťová reference určuje měřítko</h3>
 <p>Napěťová reference (voltage reference) udržuje definovaný potenciál s malou odchylkou při změně teploty, napájení a zátěže. Používá se například k nastavení rozsahu analogově-digitálního převodníku (analog-to-digital converter, ADC). Precizní reference má obvykle omezený výstupní proud. Pro energetickou zátěž se používá výkonový stupeň nebo samostatný regulátor.</p>
@@ -1606,8 +1586,8 @@ resize.observe(liveGraph);
 <p>Integrovaný lineární regulátor LM317 udržuje přibližně 1,25 V mezi piny OUT a ADJ. Při napěťovém zapojení připojíme <i>R</i><sub>1</sub> mezi OUT a ADJ a <i>R</i><sub>2</sub> mezi ADJ a zem. Přibližně platí <i>U</i><sub>OUT</sub> ≈ 1,25 V · (1 + <i>R</i><sub>2</sub>/<i>R</i><sub>1</sub>), s malou přídavnou složkou <i>I</i><sub>ADJ</sub><i>R</i><sub>2</sub>. V proudovém zapojení je rezistor mezi OUT a ADJ a zátěž mezi ADJ a návratem napájení. Pro 125 Ω tak proud vychází přibližně na 1,25 V / 125 Ω = 10 mA. Uváděný rozsah 1,25–37 V a proud do 1,5 A závisejí na napájecí rezervě, teplotě a ztrátovém výkonu.</p>
 <p>Zapojení vývodů uvádí katalogový list Texas Instruments LM317.</p>
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 03 · Napájení a zdroje referenčního napětí, snímky 3–24.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-02">← Kapitola 02</a> <a href="#kapitola-04">Kapitola 04 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-04"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 04</span><h2>Integrační a derivační zesilovače, usměrňovače a detektory</h2><p>Kondenzátor ve zpětné vazbě umí sčítat účinek napětí v čase. Na vstupu umožňuje měřit rychlost změny. V kombinaci s diodou tvoří paměť, která zaznamená nejvyšší dosaženou hodnotu analogového signálu.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-03">← Kapitola 03</a> <a href="#kapitola-05">Kapitola 05 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k04-integrator">1. Millerův integrátor</a> <a href="#k04-derivator">2. Derivační zesilovač</a> <a href="#k04-usmerneni">3. Přesné usměrnění malých signálů</a> <a href="#exam06q4">4. Vrcholový detektor se superdiodou</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 03 · Napájení a zdroje referenčního napětí, snímky 3–24.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-02">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-04">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-04"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 04</span><h2>Integrační a derivační zesilovače, usměrňovače a detektory</h2><p>Kondenzátor ve zpětné vazbě umí sčítat účinek napětí v čase. Na vstupu umožňuje měřit rychlost změny. V kombinaci s diodou tvoří paměť, která zaznamená nejvyšší dosaženou hodnotu analogového signálu.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-03">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-05">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k04-integrator">1. Millerův integrátor</a> <a href="#k04-derivator">2. Derivační zesilovač</a> <a href="#k04-usmerneni">3. Přesné usměrnění malých signálů</a> <a href="#exam06q4">4. Vrcholový detektor se superdiodou</a></nav>
 
 <section id="k04-integrator"><h3>1. Millerův integrátor</h3>
 <p>Integrační zesilovač (integrator) převádí plochu pod vstupním průběhem na změnu napětí. U invertujícího Millerova zapojení vede vstup přes rezistor <i>R</i> do invertujícího uzlu. Výstup je k témuž uzlu připojen přes kondenzátor <i>C</i>. Dokud pracuje operační zesilovač (operational amplifier, OZ) v lineárním režimu, záporná zpětná vazba udržuje oba vstupy skoro na stejném potenciálu. Na neinvertujícím vstupu je potenciál země a v invertujícím uzlu vzniká virtuální zem (virtual ground).</p>
@@ -1691,7 +1671,7 @@ resize.observe(liveGraph);
 
 </section>
 
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 04 · Integrační a derivační zesilovače, usměrňovače a detektory, snímky 3–19.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-03">← Kapitola 03</a> <a href="#kapitola-05">Kapitola 05 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 04 · Integrační a derivační zesilovače, usměrňovače a detektory, snímky 3–19.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-03">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-05">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
 <script>
 (() => {
 
@@ -1715,8 +1695,8 @@ resize.observe(liveGraph);
 })();
 
 })();
-</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-05"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 05</span><h2>Pasivní, aktivní a antialiasingové filtry</h2><p>Filtr vybírá, které frekvence projdou od snímače dál. Při návrhu se rozhoduje o šířce užitečného pásma, potlačení rušení a vlivu filtru na tvar biosignálu. Před převodníkem má filtr i ochrannou úlohu, protože omezuje překrývání spekter při vzorkování.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-04">← Kapitola 04</a> <a href="#kapitola-06">Kapitola 06 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k05-typy-filtru">1. Čtyři druhy filtrů a jejich charakteristiky</a> <a href="#k05-rad-a-strmost">2. Od impedance k přenosu a řádu</a> <a href="#k05-aktivni-filtry">3. Aktivní filtry a volba topologie</a> <a href="#k05-pasmove-filtry">4. Pásmová propust a zádrž</a> <a href="#k05-antialiasing">5. Antialiasing a volba aproximace</a></nav>
+</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-05"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 05</span><h2>Pasivní, aktivní a antialiasingové filtry</h2><p>Filtr vybírá, které frekvence projdou od snímače dál. Při návrhu se rozhoduje o šířce užitečného pásma, potlačení rušení a vlivu filtru na tvar biosignálu. Před převodníkem má filtr i ochrannou úlohu, protože omezuje překrývání spekter při vzorkování.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-04">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-06">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k05-typy-filtru">1. Čtyři druhy filtrů a jejich charakteristiky</a> <a href="#k05-rad-a-strmost">2. Od impedance k přenosu a řádu</a> <a href="#k05-aktivni-filtry">3. Aktivní filtry a volba topologie</a> <a href="#k05-pasmove-filtry">4. Pásmová propust a zádrž</a> <a href="#k05-antialiasing">5. Antialiasing a volba aproximace</a></nav>
 
 <section id="k05-typy-filtru"><h3>1. Čtyři druhy filtrů a jejich charakteristiky</h3>
 <p>Dolní propust (low-pass filter, DP) zachovává nízké frekvence, například pomalou část biosignálu. Horní propust (high-pass filter, HP) potlačí stejnosměrnou složku a pomalý drift. Pásmová propust (band-pass filter, PP) vybírá určitý interval frekvencí. Pásmová zádrž (band-stop filter, PZ) tento interval naopak potlačuje. Úzká zádrž se označuje jako zářez (notch), například na 50 Hz.</p>
@@ -1743,13 +1723,7 @@ resize.observe(liveGraph);
 <div class="formula" tabindex="0" aria-label="Vzorec · vodorovný posuv" role="group">H(s) = [1/(sC)] / [R + 1/(sC)] = 1/(1 + sRC)</div>
 <p>Časová konstanta <i>RC</i> je v sekundách. Pro ω<i>RC</i> = 1 je |<i>H</i>| = 1/√2 a mezní frekvence <i>f</i><sub>c</sub> = 1/(2π<i>RC</i>) v Hz. Je-li v sérii kondenzátor a na výstupu odpor proti zemi, vyjde HP <i>H</i>(<i>s</i>) = <i>sRC</i>/(1 + <i>sRC</i>).</p>
 <p>Řád filtru (filter order) je stupeň jmenovatele po vykrácení společných činitelů s čitatelem. U DP s konstantním čitatelem mění každý pól strmost asymptoty o −20 dB/dekádu, tedy −6,0206 dB/oktávu. Tato asymptota platí vysoko nad mezní frekvencí. U typické HP naopak na nízkofrekvenční straně přidává každá nula v počátku +20 dB/dekádu. U pásmové propusti se celkový řád a strmost jednoho konkrétního okraje určují samostatně podle mocnin čitatele a jmenovatele.</p>
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrola strmosti ze snímků</summary>
-<div>
-<p>Poměr frekvencí 10 : 1 odpovídá log<sub>2</sub>(10) = 3,3219 oktávám. Proto 6 dB/oktávu odpovídá 19,93 dB/dekádu a 6,0206 dB/oktávu odpovídá 20 dB/dekádu. Snímky 7–8 přisuzují tuto asymptotu horní propusti druhého řádu. Běžná dvoupólová HP se dvěma nulami v počátku má na nízkých frekvencích modul úměrný <i>f</i>² a tedy +40 dB/dekádu (+12,04 dB/oktávu). Hodnota −3,01 dB u meze je pokles přenosu v bodě. Strmost se udává jako změna dB na interval logaritmické osy. V okolí mezní frekvence se skutečná křivka od asymptoty odchyluje.</p>
-</div>
-</details>
-
+<p>Poměr frekvencí 10 : 1 odpovídá log<sub>2</sub>(10) = 3,3219 oktávám. Proto 6 dB/oktávu odpovídá 19,93 dB/dekádu a 6,0206 dB/oktávu odpovídá 20 dB/dekádu. Běžná dvoupólová HP se dvěma nulami v počátku má na nízkých frekvencích modul úměrný <i>f</i>² a tedy +40 dB/dekádu (+12,04 dB/oktávu). Hodnota −3,01 dB u meze je pokles přenosu v bodě. Strmost se udává jako změna dB na interval logaritmické osy. V okolí mezní frekvence se skutečná křivka od asymptoty odchyluje.</p>
 <details class="question-answer chapter-detail">
 <summary>Příklad · dva navázané RC články</summary>
 <div>
@@ -1814,8 +1788,8 @@ resize.observe(liveGraph);
 </details>
 <p>Viz také <a href="#kapitola-07">kapitola 07 o převodu</a>.</p>
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 05 · Pasivní, aktivní a antialiasingové filtry, snímky 3–31.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-04">← Kapitola 04</a> <a href="#kapitola-06">Kapitola 06 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-06"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 06</span><h2>Omezovače, komparátory a Flash ADC</h2><p>Omezovač (limiter) zastaví napětí na nastavené úrovni. Komparátor (comparator) místo samotného napětí poskytne rozhodnutí, zda byl překročen práh. Paralelní analogově-digitální převodník (flash analog-to-digital converter, Flash ADC) získá několik bitů tím, že porovná jediný vstup s mnoha prahy současně.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-05">← Kapitola 05</a> <a href="#kapitola-07">Kapitola 07 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k06-omezovace">Precizní a oboustranný omezovač</a> <a href="#k06-komparator">Komparátor a falešná překlopení</a> <a href="#k06-schmitt">Schmittův klopný obvod</a> <a href="#k06-amplitudovy-selektor">Amplitudový selektor</a> <a href="#k06-flash">Vzorkování, kvantování a Flash ADC</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 05 · Pasivní, aktivní a antialiasingové filtry, snímky 3–31.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-04">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-06">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-06"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 06</span><h2>Omezovače, komparátory a Flash ADC</h2><p>Omezovač (limiter) zastaví napětí na nastavené úrovni. Komparátor (comparator) místo samotného napětí poskytne rozhodnutí, zda byl překročen práh. Paralelní analogově-digitální převodník (flash analog-to-digital converter, Flash ADC) získá několik bitů tím, že porovná jediný vstup s mnoha prahy současně.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-05">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-07">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k06-omezovace">Precizní a oboustranný omezovač</a> <a href="#k06-komparator">Komparátor a falešná překlopení</a> <a href="#k06-schmitt">Schmittův klopný obvod</a> <a href="#k06-amplitudovy-selektor">Amplitudový selektor</a> <a href="#k06-flash">Vzorkování, kvantování a Flash ADC</a></nav>
 
 <section id="k06-omezovace">
 <h3>Precizní a oboustranný omezovač</h3>
@@ -1829,13 +1803,7 @@ resize.observe(liveGraph);
 <h3>Komparátor a falešná překlopení</h3>
 
 <p>Znaménko rozdílu u<sub>+</sub> − u<sub>−</sub> určuje ustálený výstup. Kladný rozdíl tlačí výstup k horní saturaci (saturation) U<sub>OH</sub>, záporný k dolní U<sub>OL</sub>. Pro pomalý rozdílový vstup lze přenos modelovat jako A<sub>0</sub>(u<sub>+</sub> − u<sub>−</sub>) omezený mezi těmito dvěma napětími, kde A<sub>0</sub> je zesílení otevřené smyčky ve V/V. Těsně u nuly o skutečném výsledku rozhoduje také vstupní offset a šum. U rychlého děje záleží na propagačním zpoždění (propagation delay), přeběhu a případném zotavení ze saturace.</p>
-<details class="question-answer chapter-detail slide-check">
-<summary>Čtení slajdů · falešná překlopení komparátoru</summary>
-<div>
-<p class="note"><strong>Čtení sn. 9.</strong> Znázorněné vícenásobné překlopení nastává, když šum posílá u<sub>i</sub> opakovaně přes stejný práh. Řízená hystereze s oddělenými prahy tento jev potlačí. Omezovací můstek ze sn. 10 může nastavit velikost vnějšího výstupního napětí pro obě polarity na přibližně U<sub>Z</sub> + 2U<sub>D</sub> a sériový odpor omezuje proud do můstku.</p>
-</div>
-</details>
-
+<p>Komparátor může překlopit několikrát za sebou, když šum posílá u<sub>i</sub> opakovaně přes stejný práh. Řízená hystereze s oddělenými prahy tento jev potlačí. Omezovací můstek ze sn. 10 může nastavit velikost vnějšího výstupního napětí pro obě polarity na přibližně U<sub>Z</sub> + 2U<sub>D</sub> a sériový odpor omezuje proud do můstku.</p>
 </section>
 
 <section id="k06-schmitt">
@@ -1875,13 +1843,7 @@ resize.observe(liveGraph);
 <h3>Amplitudový selektor</h3>
 
 <p>Amplitudový selektor (maximum selector) vede výstupy OZ přes diody do společného uzlu se zatěžovacím odporem k zemi. Uzel je současně připojen ke všem invertujícím vstupům. Při kladném nejvyšším vstupu a dostatečném napájecím rozkmitu vede dioda vítězné větve. Vodivá dioda uzavírá zápornou zpětnou vazbu svého OZ. Napětí na společném uzlu se pak přiblíží nejvyššímu okamžitému vstupnímu napětí. Výstupy ostatních OZ klesnou na nízkou úroveň a jejich diody přestanou vést. Pro 3 V, 5 V a 2 V vítězí druhá větev.</p>
-<details class="question-answer chapter-detail slide-check">
-<summary>Oprava slajdu · amplitudový selektor</summary>
-<div>
-<p class="note"><strong>Oprava sn. 15.</strong> Ve stabilním stavu je na společném uzlu přibližně 5 V a před vodivou diodou D<sub>2</sub> přibližně 5 V + U<sub>D2</sub>. Kdyby uzel zůstal na 5 V − U<sub>D2</sub> podle popisku snímku, OZ by viděl kladný rozdíl vstupů U<sub>D2</sub> a svůj výstup dále zvyšoval. Při všech záporných vstupech zobrazená polarita diod nedovolí sledovat záporné maximum a zatěžovací odpor stáhne volný uzel k nule.</p>
-</div>
-</details>
-
+<p>V příkladu ze snímku 15 je v ustáleném stavu na společném uzlu přibližně 5 V a před vodivou diodou D<sub>2</sub> přibližně 5 V + U<sub>D2</sub>. Při všech záporných vstupech zobrazená polarita diod nedovolí sledovat záporné maximum a zatěžovací odpor stáhne volný uzel k nule.</p>
 </section>
 
 <section id="k06-flash">
@@ -1909,8 +1871,8 @@ resize.observe(liveGraph);
 </details>
 <p>Srovnání s úspornějšími typy převodníků přináší <a href="#kapitola-07">kapitola 07</a>. Podmínky vzorkování navazují na <a href="#vzorkovani">kapitolu 01</a>.</p>
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 06 · Omezovače, komparátory a Flash ADC, snímky 3–22.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-05">← Kapitola 05</a> <a href="#kapitola-07">Kapitola 07 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-07"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 07</span><h2>Digitálně-analogový převod a architektury ADC</h2><p>Převodník může porovnat vstup s mnoha prahy najednou, měřit dobu nabíjení nebo postupně hledat jeho hodnotu. Volba architektury určuje, kolik prvků obvod potřebuje, jak dlouho převádí a odkud se bere jeho chyba. Digitálně-analogový převodník (digital-to-analog converter, DAC) poskytuje přesnou zkušební úroveň pro několik těchto metod.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-06">← Kapitola 06</a> <a href="#kapitola-08">Kapitola 08 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k07-dac">DAC s binárními vahami a žebříčkem R–2R</a> <a href="#k07-half-flash">Half-Flash ADC</a> <a href="#k07-integracni-adc">Integrační ADC s jednoduchou a dvojitou rampou</a> <a href="#k07-counter-tracking">Čítačový a sledovací převodník</a> <a href="#k07-sar">Převodník s postupnou aproximací</a> <a href="#k07-sigma-delta-pcm">Převzorkování u sigma–delta a reprezentace PCM</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 06 · Omezovače, komparátory a Flash ADC, snímky 3–22.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-05">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-07">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-07"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 07</span><h2>Digitálně-analogový převod a architektury ADC</h2><p>Převodník může porovnat vstup s mnoha prahy najednou, měřit dobu nabíjení nebo postupně hledat jeho hodnotu. Volba architektury určuje, kolik prvků obvod potřebuje, jak dlouho převádí a odkud se bere jeho chyba. Digitálně-analogový převodník (digital-to-analog converter, DAC) poskytuje přesnou zkušební úroveň pro několik těchto metod.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-06">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-08">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k07-dac">DAC s binárními vahami a žebříčkem R–2R</a> <a href="#k07-half-flash">Half-Flash ADC</a> <a href="#k07-integracni-adc">Integrační ADC s jednoduchou a dvojitou rampou</a> <a href="#k07-counter-tracking">Čítačový a sledovací převodník</a> <a href="#k07-sar">Převodník s postupnou aproximací</a> <a href="#k07-sigma-delta-pcm">Převzorkování u sigma–delta a reprezentace PCM</a></nav>
 
 <section id="k07-dac">
 <h3>DAC s binárními vahami a žebříčkem R–2R</h3>
@@ -1972,12 +1934,6 @@ resize.observe(liveGraph);
 </figure>
 </div>
 </details>
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrola slajdů · počáteční napětí dvojité rampy</summary>
-<div>
-<p class="note"><strong>Čtení sn. 14.</strong> Po přepnutí má integrátor počáteční napětí U<sub>INIT</sub> = −u<sub>i</sub>T<sub>1</sub>/(RC). Je to výstup první integrace na dolním konci rampy. Dosazení nezměněného kladného u<sub>i</sub> z popisku snímku by dalo chybnou polaritu i dobu návratu.</p>
-</div>
-</details>
 
 </section>
 
@@ -2013,8 +1969,8 @@ resize.observe(liveGraph);
 <ol></ol>
 </div>
 
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrolní přepočet dob na sn. 23–24</summary>
+<details class="question-answer chapter-detail">
+<summary>Řešený příklad · doba převodu při 10 MHz</summary>
 <div>
 <p>Pro f<sub>CLK</sub> = 10 MHz je T<sub>CLK</sub> = 100 ns = 0,1 µs. Počet taktů se násobí touto dobou:</p>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Tabulka · vodorovný posuv">
@@ -2023,7 +1979,6 @@ resize.observe(liveGraph);
 <tbody><tr><td>12 bitů</td><td>4&nbsp;095 · 0,1 µs = 409,5 µs</td><td><strong>12 · 0,1 µs = 1,2 µs</strong></td></tr><tr><td>16 bitů</td><td>65&nbsp;535 · 0,1 µs = 6&nbsp;553,5 µs ≈ 6,55 ms</td><td><strong>16 · 0,1 µs = 1,6 µs</strong></td></tr></tbody>
 </table>
 </div>
-<p class="note"><strong>Oprava sn. 23–24.</strong> Časy SAR 12 µs a 16 µs na snímcích jsou pro zadaný takt o řád příliš velké. Na sn. 24 patří do součinu 16 taktů. Uvedená dvanáctka patří k předchozímu příkladu.</p>
 </div>
 </details>
 </section>
@@ -2034,7 +1989,7 @@ resize.observe(liveGraph);
 <p>Sigma–delta ADC (sigma–delta ADC, ΣΔ ADC) vzorkuje rychleji, než vyžaduje výstupní šířka pásma. Typický modulátor integruje rozdíl mezi vstupem a zpětnovazebním DAC a kvantuje jej malým počtem bitů. Zpětná vazba formuje kvantizační šum (noise shaping) směrem k vyšším frekvencím. Digitální dolní propust potlačí vysokofrekvenční složky a decimace (decimation) sníží frekvenci výstupních vzorků. Výsledkem může být vysoké rozlišení v úzkém pásmu za cenu prodlevy filtru.</p>
 <p>Pulzně kódová modulace (pulse-code modulation, PCM) reprezentuje jednotlivé vzorky digitálními slovy po vzorkování, kvantování a kódování. Například 16 bitů při 1&nbsp;000 vzorcích/s vytváří 16 kbit/s na kanál před přidáním rámcové režie. Více toků může sdílet linku časovým multiplexem popsaným v <a href="#kapitola-08">kapitole 08</a>.</p>
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 07 · Digitálně-analogový převod a architektury ADC, snímky 3–24.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-06">← Kapitola 06</a> <a href="#kapitola-08">Kapitola 08 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 07 · Digitálně-analogový převod a architektury ADC, snímky 3–24.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-06">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-08">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
 <script>
 (() => {
 
@@ -2067,8 +2022,8 @@ resize.observe(liveGraph);
 })();
 
 })();
-</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-08"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 08</span><h2>Multiplexace signálů</h2><p>Chceme-li poslat záznamy z několika elektrod jednou linkou, musíme přijímači umožnit poznat, ke kterému kanálu každý údaj patří. Multiplexace (multiplexing) skládá více signálů do jednoho přenosu. Kanály lze rozlišit například podle času, frekvence nebo vlnové délky.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-07">← Kapitola 07</a> <a href="#kapitola-09">Kapitola 09 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#exam08q3">Teoretická úloha · časový a frekvenční multiplex</a> <a href="#k08-wdm">Vlnový multiplex ve vlákně</a> <a href="#k08-analogovy-mux">Analogový MUX se zkratováním nezvolených vstupů</a> <a href="#k08-digitalni-mux">Digitální selektor a distributor</a></nav>
+</script></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-08"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 08</span><h2>Multiplexace signálů</h2><p>Chceme-li poslat záznamy z několika elektrod jednou linkou, musíme přijímači umožnit poznat, ke kterému kanálu každý údaj patří. Multiplexace (multiplexing) skládá více signálů do jednoho přenosu. Kanály lze rozlišit například podle času, frekvence nebo vlnové délky.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-07">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-09">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#exam08q3">Teoretická úloha · časový a frekvenční multiplex</a> <a href="#k08-wdm">Vlnový multiplex ve vlákně</a> <a href="#k08-analogovy-mux">Analogový MUX se zkratováním nezvolených vstupů</a> <a href="#k08-digitalni-mux">Digitální selektor a distributor</a></nav>
 
 <section id="exam08q3" class="exam">
 <h3>Teoretická úloha · časový a frekvenční multiplex</h3>
@@ -2153,17 +2108,11 @@ resize.observe(liveGraph);
 </table>
 </div>
 <p>Symbol × znamená libovolný stav. Při A = 0, B = 1 a S = 0 dostáváme Z = (0 ∧ 0) ∨ (1 ∧ 1) = 1. Selektor s m bity rozlišuje 2<sup>m</sup> adres. U DEMUX je adresa společná pro převod jediného datového vstupu D na vybraný výstup. Pro adresu AB = 10 platí Z<sub>2</sub> = D ∧ A ∧ ¬B = D, ostatní tři adresové součiny jsou nulové. Dva synchronizované dvoubitové čítače mohou při cyklu 00, 01, 10, 11 přidělovat čtyři stejně dlouhé sloty.</p>
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrola slajdů · výstupy digitálního demultiplexoru</summary>
-<div>
-<p class="note"><strong>Kontrola sn. 24.</strong> Tabulka přednášky používá A jako nejvyšší bit adresy. V kresbě je prostřední dvojice vývodů Z<sub>1</sub> a Z<sub>2</sub> prohozena vůči tabulce. Podle její konvence patří Z<sub>1</sub> adrese 01 (¬A ∧ B) a Z<sub>2</sub> adrese 10 (A ∧ ¬B).</p>
-</div>
-</details>
 
 <p class="note"><strong>Čtení logických značek.</strong> NOT převrací stav. AND je 1, když jsou oba vstupy 1, OR když je 1 alespoň jeden a XOR když jsou různé. NAND a NOR jsou negované AND a OR. Pro MUX je funkční kontrolou právě jedna aktivní větev výběru pro každou platnou adresu.</p>
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 08 · Multiplexace signálů, snímky 3–26.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-07">← Kapitola 07</a> <a href="#kapitola-09">Kapitola 09 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-09"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 09</span><h2>Galvanické oddělení signálu</h2><p>Galvanická bariéra dovoluje přenést informaci nebo energii mezi dvěma obvody, přestože každý má vlastní referenční zem. V měřicím řetězci může omezit nežádoucí vyrovnávací proudy a přerušit zemní smyčku.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-08">← Kapitola 08</a> <a href="#kapitola-10">Kapitola 10 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k09-bariera">Proč a kde oddělovat</a> <a href="#k09-vazby">Transformátorová, kapacitní a optická vazba</a> <a href="#k09-linearni">Optický izolační zesilovač se dvěma fotodiodami</a> <a href="#k09-pwm">Analogová informace přenesená šířkou pulzu</a> <a href="#k09-energie">Izolovaný přenos napájení</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 08 · Multiplexace signálů, snímky 3–26.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-07">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-09">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-09"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 09</span><h2>Galvanické oddělení signálu</h2><p>Galvanická bariéra dovoluje přenést informaci nebo energii mezi dvěma obvody, přestože každý má vlastní referenční zem. V měřicím řetězci může omezit nežádoucí vyrovnávací proudy a přerušit zemní smyčku.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-08">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-10">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k09-bariera">Proč a kde oddělovat</a> <a href="#k09-vazby">Transformátorová, kapacitní a optická vazba</a> <a href="#k09-linearni">Optický izolační zesilovač se dvěma fotodiodami</a> <a href="#k09-pwm">Analogová informace přenesená šířkou pulzu</a> <a href="#k09-energie">Izolovaný přenos napájení</a></nav>
 
 <section id="k09-bariera"><h3>Proč a kde oddělovat</h3>
 <p>Při sdílené zemi vzniká vodivá cesta mezi obvody A a B. Rozdíl jejich potenciálů pak může vyvolat proud a rušení. To platí zvlášť tehdy, když více vodivých spojení vytvoří zemní smyčku (ground loop). Galvanické oddělení (galvanic isolation) přeruší přímou vodivou cestu mezi obvody. Přes izolační bariéru (isolation barrier) se signál přenáší například elektromagnetickým polem nebo světlem.</p>
@@ -2221,8 +2170,8 @@ resize.observe(liveGraph);
 <p>Přednáška ukazuje oddělený DC/DC měnič DCR021205, izolační zesilovač HCPL-7800 s převodem sigma–delta a obvod napájení po ethernetu (Power over Ethernet, PoE) se třemi referencemi, ukostřením a dvěma signálovými zeměmi. Topologie měničů a řízení napájení rozebírá <a href="#kapitola-11">kapitola 11</a>.</p>
 
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 09 · Galvanické oddělení signálu, snímky 3–23.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-08">← Kapitola 08</a> <a href="#kapitola-10">Kapitola 10 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-10"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 10</span><h2>Modulace a přenos signálu</h2><p>Nosná vlna přenáší informaci tak, že měníme její amplitudu, frekvenci nebo fázi. Ze spektra amplitudové modulace lze přímo vyčíst šířku obsazeného pásma i to, na které složky připadá vysílací výkon.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-09">← Kapitola 09</a> <a href="#kapitola-11">Kapitola 11 →</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k10-rf">Od měřeného signálu k rádiovému spoji</a> <a href="#k10-am">Amplitudová modulace a vznik dvou pásem</a> <a href="#exam06q3">Teoretická úloha · AM, SSB a SSB-SC</a> <a href="#k10-angle">Frekvenční a fázová modulace</a> <a href="#k10-qam">Digitální modulace a konstelační diagram</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 09 · Galvanické oddělení signálu, snímky 3–23.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-08">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-10">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-10"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 10</span><h2>Modulace a přenos signálu</h2><p>Nosná vlna přenáší informaci tak, že měníme její amplitudu, frekvenci nebo fázi. Ze spektra amplitudové modulace lze přímo vyčíst šířku obsazeného pásma i to, na které složky připadá vysílací výkon.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-09">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-11">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k10-rf">Od měřeného signálu k rádiovému spoji</a> <a href="#k10-am">Amplitudová modulace a vznik dvou pásem</a> <a href="#exam06q3">Teoretická úloha · AM, SSB a SSB-SC</a> <a href="#k10-angle">Frekvenční a fázová modulace</a> <a href="#k10-qam">Digitální modulace a konstelační diagram</a></nav>
 
 <section id="k10-rf"><h3>Od měřeného signálu k rádiovému spoji</h3>
 <p>Rádiový přenos (radio frequency transmission, RF) využívá elektromagnetické vlnění. Ve vakuu je vlnová délka λ = c/f, kde c ≈ 3,00 × 10<sup>8</sup> m/s a f je frekvence v Hz. Na 2,4 GHz vychází λ ≈ 0,125 m. Frekvence spoje tak určuje například řád rozměrů antény. Pro rádiový přenos se používají rádiové a mikrovlnné oblasti, pro optický přenos například viditelná a infračervená oblast.</p>
@@ -2243,12 +2192,6 @@ resize.observe(liveGraph);
 </div>
 </details>
 <p>Pro celé modulační pásmo s nejvyšší frekvencí B vzniknou po obou stranách f<sub>c</sub> jeho kopie. Dolní postranní pásmo (lower sideband, LSB) je spektrálně převrácené. Horní postranní pásmo (upper sideband, USB) zachovává pořadí modulačních frekvencí. Dvoupásmová AM (double sideband, DSB) sahá od f<sub>c</sub> − B do f<sub>c</sub> + B a zabírá šířku 2B.</p>
-<details class="question-answer chapter-detail slide-check">
-<summary>Kontrola slajdů · nosná v rovnici AM</summary>
-<div>
-<div class="note"><strong>Kontrola rovnice ze snímku 11.</strong> V uvedeném mezikroku chybí konstanta 1 v amplitudové závorce. Samotné násobení nosné tónem dává součtovou a rozdílovou složku. Explicitní nosná uvedená v rozvinutém výrazu vznikne až po přidání jedničky.</div>
-</div>
-</details>
 
 <p>Pro μ = 1 se obálka právě dotkne nuly. Při μ &gt; 1 se mění znaménko amplitudové závorky. Při detekci obálky (envelope detection) proto vzniká zkreslení. Dioda v jednoduchém přijímači usměrní RF signál. Kondenzátor zapojený paralelně k odporu potlačí nosnou a sleduje pomalejší obálku. Časová konstanta RC musí být dost dlouhá vůči periodě nosné a dost krátká vůči změnám obálky.</p>
 
@@ -2304,8 +2247,8 @@ resize.observe(liveGraph);
 
 <p>Viz také <a href="#kapitola-08">kapitola 08</a>.</p>
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 10 · Modulace a přenos signálu, snímky 3–40.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-09">← Kapitola 09</a> <a href="#kapitola-11">Kapitola 11 →</a> <a href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-11"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 11</span><h2>Napájecí zdroje</h2><p>Zdroj musí dodat stabilní napětí nebo proud i při změnách odběru. Při měření biosignálů záleží také na šumu a zvlnění. U bateriových přístrojů je důležitá účinnost. Ve větším systému záleží i na pořadí zapínání jednotlivých větví.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-10">← Kapitola 10</a> <a href="#zkousky">Teoretické úlohy</a></nav>
-<div class="detail-controls" hidden><button type="button">Rozbalit vše</button></div><div class="lesson-body"><nav class="local-toc" aria-label="Části kapitoly"><a href="#k11-parametry">Napětí, příkon a kvalita napájení</a> <a href="#k11-linearni">Lineární regulátory napětí</a> <a href="#k11-spinane">Spínané DC/DC měniče</a> <a href="#k11-acdc">Síťové AC/DC zdroje</a> <a href="#k11-proud">Zdroj konstantního proudu</a> <a href="#k11-rizeni">Řízení napájení a speciální aplikace</a></nav>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 10 · Modulace a přenos signálu, snímky 3–40.</p><p>Úlohy a překreslené náčrty vycházejí z <a href="#puvod-uloh">původních zadání</a>.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-09">← Předchozí kapitola</a><a class="chapter-button" href="#kapitola-11">Další kapitola →</a><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article><article class="lesson workspace-view" data-view="chapter" id="kapitola-11"><header><div><span class="course">MPC-SAD · PŘEDNÁŠKA 11</span><h2>Napájecí zdroje</h2><p>Zdroj musí dodat stabilní napětí nebo proud i při změnách odběru. Při měření biosignálů záleží také na šumu a zvlnění. U bateriových přístrojů je důležitá účinnost. Ve větším systému záleží i na pořadí zapínání jednotlivých větví.</p></div></header><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-10">← Předchozí kapitola</a><span class="chapter-button" aria-disabled="true">Další kapitola →</span><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav>
+<div class="lesson-body"><nav class="local-toc chapter-toc" aria-label="Části kapitoly"><a href="#k11-parametry">Napětí, příkon a kvalita napájení</a> <a href="#k11-linearni">Lineární regulátory napětí</a> <a href="#k11-spinane">Spínané DC/DC měniče</a> <a href="#k11-acdc">Síťové AC/DC zdroje</a> <a href="#k11-proud">Zdroj konstantního proudu</a> <a href="#k11-rizeni">Řízení napájení a speciální aplikace</a></nav>
 
 <section id="k11-parametry"><h3>Napětí, příkon a kvalita napájení</h3>
 <p>Výstupní napětí (output voltage) U<sub>out</sub> měříme ve voltech, výstupní proud (output current) I<sub>out</sub> v ampérech. Pro ustálené stejnosměrné napájení platí P<sub>out</sub> = U<sub>out</sub>I<sub>out</sub> a P<sub>in</sub> = U<sub>in</sub>I<sub>in</sub>, oba výkony ve wattech. Účinnost (efficiency) η = P<sub>out</sub>/P<sub>in</sub> je bezrozměrná, ztrátový výkon P<sub>z</sub> = P<sub>in</sub> − P<sub>out</sub> se mění převážně v teplo.</p>
@@ -2384,7 +2327,7 @@ resize.observe(liveGraph);
 </ul>
 
 </section>
-<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 11 · Napájecí zdroje, snímky 3–50.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-10">← Kapitola 10</a> <a href="#zkousky">Teoretické úlohy</a></nav></article></main>
+<details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 11 · Napájecí zdroje, snímky 3–50.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a class="chapter-button" href="#kapitola-10">← Předchozí kapitola</a><span class="chapter-button" aria-disabled="true">Další kapitola →</span><a class="chapter-button" href="#prehled">Přehled</a><a class="chapter-button" href="#zkousky">Teoretické úlohy</a></nav></article></main>
 </div>
 <script src="guide.js" defer></script>
 </body></html>

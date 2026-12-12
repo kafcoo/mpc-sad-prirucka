@@ -5,18 +5,74 @@ const navigation = document.querySelector('.site-nav');
 const chapterSidebar = document.querySelector('.chapter-sidebar');
 const views = [...guide.children].filter(element => element.matches('.workspace-view'));
 const overview = document.getElementById('prehled');
-const chapterLinks = [...chapterSidebar.querySelectorAll('a[href^="#kapitola-"]')];
-const chapters = chapterLinks.map(link => document.getElementById(link.hash.slice(1)));
 const activeChapter = navigation.querySelector('.active-chapter');
 const panels = navigation.querySelectorAll('.nav-panel');
 const contentsLinks = [...document.querySelectorAll('.chapter-list a, .chapter-picker a')];
+const sectionMenus = new Map();
+for (const view of views) {
+  const toc = view.querySelector('.chapter-toc');
+  if (!toc) continue;
+  const menus = contentsLinks.filter(link => link.hash === `#${view.id}`).map(chapterLink => {
+    const list = document.createElement('ul');
+    list.className = 'chapter-sections';
+    list.hidden = true;
+    for (const link of toc.querySelectorAll('a')) {
+      const row = document.createElement('li');
+      row.append(link.cloneNode(true));
+      list.append(row);
+    }
+    chapterLink.after(list);
+    return list;
+  });
+  sectionMenus.set(view, menus);
+  toc.hidden = true;
+}
+
 let currentView;
+let lastSection;
+let sectionUpdatePending = false;
+
+function updateSection() {
+  sectionUpdatePending = false;
+  const menus = sectionMenus.get(currentView);
+  if (!menus) return;
+  const readingLine = navigation.getBoundingClientRect().bottom + 28;
+  const links = [...menus[0].querySelectorAll('a')];
+  const atBottom = window.scrollY > 0 &&
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const section = (atBottom ? links.at(-1) : links.findLast(link =>
+    document.getElementById(link.hash.slice(1)).getBoundingClientRect().top <= readingLine))?.hash;
+  if (lastSection === section) return;
+  lastSection = section;
+  for (const menu of menus) {
+    for (const link of menu.querySelectorAll('a')) {
+      if (link.hash === section) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+}
+
+function queueSectionUpdate() {
+  if (sectionUpdatePending) return;
+  sectionUpdatePending = true;
+  setTimeout(updateSection, 30);
+}
+
+window.addEventListener('scroll', queueSectionUpdate, {passive: true});
+window.addEventListener('resize', queueSectionUpdate);
+guide.addEventListener('toggle', queueSectionUpdate, true);
 
 function showView(view) {
   if (view === currentView) return;
   for (const page of views) page.hidden = page !== view;
 
+  for (const menu of sectionMenus.get(currentView) || []) {
+    menu.hidden = true;
+    menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  }
   currentView = view;
+  lastSection = undefined;
+  for (const menu of sectionMenus.get(view) || []) menu.hidden = false;
   const activeId = view.dataset.view === 'exam' ? 'zkousky' : view.id;
   for (const link of contentsLinks) {
     if (link.hash === `#${activeId}`) link.setAttribute('aria-current', 'location');
@@ -24,6 +80,16 @@ function showView(view) {
   }
   activeChapter.textContent = view.dataset.view === 'chapter' ? `· ${view.id.slice(-2)}` : '';
   const title = view.querySelector('h1, h2');
+  const chapterMenu = sectionMenus.get(view)?.[0];
+  if (chapterMenu && chapterSidebar.clientHeight) {
+    const item = chapterMenu.parentElement;
+    const sidebarBounds = chapterSidebar.getBoundingClientRect();
+    const itemBounds = item.getBoundingClientRect();
+    if (itemBounds.top < sidebarBounds.top || itemBounds.bottom > sidebarBounds.bottom) {
+      chapterSidebar.scrollTop += itemBounds.top - sidebarBounds.top - 58;
+    }
+  }
+  queueSectionUpdate();
   document.title = view === overview ? 'MPC-SAD · Studijní příručka' : `${title.textContent} · MPC-SAD`;
 }
 
@@ -48,28 +114,13 @@ function reveal(target) {
   }
 }
 
-const explanations = new Map(
-  [...guide.querySelectorAll('[data-explanation]')].map(link => [link.dataset.explanation, link.hash.slice(1)])
-);
-
-const returnLink = document.createElement('a');
-returnLink.className = 'exam-return';
-
 function visitFragment(moveFocus = true) {
-  const [targetId, legacyQuestionId] = location.hash.slice(1).split('/');
+  const [targetId] = location.hash.slice(1).split('/');
   const destination = document.getElementById(targetId);
   const target = destination && guide.contains(destination) ? destination : overview;
   showView(target.closest('.workspace-view') || currentView || overview);
   reveal(target);
 
-  const questionId = history.state?.questionId || legacyQuestionId;
-  if (questionId && explanations.get(questionId) === targetId) {
-    returnLink.href = `#${questionId}`;
-    returnLink.textContent = questionId.startsWith('cvik-') ? '← Zpět k příkladu' : '← Zpět k otázce';
-    target.closest('.lesson')?.querySelector('.chapter-nav')?.prepend(returnLink);
-  } else {
-    returnLink.remove();
-  }
   if (moveFocus) focusAndScroll(target);
 }
 
@@ -80,6 +131,7 @@ function focusAndScroll(target) {
   focusTarget.focus({preventScroll: true});
   if (target === currentView || target === guide) window.scrollTo(0, 0);
   else target.scrollIntoView();
+  queueSectionUpdate();
 }
 
 document.addEventListener('click', event => {
@@ -94,11 +146,8 @@ document.addEventListener('click', event => {
     focusAndScroll(link.matches('.skip-link') ? guide : currentView);
     return;
   }
-  if (link.dataset.explanation || link.hash === location.hash) {
+  if (link.hash === location.hash) {
     event.preventDefault();
-    const state = link.dataset.explanation ? {questionId: link.dataset.explanation} : history.state;
-    if (link.hash !== location.hash) history.pushState(state, '', link.hash);
-    else history.replaceState(state, '', link.hash);
     visitFragment();
   }
 });
@@ -137,17 +186,17 @@ function showMatch(index) {
   if (view !== currentView) {
     history.pushState(null, '', `#${view.id}`);
     showView(view);
-    returnLink.remove();
   }
   reveal(group[0]);
   group[0].scrollIntoView({block: 'center', inline: 'nearest'});
   searchStatus.textContent = `${currentMatch + 1} / ${matches.length}`;
+  queueSectionUpdate();
 }
 
 function textRuns() {
   const walker = document.createTreeWalker(guide, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden]:not(.workspace-view), button, output, .controls, .presets, .result, .detail-controls, #peak-graph-caption, #resistance, #peak-reading')
+      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden]:not(.workspace-view), button, output, .controls, .presets, .result, #peak-graph-caption, #resistance, #peak-reading')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -214,24 +263,9 @@ for (const button of stepButtons) {
   button.addEventListener('click', () => showMatch(currentMatch + Number(button.dataset.searchStep)));
 }
 searchPanel.hidden = false;
-
-for (const chapter of chapters) {
-  const toolbar = chapter.querySelector('.detail-controls');
-  const button = toolbar.querySelector('button');
-  const details = [...chapter.querySelectorAll('details')];
-  const allOpen = () => details.every(detail => detail.open);
-  const updateLabel = () => {
-    button.textContent = allOpen() ? 'Sbalit vše' : 'Rozbalit vše';
-  };
-
-  button.addEventListener('click', () => {
-    const open = !allOpen();
-    for (const detail of details) detail.open = open;
-    updateLabel();
-  });
-  chapter.addEventListener('toggle', updateLabel, true);
-  toolbar.hidden = false;
-}
+searchPanel.addEventListener('toggle', () => {
+  if (searchPanel.open) searchInput.focus({preventScroll: true});
+});
 
 let closedForPrint = [];
 window.addEventListener('beforeprint', () => {
