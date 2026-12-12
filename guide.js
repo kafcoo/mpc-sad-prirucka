@@ -2,38 +2,30 @@
 
 const guide = document.getElementById('studijni-prirucka');
 const navigation = document.querySelector('.site-nav');
-const chapterLinks = [...navigation.querySelectorAll('a[href^="#kapitola-"]')];
+const chapterSidebar = document.querySelector('.chapter-sidebar');
+const views = [...guide.children].filter(element => element.matches('.workspace-view'));
+const overview = document.getElementById('prehled');
+const chapterLinks = [...chapterSidebar.querySelectorAll('a[href^="#kapitola-"]')];
 const chapters = chapterLinks.map(link => document.getElementById(link.hash.slice(1)));
 const activeChapter = navigation.querySelector('.active-chapter');
 const panels = navigation.querySelectorAll('.nav-panel');
+const contentsLinks = [...document.querySelectorAll('.chapter-list a, .chapter-picker a')];
+let currentView;
 
-let currentChapter;
-let updateQueued = false;
-function updateChapter() {
-  updateQueued = false;
-  const readingLine = navigation.getBoundingClientRect().bottom + 24;
-  const index = chapters.findIndex(chapter => {
-    const {top, bottom} = chapter.getBoundingClientRect();
-    return top <= readingLine && bottom > readingLine;
-  });
-  const next = chapterLinks[index];
-  if (next === currentChapter) return;
-  currentChapter?.removeAttribute('aria-current');
-  next?.setAttribute('aria-current', 'location');
-  currentChapter = next;
-  activeChapter.textContent = next ? `· ${next.hash.slice(-2)}` : '';
+function showView(view) {
+  if (view === currentView) return;
+  for (const page of views) page.hidden = page !== view;
+
+  currentView = view;
+  const activeId = view.dataset.view === 'exam' ? 'zkousky' : view.id;
+  for (const link of contentsLinks) {
+    if (link.hash === `#${activeId}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  activeChapter.textContent = view.dataset.view === 'chapter' ? `· ${view.id.slice(-2)}` : '';
+  const title = view.querySelector('h1, h2');
+  document.title = view === overview ? 'MPC-SAD · Studijní příručka' : `${title.textContent} · MPC-SAD`;
 }
-
-function queueChapterUpdate() {
-  if (updateQueued) return;
-  updateQueued = true;
-  setTimeout(updateChapter, 30);
-}
-
-window.addEventListener('scroll', queueChapterUpdate, {passive: true});
-window.addEventListener('resize', queueChapterUpdate);
-guide.addEventListener('toggle', queueChapterUpdate, true);
-updateChapter();
 
 for (const panel of panels) {
   panel.addEventListener('toggle', () => {
@@ -63,13 +55,11 @@ const explanations = new Map(
 const returnLink = document.createElement('a');
 returnLink.className = 'exam-return';
 
-function visitFragment() {
+function visitFragment(moveFocus = true) {
   const [targetId, legacyQuestionId] = location.hash.slice(1).split('/');
-  const target = document.getElementById(targetId);
-  if (!target || !guide.contains(target)) {
-    returnLink.remove();
-    return;
-  }
+  const destination = document.getElementById(targetId);
+  const target = destination && guide.contains(destination) ? destination : overview;
+  showView(target.closest('.workspace-view') || currentView || overview);
   reveal(target);
 
   const questionId = history.state?.questionId || legacyQuestionId;
@@ -80,13 +70,16 @@ function visitFragment() {
   } else {
     returnLink.remove();
   }
+  if (moveFocus) focusAndScroll(target);
+}
 
+function focusAndScroll(target) {
   const heading = target.matches('.workspace-view, section, article') ? target.querySelector('h1, h2, h3, h4') : null;
   const focusTarget = heading || (target.matches('details') ? target.querySelector('summary') : target);
   if (!focusTarget.matches('a, button, input, summary')) focusTarget.setAttribute('tabindex', '-1');
   focusTarget.focus({preventScroll: true});
-  target.scrollIntoView();
-  queueChapterUpdate();
+  if (target === currentView || target === guide) window.scrollTo(0, 0);
+  else target.scrollIntoView();
 }
 
 document.addEventListener('click', event => {
@@ -96,6 +89,11 @@ document.addEventListener('click', event => {
   }
   if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
+  if (link.hash === '#studijni-prirucka') {
+    event.preventDefault();
+    focusAndScroll(link.matches('.skip-link') ? guide : currentView);
+    return;
+  }
   if (link.dataset.explanation || link.hash === location.hash) {
     event.preventDefault();
     const state = link.dataset.explanation ? {questionId: link.dataset.explanation} : history.state;
@@ -105,8 +103,8 @@ document.addEventListener('click', event => {
   }
 });
 
-window.addEventListener('hashchange', visitFragment);
-if (location.hash) visitFragment();
+window.addEventListener('hashchange', () => visitFragment());
+visitFragment(Boolean(location.hash));
 
 const searchPanel = document.getElementById('search-panel');
 const searchForm = searchPanel.querySelector('form');
@@ -135,6 +133,12 @@ function showMatch(index) {
   currentMatch = (index + matches.length) % matches.length;
   const group = matches[currentMatch];
   group.forEach(hit => hit.classList.add('is-current'));
+  const view = group[0].closest('.workspace-view');
+  if (view !== currentView) {
+    history.pushState(null, '', `#${view.id}`);
+    showView(view);
+    returnLink.remove();
+  }
   reveal(group[0]);
   group[0].scrollIntoView({block: 'center', inline: 'nearest'});
   searchStatus.textContent = `${currentMatch + 1} / ${matches.length}`;
@@ -143,7 +147,7 @@ function showMatch(index) {
 function textRuns() {
   const walker = document.createTreeWalker(guide, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden], button, output, .controls, .presets, .result, .detail-controls, #peak-graph-caption, #resistance, #peak-reading')
+      return node.parentElement.closest('script, style, svg, nav, noscript, [hidden]:not(.workspace-view), button, output, .controls, .presets, .result, .detail-controls, #peak-graph-caption, #resistance, #peak-reading')
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     }
   });

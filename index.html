@@ -368,6 +368,24 @@ details.source p { margin: .4rem 0 0; }
     <a class="to-top" href="#studijni-prirucka">↑ Nahoru</a>
   </div>
 </nav>
+<div class="reading-layout">
+  <nav class="chapter-sidebar" aria-label="Kapitoly příručky">
+      <ul class="chapter-list">
+        <li><a href="#prehled">Obsah kurzu</a></li>
+        <li><a href="#kapitola-01"><span class="chapter-number" aria-hidden="true">01</span>Signál a akviziční cesta</a></li>
+        <li><a href="#kapitola-02"><span class="chapter-number" aria-hidden="true">02</span>Úprava signálu</a></li>
+        <li><a href="#kapitola-03"><span class="chapter-number" aria-hidden="true">03</span>Napájení a zdroje referenčního napětí</a></li>
+        <li><a href="#kapitola-04"><span class="chapter-number" aria-hidden="true">04</span>Integrační a derivační zesilovače, usměrňovače a detektory</a></li>
+        <li><a href="#kapitola-05"><span class="chapter-number" aria-hidden="true">05</span>Pasivní, aktivní a antialiasingové filtry</a></li>
+        <li><a href="#kapitola-06"><span class="chapter-number" aria-hidden="true">06</span>Omezovače, komparátory a Flash ADC</a></li>
+        <li><a href="#kapitola-07"><span class="chapter-number" aria-hidden="true">07</span>Digitálně-analogový převod a architektury ADC</a></li>
+        <li><a href="#kapitola-08"><span class="chapter-number" aria-hidden="true">08</span>Multiplexace signálů</a></li>
+        <li><a href="#kapitola-09"><span class="chapter-number" aria-hidden="true">09</span>Galvanické oddělení signálu</a></li>
+        <li><a href="#kapitola-10"><span class="chapter-number" aria-hidden="true">10</span>Modulace a přenos signálu</a></li>
+        <li><a href="#kapitola-11"><span class="chapter-number" aria-hidden="true">11</span>Napájecí zdroje</a></li>
+        <li><a href="#zkousky">Teoretické úlohy</a></li>
+      </ul>
+  </nav>
 <main id="studijni-prirucka" tabindex="-1">
     <div class="workspace-view" id="prehled" data-view="course">
       <header class="guide-hero"><div class="hero-inner"><span class="course">MPC-SAD · MĚŘENÍ A ZPRACOVÁNÍ BIOSIGNÁLŮ</span>
@@ -1666,9 +1684,9 @@ resize.observe(liveGraph);
 <label for="peak-start">Předchozí uložené napětí <output id="peak-reading" for="peak-start">0 V</output></label>
 <input id="peak-start" type="range" min="0" max="4" step="0.5" value="0">
 </div>
-</details>
 <p>Například po zachycení +2 V zůstává pro vstupní hodnoty +1 V i −3 V výstup na +2 V. Teprve nový vrchol +4 V zvedne výstup na +4 V.</p>
 </div>
+</details>
 <div class="note"><h4>Kdy výstup drží konstantní hodnotu</h4><p> Plošina vzniká při poklesu vstupu pod uloženou špičku. Jakmile pomalu rostoucí vstup překročí předchozí maximum, detektor ho opět sleduje. Předčasné zastropování při růstu by vyžadovalo doložené omezení rozkmitu OZ. Po resetu na 0 V je při záporném vstupu dioda zavřená. Standardní náčrt vychází z počátečního napětí 0 V po resetu, protože zadání ponechává počáteční náboj otevřený.</p></div>
 
 </section>
@@ -2191,7 +2209,9 @@ resize.observe(liveGraph);
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad · přenos záporného napětí</summary>
 <div>
-<p>Vstupní rozsah je ±2 V, U<sub>H</sub> = 5 V, T = 20 μs a t<sub>H</sub> = 5 μs. Střída je 5 μs / 20 μs = 0,25. Filtr na sekundární straně dává přibližně 5 V × 0,25 = 1,25 V a dekódování obnoví 2 V × (0,50 − 1) = −1,0 V. Střída pod 50 % souhlasí se záporným vstupem. Frekvence PWM je 1/T = 50 kHz. Při volbě filtru ji posuzujeme vzhledem k šířce pásma původního signálu.</p></div>
+<p>Vstupní rozsah je ±2 V, U<sub>H</sub> = 5 V, T = 20 μs a t<sub>H</sub> = 5 μs. Střída je 5 μs / 20 μs = 0,25. Filtr na sekundární straně dává přibližně 5 V × 0,25 = 1,25 V a dekódování obnoví 2 V × (0,50 − 1) = −1,0 V. Střída pod 50 % souhlasí se záporným vstupem. Frekvence PWM je 1/T = 50 kHz. Při volbě filtru ji posuzujeme vzhledem k šířce pásma původního signálu.</p>
+</div>
+</details>
 
 </section>
 
@@ -2251,7 +2271,9 @@ resize.observe(liveGraph);
 </svg>
 <figcaption>Kladná část amplitudového spektra v relativních jednotkách. Pro reálný časový signál existuje zrcadlová část u záporných frekvencí. Tvar pásem je ilustrační.</figcaption>
 </figure>
-<div class="card"><h4>Řešený příklad · tón 2 kHz na nosné 100 kHz</h4>
+<details class="question-answer chapter-detail">
+<summary>Řešený příklad · tón 2 kHz na nosné 100 kHz</summary>
+<div>
 <p>Nosná má vrcholovou amplitudu A<sub>c</sub> = 4 V a hloubku μ = 0,5. DSB má složky 98, 100 a 102 kHz s vrcholovými amplitudami 1, 4 a 1 V, protože (4 V × 0,5)/2 = 1 V. USB varianta SSB ponechá 100 a 102 kHz, USB varianta SSB-SC ponechá pouze 102 kHz.</p>
 <p>Pro zátěž 50 Ω platí P = U<sub>peak</sub><sup>2</sup>/(2R) u každé sinusovky. Nosná má výkon 0,16 W, každá postranní složka 0,01 W. DSB tedy 0,18 W, SSB 0,17 W a SSB-SC 0,01 W při stejné amplitudě ponechaného pásma. V<sup>2</sup>/Ω = W. Součet potvrzuje, že v tomto příkladu spotřebuje většinu výkonu samotná nosná. V pásmovém příkladu se zprávou od 0 do 2 kHz zaujímá DSB rozsah 98–102 kHz a USB rozsah 100–102 kHz.</p>
 </div>
@@ -2363,5 +2385,6 @@ resize.observe(liveGraph);
 
 </section>
 <details class="source"><summary>Odkazy k výkladu</summary><p>MPC-SAD, přednáška 11 · Napájecí zdroje, snímky 3–50.</p></details></div><nav class="chapter-nav" aria-label="Navigace kurzem"><a href="#prehled">↑ Obsah kurzu</a> <a href="#kapitola-10">← Kapitola 10</a> <a href="#zkousky">Teoretické úlohy</a></nav></article></main>
+</div>
 <script src="guide.js" defer></script>
 </body></html>
