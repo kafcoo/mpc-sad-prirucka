@@ -1802,7 +1802,7 @@ resize.observe(liveGraph);
 <section id="k06-omezovace">
 <h3>Precizní a oboustranný omezovač</h3>
 
-<p>Precizní omezovač (precision limiter) používá operační zesilovač (operational amplifier, OZ), který v aktivní zpětné vazbě kompenzuje propustný úbytek diody. Podle její orientace má zapojení horní nebo dolní mez. Když dioda vede, OZ v ustáleném stavu vyrovnává potenciály vstupů a drží uzel na referenci. Při rozepnuté diodě se vstup přenáší přes odpor na vysokoimpedanční vstup výstupního sledovače a úbytek na odporu je zanedbatelný.</p>
+<p>Precizní omezovač (precision limiter) používá operační zesilovač (operational amplifier, OZ), který v aktivní zpětné vazbě kompenzuje propustný úbytek diody. Podle její orientace má zapojení horní nebo dolní mez. Když dioda vede, OZ v ustáleném stavu vyrovnává potenciály vstupů a drží uzel na referenci. Když dioda nevede, signál prochází přes odpor na vysokoimpedanční vstup výstupního sledovače. Úbytek napětí na odporu je přitom zanedbatelný.</p>
 <p>Dvě kaskádované buňky se sledovači vytvoří oboustranné omezení. Pro dolní mez U<sub>L</sub>, horní mez U<sub>H</sub> a U<sub>L</sub> &lt; U<sub>H</sub> platí ideální přenos u<sub>o</sub> = min(U<sub>H</sub>, max(U<sub>L</sub>, u<sub>i</sub>)). Všechny veličiny jsou napětí ve voltech. Pro meze −2 V a +3 V vychází u<sub>o</sub>(−4 V) = −2 V, u<sub>o</sub>(1 V) = 1 V a u<sub>o</sub>(4 V) = 3 V.</p>
 <p>V zapojení se dvěma protilehlými Zenerovými diodami má přenos mezi mezemi invertující sklon −R<sub>2</sub>/R<sub>1</sub>. Při omezení vede jedna dioda v závěrném průrazu a druhá propustně. Velikost meze je v každé polaritě přibližně U<sub>Z</sub> + U<sub>D</sub> v příslušné dvojici. Diodový můstek s jedinou Zenerovou diodou určuje obě meze velikostí přibližně U<sub>Z</sub> + 2U<sub>D</sub>, pokud mají diody v můstku srovnatelné propustné úbytky. Zenerova reference je rozebrána v <a href="#k03-referencni-napeti">kapitole 03</a>.</p>
 </section>
@@ -1823,7 +1823,7 @@ resize.observe(liveGraph);
 <section id="k06-schmitt">
 <h3>Schmittův klopný obvod</h3>
 
-<p>Schmittův klopný obvod (Schmitt trigger) zavádí kladnou zpětnou vazbou (positive feedback) dva prahy. U invertující varianty je signál na vstupu −. Dokud je výstup vysoko, vstup musí vystoupat až k vyššímu prahu, aby výstup klesl. Tím si obvod sám sníží práh a výstup se vrátí vysoko teprve při poklesu vstupu pod nižší práh. Mezi prahy obvod uchovává poslední stav. Rozestup prahů je šířka hystereze (hysteresis).</p>
+<p>Schmittův klopný obvod (Schmitt trigger) zavádí kladnou zpětnou vazbou (positive feedback) dva prahy. U invertující varianty je signál na vstupu −. Dokud je výstup vysoko, vstup musí vystoupat až k vyššímu prahu, aby výstup klesl. Po překlopení se práh sníží. Výstup přejde zpět na vysokou úroveň až poté, co vstup klesne pod nižší práh. Mezi prahy obvod uchovává poslední stav. Rozestup prahů je šířka hystereze (hysteresis).</p>
 <figure>
 <svg viewBox="0 0 450 242" role="img" aria-label="Vlevo invertující Schmittův obvod. R2 vede z výstupu na plus vstup, R1 z plus vstupu na referenci. Vpravo hysterezní smyčka. Výstup klesá při rostoucím vstupu na 1,4 voltu a roste při klesajícím vstupu na minus 0,6 voltu." style="width:100%;max-width:660px;height:auto">
 <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M66 51v80l75-40z M25 70h41m75 21h63m-34 0v25m0 36v43m0 36v8m0-60H47v-65h19"></path><rect x="163" y="116" width="14" height="36"></rect><rect x="163" y="195" width="14" height="36"></rect><path d="M235 125h199m-6-4 6 4-6 4M321 195V42m-4 6 4-6 4 6"></path><path d="M298 75v113m77-113v113" stroke-dasharray="4 4" opacity=".65"></path></g>
@@ -1856,7 +1856,7 @@ resize.observe(liveGraph);
 <section id="k06-amplitudovy-selektor">
 <h3>Amplitudový selektor</h3>
 
-<p>Amplitudový selektor (maximum selector) vede výstupy OZ přes diody do společného uzlu se zatěžovacím odporem k zemi. Uzel je současně připojen ke všem invertujícím vstupům. Při kladném nejvyšším vstupu a dostatečném napájecím rozkmitu vede dioda vítězné větve. Tím uzavírá zápornou zpětnou vazbu svého OZ a společný uzel se přiblíží nejvyššímu okamžitému vstupnímu napětí. Výstupy ostatních OZ jdou nízko a jejich diody se uzavřou. Pro 3 V, 5 V a 2 V vítězí druhá větev.</p>
+<p>Amplitudový selektor (maximum selector) vede výstupy OZ přes diody do společného uzlu se zatěžovacím odporem k zemi. Uzel je současně připojen ke všem invertujícím vstupům. Při kladném nejvyšším vstupu a dostatečném napájecím rozkmitu vede dioda vítězné větve. Vodivá dioda uzavírá zápornou zpětnou vazbu svého OZ. Napětí na společném uzlu se pak přiblíží nejvyššímu okamžitému vstupnímu napětí. Výstupy ostatních OZ klesnou na nízkou úroveň a jejich diody přestanou vést. Pro 3 V, 5 V a 2 V vítězí druhá větev.</p>
 <details class="question-answer chapter-detail slide-check">
 <summary>Oprava slajdu · amplitudový selektor</summary>
 <div>
@@ -1886,7 +1886,7 @@ resize.observe(liveGraph);
 <details class="question-answer chapter-detail">
 <summary>Řešený příklad převodu</summary>
 <div>
-<p>Tříbitový ADC s U<sub>REF</sub> = 8 V má Δ = 8 V/8 = 1 V a sedm prahů od 1 V do 7 V. Pro u<sub>i</sub> = 4,4 V jsou aktivní komparátory s prahy 1, 2, 3 a 4 V. Od nejvyššího prahu proto čteme <strong>0001111</strong>. Kodér vydá čtyřku, tedy <strong>100₂</strong>. Při ideální dohodě lze rovnost s prahem zahrnout do vyššího intervalu. Kód 100₂ tak pokrývá [4 V, 5 V), kam 4,4 V patří. Skutečné prahy mají toleranci a nejvyšší kód zůstává 111₂ i na horním okraji rozsahu.</p>
+<p>Tříbitový ADC s U<sub>REF</sub> = 8 V má Δ = 8 V/8 = 1 V a sedm prahů od 1 V do 7 V. Pro u<sub>i</sub> = 4,4 V jsou aktivní komparátory s prahy 1, 2, 3 a 4 V. Od nejvyššího prahu proto čteme <strong>0001111</strong>. Kodér vydá hodnotu čtyři, tedy <strong>100₂</strong>. Při ideální dohodě lze rovnost s prahem zahrnout do vyššího intervalu. Kód 100₂ tak pokrývá [4 V, 5 V), kam 4,4 V patří. Skutečné prahy mají toleranci a nejvyšší kód zůstává 111₂ i na horním okraji rozsahu.</p>
 </div>
 </details>
 <p>Srovnání s úspornějšími typy převodníků přináší <a href="#kapitola-07">kapitola 07</a>. Podmínky vzorkování navazují na <a href="#vzorkovani">kapitolu 01</a>.</p>
