@@ -43,15 +43,12 @@ function showMode(view, mode) {
   if (!control || view.dataset.mode === mode) return;
   view.dataset.mode = mode;
   for (const variant of view.querySelectorAll('[data-reading]')) {
-    variant.hidden = variant.dataset.reading !== mode;
+    variant.hidden = variant.dataset.reading !== mode && !variant.hasAttribute('data-expanded');
   }
   for (const button of control.querySelectorAll('button[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
 }
-
-// A temporary detail keeps its own reading position without changing the saved mode.
-let detailOrigin;
 
 for (const [view, control] of modeControls) {
   control.hidden = false;
@@ -64,28 +61,40 @@ for (const [view, control] of modeControls) {
 
     if (view.dataset.mode === mode) return;
     const line = control.getBoundingClientRect().bottom + 28;
-    const origin = detailOrigin;
-    detailOrigin = undefined;
-    // scrollIntoView reserves space for both sticky bars and a small gap.
     const section = sections.findLast(item => item.getBoundingClientRect().top <= line);
-    const restore = mode === 'intuitive' && origin?.section.closest('.workspace-view') === view &&
-      origin.section.getBoundingClientRect().bottom > line &&
-      origin.section.getBoundingClientRect().top < innerHeight;
     showMode(view, mode);
-    if (restore) {
-      origin.button.focus({preventScroll: true});
-      window.scrollBy(0, origin.button.getBoundingClientRect().top - origin.top);
-    } else if (section) {
-      section.scrollIntoView({block: 'start'});
-    }
+    section?.scrollIntoView({block: 'start'});
     queueSectionUpdate();
   });
   for (const button of view.querySelectorAll('.section-detail')) {
+    const summary = button.closest('[data-reading]');
+    const detail = button.closest('section').querySelector(':scope > [data-reading="detailed"]');
+    summary.after(detail);
+    detail.id ||= 'detail-' + sections.indexOf(button.closest('section')) + '-' + view.id;
+    button.setAttribute('aria-controls', detail.id);
     button.hidden = false;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'section-detail';
+    close.textContent = '▲ Skrýt podrobný výklad';
+    detail.after(close);
+    function expand(open) {
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? close.textContent : '▼ Podrobný výklad této části';
+      detail.toggleAttribute('data-expanded', open);
+      detail.hidden = !open && view.dataset.mode === 'intuitive';
+      close.hidden = !open;
+    }
+    expand(false);
     button.addEventListener('click', () => {
-      detailOrigin = {button, section: button.closest('section'), top: button.getBoundingClientRect().top};
-      showMode(view, 'detailed');
-      focusAndScroll(button.closest('section'));
+      expand(detail.hidden);
+      queueSectionUpdate();
+    });
+    close.addEventListener('click', () => {
+      expand(false);
+      button.focus({preventScroll: true});
+      button.scrollIntoView({block: 'center'});
+      queueSectionUpdate();
     });
   }
 }
@@ -255,7 +264,6 @@ function reveal(target) {
 }
 
 function visitFragment(moveFocus = true) {
-  detailOrigin = undefined;
   const [targetId, modeHint] = location.hash.slice(1).split('/');
   const destination = document.getElementById(targetId);
   const target = destination && guide.contains(destination) ? destination : overview;
@@ -331,7 +339,6 @@ returnToReading.addEventListener('click', () => {
   if (location.hash !== origin.hash) history.pushState(null, '', origin.hash || location.pathname + location.search);
   showView(origin.view);
   showMode(origin.view, origin.mode);
-  detailOrigin = origin.detail;
   for (const detail of origin.view.querySelectorAll('details[open]')) {
     if (!origin.expanded.has(detail)) detail.open = false;
   }
@@ -359,11 +366,10 @@ function showMatch(index) {
   if (!matches.length) return;
   if (!searchOrigin) {
     searchOrigin = {view: currentView, mode: currentView.dataset.mode, hash: location.hash,
-      y: window.scrollY, detail: detailOrigin,
+      y: window.scrollY,
       expanded: new Set(currentView.querySelectorAll('details[open]'))};
     returnToReading.hidden = false;
   }
-  detailOrigin = undefined;
   matches[currentMatch]?.forEach(hit => hit.classList.remove('is-current'));
   currentMatch = (index + matches.length) % matches.length;
   const group = matches[currentMatch];

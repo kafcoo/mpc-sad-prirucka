@@ -442,11 +442,6 @@ html { scroll-padding-top: 4.5rem; }
   .reading-layout :is(.landing, #zkousky, .question-view) { max-width: none; }
 }
 
-@media screen and (min-width: 1200px) {
-  .lesson > header p { max-width: 94ch; }
-  .lesson :is(.lesson-body, .legacy-main) :is(p, .chapter-detail) { max-width: 105ch; }
-}
-
 .chapter-mode {
   position: sticky;
   top: 3.75rem;
@@ -478,6 +473,10 @@ html { scroll-padding-top: 4.5rem; }
 .lesson.workspace-view > .chapter-nav--top { min-height: var(--chapter-toolbar-height); padding-block: .3rem; }
 .lesson.workspace-view > .chapter-nav .chapter-button { min-height: 36px; padding-block: .25rem; }
 .lesson.workspace-view :is(header, .lesson-body, .legacy-main) :is(p, li, figcaption, .chapter-detail) { max-width: 70ch; }
+@media screen and (min-width: 768px) {
+  .lesson.workspace-view :is(.lesson-body, .legacy-main) :is(p, li, figcaption, .chapter-detail) { max-width: 100%; }
+  .lesson.workspace-view > header p { max-width: 94ch; }
+}
 .lesson.workspace-view :is(.lesson-body, .legacy-main) figure :is(svg, img) { max-width: 100% !important; }
 .lesson :is(.lesson-body, .legacy-main) > section:first-of-type > [data-reading] > h3:first-child {
   margin-block-start: 0;
@@ -653,3 +652,4 @@ html { scroll-padding-top: 4.5rem; }
   font-weight: 600;
   line-height: 1.55;
 }
+.lesson[data-mode="detailed"] [data-reading] + .section-detail { display: none !important; }
