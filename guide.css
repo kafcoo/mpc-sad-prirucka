@@ -654,3 +654,17 @@ html { scroll-padding-top: 4.5rem; }
   line-height: 1.55;
 }
 .lesson[data-mode="detailed"] [data-reading] + .section-detail { display: none !important; }
+
+@media screen {
+  .lesson[data-mode="intuitive"] [data-reading="detailed"][data-expanded] {
+    margin-block: .75rem;
+    padding: clamp(.65rem, 1.5vw, 1.35rem);
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-inline-start: .25rem solid var(--accent);
+    border-radius: .65rem;
+    display: flow-root;
+  }
+  .lesson[data-mode="intuitive"] [data-expanded] > :first-child { margin-block-start: 0; }
+  .lesson[data-mode="intuitive"] [data-expanded] > :last-child { margin-block-end: 0; }
+}
