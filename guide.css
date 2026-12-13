@@ -472,10 +472,11 @@ html { scroll-padding-top: 4.5rem; }
 .reading-layout:has(.lesson.is-current-view) { --chapter-toolbar-height: 3.2rem; }
 .lesson.workspace-view > .chapter-nav--top { min-height: var(--chapter-toolbar-height); padding-block: .3rem; }
 .lesson.workspace-view > .chapter-nav .chapter-button { min-height: 36px; padding-block: .25rem; }
-.lesson.workspace-view :is(header, .lesson-body, .legacy-main) :is(p, li, figcaption, .chapter-detail) { max-width: 70ch; }
-@media screen and (min-width: 768px) {
-  .lesson.workspace-view :is(.lesson-body, .legacy-main) :is(p, li, figcaption, .chapter-detail) { max-width: 100%; }
-  .lesson.workspace-view > header p { max-width: 94ch; }
+@media screen {
+  .reading-layout .workspace-view :is(p, li, figcaption, .chapter-detail, .question-prompt, .question-answer, .hero-inner) {
+    max-width: none;
+  }
+  .reading-layout .guide-hero { padding-inline: clamp(1rem, 4vw, 2rem); }
 }
 .lesson.workspace-view :is(.lesson-body, .legacy-main) figure :is(svg, img) { max-width: 100% !important; }
 .lesson :is(.lesson-body, .legacy-main) > section:first-of-type > [data-reading] > h3:first-child {
