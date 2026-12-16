@@ -924,7 +924,7 @@ details.source p { margin: .4rem 0 0; }
 <h3>1B) Doba převodu</h3>
 <p>SAR potřebuje na každý bit jeden takt, doba převodu nezávisí na velikosti vstupu:</p>
 <p class="formula">T<sub>CLK</sub> = 1/f<sub>CLK</sub> = 1/10⁹ Hz = 1 ns<br>T<sub>C</sub> = n · T<sub>CLK</sub> = 16 · 1 ns = <strong>16 ns</strong></p>
-<p>Tomu odpovídá nejvýše f<sub>vz</sub> = 1/T<sub>C</sub> = <strong>62,5 MSa/s</strong> (ideálně, bez času na nasnímání vzorku). Pro srovnání: čítačový převodník by v nejhorším případě potřeboval (2¹⁶ − 1) · 1 ns ≈ 65,5 µs.</p>
+<p>Tomu odpovídá nejvýše f<sub>vz</sub> = 1/T<sub>C</sub> = <strong>62,5 MSa/s</strong> (ideálně, bez času na nasnímání vzorku).</p>
 <p class="note">Reálné SAR převodníky přidávají několik taktů na fázi vzorkování (akvizici) a 16 bitů při 1 GHz je spíš školní příklad. U zkoušky se počítá se vztahem T<sub>C</sub> = n · T<sub>CLK</sub> z přednášky 07.</p>
 <h3>1C) Sample &amp; Hold</h3>
 <p><strong>Princip:</strong> vstupní sledovač OZ1 nabíjí přes spínač SW držicí kondenzátor C<sub>H</sub>. Výstupní sledovač OZ2 má vysoký vstupní odpor, a proto kondenzátor nevybíjí.</p>
@@ -996,10 +996,6 @@ details.source p { margin: .4rem 0 0; }
 </svg>
 <figcaption>Bez S&amp;H se vstup během T<sub>C</sub> změní o ΔU. Nejvyšší bit vidí jinou hodnotu než nejnižší.</figcaption>
 </figure>
-<p><strong>Číselně pro náš převodník:</strong> u sinusovky s amplitudou U<sub>m</sub> přes celý rozsah je největší strmost 2πfU<sub>m</sub>. Má-li chyba zůstat pod ½ LSB = U<sub>m</sub>/2<sup>n</sup>, musí platit</p>
-<p class="formula">2πf U<sub>m</sub> · T<sub>C</sub> ≤ U<sub>m</sub>/2<sup>n</sup> ⇒ f ≤ 1/(2π · 2<sup>n</sup> · T<sub>C</sub>) = 1/(2π · 65 536 · 16 ns) ≈ <strong>152 Hz</strong></p>
-<p>Bez S&amp;H by tedy i velmi rychlý 16bitový SAR převáděl přesně jen signály do zhruba 150 Hz. S&amp;H tuto mez posouvá, protože rozhoduje jen velmi krátká aperturní doba spínače.</p>
-<p class="note">Vlastní nedokonalosti S&amp;H: doba akvizice (nabití C<sub>H</sub>), pokles napětí při držení (droop), aperturní jitter a průnik vstupu přes rozepnutý spínač.</p>
         </div>
       </details>
       <p><a class="lesson-link" data-explanation="termin-14-otazka-1" href="#k07-sar">SAR převodník s interaktivním grafem v kapitole 07 →</a></p>
@@ -1188,7 +1184,6 @@ details.source p { margin: .4rem 0 0; }
 </svg>
 <figcaption>Výstup (zeleně) roste jen při novém maximu. Při klesající amplitudě drží největší vrchol. Po resetu v čase 5 ms začne od nuly a sleduje nová maxima.</figcaption>
 </figure>
-<p class="note">Bez resetu se C pomalu vybíjí jen svodovými proudy a vstupním proudem OZ. Pro detektor obálky se místo spínače použije trvale připojený R, pak výstup mezi vrcholy pomalu exponenciálně klesá s τ = RC.</p>
 <h3>4B) Superdioda</h3>
 <figure class="question-figure">
 <svg viewBox="0 0 420 190" role="img" aria-label="Superdioda. Vstup na kladný vstup OZ. Dioda z výstupu OZ do výstupního uzlu, zatěžovací rezistor R_L na zem a zpětná vazba z výstupního uzlu na záporný vstup.">
